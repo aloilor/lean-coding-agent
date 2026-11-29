@@ -20,7 +20,7 @@ Use this workflow to restructure code while preserving its behavior and contract
 
 ```mermaid
 flowchart TD
-    A[Refactor request] --> B[Planner]
+    A[Refactor request] --> B[Main agent runs plan]
     B --> C[lean-grill-with-docs]
     C --> D[Plan behavior to preserve, scope, and verification]
     D --> E[User approval]
