@@ -8,7 +8,9 @@ import { parseArgs } from 'node:util';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const skillDirectory = path.resolve(scriptDirectory, '..');
 const referencesDirectory = path.join(skillDirectory, 'references');
-const agentNames = ['planner', 'bug-diagnostician', 'implementer', 'code-reviewer', 'explorer'];
+const agentNames = ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer'];
+// Agents earlier setup versions installed; removed on rerun so stale definitions do not linger.
+const retiredAgentNames = ['planner'];
 const modelIdPattern = /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/;
 const agentTools = {
   codex: {
@@ -17,7 +19,6 @@ const agentTools = {
     targetDirectory: ['.codex', 'agents'],
     extension: '.toml',
     defaultModels: {
-      planner: 'gpt-6.1-sol',
       'bug-diagnostician': 'gpt-6-luna',
       implementer: 'gpt-6-luna',
       'code-reviewer': 'gpt-6.1-sol',
@@ -33,7 +34,6 @@ const agentTools = {
     targetDirectory: ['.claude', 'agents'],
     extension: '.md',
     defaultModels: {
-      planner: 'opus',
       'bug-diagnostician': 'haiku',
       implementer: 'haiku',
       'code-reviewer': 'opus',
@@ -120,12 +120,12 @@ function readOptions() {
         '',
         'Options:',
         '  --tools <codex|claude-code|both>   Coding agents to set up (default codex)',
-        `  --<agent>-model <id>               Codex model for planner, bug-diagnostician,`,
-        `                                     implementer, code-reviewer, or explorer`,
-        `                                     defaults: planner/code-reviewer ${agentTools.codex.defaultModels.planner};`,
+        `  --<agent>-model <id>               Codex model for bug-diagnostician, implementer,`,
+        `                                     code-reviewer, or explorer`,
+        `                                     defaults: code-reviewer ${agentTools.codex.defaultModels['code-reviewer']};`,
         `                                     bug-diagnostician/implementer/explorer ${agentTools.codex.defaultModels.implementer}`,
-        '  --claude-<agent>-model <id>        Claude Code model for the same agents (default opus for planner and',
-        '                                     code-reviewer; haiku for bug-diagnostician, implementer, and explorer)',
+        '  --claude-<agent>-model <id>        Claude Code model for the same agents (default opus for code-reviewer;',
+        '                                     haiku for bug-diagnostician, implementer, and explorer)',
         '  --docs-dir <path>                  Project folder for lean-grill-with-docs GLOSSARY.md and adr/',
         '  -h, --help                         Show this help',
       ].join('\n'),
@@ -333,6 +333,9 @@ export async function installAgents(targetProject, tool, models) {
     const updatedContents = contents.replace(modelAssignmentPattern, modelAssignment(models[agentName]));
     await fs.writeFile(targetPath, updatedContents, 'utf8');
     installedPaths.push(targetPath);
+  }
+  for (const agentName of retiredAgentNames) {
+    await fs.rm(path.join(targetDirectory, `${agentName}${extension}`), { force: true });
   }
   return installedPaths;
 }

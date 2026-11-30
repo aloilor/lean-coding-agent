@@ -70,11 +70,10 @@ test('setup initializes project files and preserves project-owned content on rer
     setupScript,
     project,
     '--tools', 'both',
-    '--planner-model', 'gpt-6-astra',
     '--bug-diagnostician-model', 'gpt-6-sol',
     '--implementer-model', 'gpt-6-astra',
     '--code-reviewer-model', 'gpt-6-sol',
-    '--claude-planner-model', 'opus',
+    '--claude-code-reviewer-model', 'sonnet',
   ];
   await runFile(process.execPath, options, { env });
 
@@ -87,12 +86,10 @@ test('setup initializes project files and preserves project-owned content on rer
     'AGENTS.override.md',
     '.agents/skill-overrides/tdd.md',
     '.codex/config.toml',
-    '.codex/agents/planner.toml',
     '.codex/agents/bug-diagnostician.toml',
     '.codex/agents/implementer.toml',
     '.codex/agents/code-reviewer.toml',
     '.codex/agents/explorer.toml',
-    '.claude/agents/planner.md',
     '.claude/agents/bug-diagnostician.md',
     '.claude/agents/implementer.md',
     '.claude/agents/code-reviewer.md',
@@ -105,15 +102,15 @@ test('setup initializes project files and preserves project-owned content on rer
   }
   await assert.rejects(fs.access(path.join(project, '.agents', 'skills')), { code: 'ENOENT' });
 
-  const planner = await fs.readFile(path.join(project, '.codex', 'agents', 'planner.toml'), 'utf8');
+  const reviewer = await fs.readFile(path.join(project, '.codex', 'agents', 'code-reviewer.toml'), 'utf8');
   const implementer = await fs.readFile(path.join(project, '.codex', 'agents', 'implementer.toml'), 'utf8');
-  assert.match(planner, /^model = "gpt-6-astra"$/m);
-  assert.match(planner, /^model_reasoning_effort = "low"$/m);
+  assert.match(reviewer, /^model = "gpt-6-sol"$/m);
+  assert.match(reviewer, /^model_reasoning_effort = "low"$/m);
   assert.match(implementer, /^model = "gpt-6-astra"$/m);
   assert.match(implementer, /^model_reasoning_effort = "xhigh"$/m);
-  const claudePlanner = await fs.readFile(path.join(project, '.claude', 'agents', 'planner.md'), 'utf8');
+  const claudeReviewer = await fs.readFile(path.join(project, '.claude', 'agents', 'code-reviewer.md'), 'utf8');
   const claudeImplementer = await fs.readFile(path.join(project, '.claude', 'agents', 'implementer.md'), 'utf8');
-  assert.match(claudePlanner, /^model: opus$/m);
+  assert.match(claudeReviewer, /^model: sonnet$/m);
   assert.match(claudeImplementer, /^model: haiku$/m);
   assert.equal(
     await fs.readFile(path.join(project, '.codex', 'config.toml'), 'utf8'),
@@ -210,9 +207,9 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
 
   await runFile(process.execPath, [setupScript, project, '--tools', 'claude-code'], { env });
 
-  for (const agentName of ['planner', 'bug-diagnostician', 'implementer', 'code-reviewer', 'explorer']) {
+  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer']) {
     const installed = await fs.readFile(path.join(project, '.claude', 'agents', `${agentName}.md`), 'utf8');
-    const expectedModel = ['planner', 'code-reviewer'].includes(agentName) ? 'opus' : 'haiku';
+    const expectedModel = agentName === 'code-reviewer' ? 'opus' : 'haiku';
     assert.match(installed, new RegExp(`^model: ${expectedModel}$`, 'm'));
   }
   await assert.rejects(fs.access(path.join(project, '.codex')), { code: 'ENOENT' });
@@ -223,15 +220,21 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
   }
 });
 
+const roleSkills = [
+  ['plan', 'plan.md'],
+  ['diagnose', 'incident-report.md'],
+  ['implement', 'implementation-report.md'],
+  ['code-review', 'code-review.md'],
+];
+
 const subagentSkills = [
-  ['planner', 'plan', 'plan.md'],
   ['bug-diagnostician', 'diagnose', 'incident-report.md'],
   ['implementer', 'implement', 'implementation-report.md'],
   ['code-reviewer', 'code-review', 'code-review.md'],
 ];
 
-test('subagent skills allow model invocation and bundle the artifact template they write', async () => {
-  for (const [, skill, artifact] of subagentSkills) {
+test('role skills allow model invocation and bundle the artifact template they write', async () => {
+  for (const [skill, artifact] of roleSkills) {
     const skillDirectory = path.join(repositoryRoot, 'skills', skill);
     const contents = await fs.readFile(path.join(skillDirectory, 'SKILL.md'), 'utf8');
     assert.match(contents, new RegExp(`^name: ${skill}$`, 'm'));

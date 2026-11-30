@@ -20,7 +20,7 @@ Use this workflow for a feature or behavior change, from a small change through 
 
 ```mermaid
 flowchart TD
-    A[Feature request] --> B[Planner]
+    A[Feature request] --> B[Main agent runs plan]
     B --> C[lean-grill-with-docs]
     C --> D[Implementation plan]
     D --> E[User approval]

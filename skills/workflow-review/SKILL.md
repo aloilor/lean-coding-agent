@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Code Review Workflow
 
-Orchestrated by the main agent. Follow the shared scaffolding in `AGENTS.md` — **Workflow Delegation**, **Standard Artifacts**, and **Shared Stop Conditions** — and never run this workflow from a subagent.
+Orchestrated by the main agent. Follow the shared scaffolding in `AGENTS.md` — **Workflow Delegation** and **Shared Stop Conditions** — and never run this workflow from a subagent.
 
 This is a review-only workflow. It does not draft a plan or run `$lean-grill-with-docs`; the mandatory grill gate applies to the planning, feature, refactor, and bug-fixing workflows.
 

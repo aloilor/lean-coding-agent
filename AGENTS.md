@@ -50,18 +50,7 @@ Diagnose bugs before changing code. Present the symptom, evidence or likely root
 
 Run a `workflow-*` skill only when the user explicitly invokes that skill.
 
-In workflows, spawn subagents as directed by the selected `workflow-*` skill. If a required agent is unavailable, stop and report it. Use the shared artifact paths and stop conditions below.
-
-### Standard Artifacts
-
-Use these fixed paths rather than inventing alternatives. Every planning workflow produces one user-approved plan. Implementers and reviewers update their durable handoffs on every workflow pass.
-
-| Artifact | Path | Owner |
-| --- | --- | --- |
-| Approved plan | `.agents/plans/plan_YYYYMMDD_<name>.md` | planner drafts; main agent obtains user approval |
-| Implementation report | `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md` | implementer |
-| Code review pass | `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md` | code-reviewer |
-| Incident report, only when the user requests one (with Investigation section) | `docs/incidents/incident_YYYYMMDD_<name>.md` | diagnostician drafts; code-reviewer finalizes |
+In workflows, spawn subagents as directed by the selected `workflow-*` skill. If a required agent is unavailable, stop and report it. Use the stop conditions below.
 
 ### Shared Stop Conditions
 

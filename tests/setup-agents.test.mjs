@@ -22,14 +22,12 @@ async function temporaryProject(t) {
 test('agent installation assigns selected models and preserves reasoning effort on rerun', async (t) => {
   const project = await temporaryProject(t);
   const firstModels = {
-    planner: 'gpt-6-sol',
     'bug-diagnostician': 'gpt-6-luna',
     implementer: 'gpt-6-luna',
     'code-reviewer': 'gpt-6-luna',
     explorer: 'gpt-6-luna',
   };
   const selectedModels = {
-    planner: 'gpt-6-astra',
     'bug-diagnostician': 'gpt-6-sol',
     implementer: 'gpt-6-astra',
     'code-reviewer': 'gpt-6-sol',
@@ -44,7 +42,6 @@ test('agent installation assigns selected models and preserves reasoning effort 
   for (const [agentName, model] of Object.entries(selectedModels)) {
     const installed = await fs.readFile(path.join(project, '.codex', 'agents', `${agentName}.toml`), 'utf8');
     const expectedEffort = {
-      planner: 'low',
       'bug-diagnostician': 'xhigh',
       implementer: 'xhigh',
       'code-reviewer': 'low',
@@ -59,7 +56,6 @@ test('agent installation assigns selected models and preserves reasoning effort 
 test('Claude Code agent installation assigns selected models and preserves effort and custom agents', async (t) => {
   const project = await temporaryProject(t);
   const selectedModels = {
-    planner: 'opus',
     'bug-diagnostician': 'inherit',
     implementer: 'sonnet',
     'code-reviewer': 'claude-opus-5-5',
@@ -74,7 +70,6 @@ test('Claude Code agent installation assigns selected models and preserves effor
   for (const [agentName, model] of Object.entries(selectedModels)) {
     const installed = await fs.readFile(path.join(project, '.claude', 'agents', `${agentName}.md`), 'utf8');
     const expectedEffort = {
-      planner: 'low',
       'bug-diagnostician': 'xhigh',
       implementer: 'xhigh',
       'code-reviewer': 'low',
@@ -86,6 +81,28 @@ test('Claude Code agent installation assigns selected models and preserves effor
     assert.doesNotMatch(installed, /`\$[A-Za-z0-9-]+`/);
   }
   assert.equal(await fs.readFile(customAgent, 'utf8'), '---\nname: custom\n---\n');
+});
+
+test('agent installation removes retired planner definitions and keeps custom agents', async (t) => {
+  const project = await temporaryProject(t);
+  const cases = [
+    ['codex', '.codex', 'planner.toml', 'name = "planner"\n'],
+    ['claude-code', '.claude', 'planner.md', '---\nname: planner\n---\n'],
+  ];
+  const models = { 'bug-diagnostician': 'm', implementer: 'm', 'code-reviewer': 'm', explorer: 'm' };
+
+  for (const [tool, directory, filename, contents] of cases) {
+    const agentsDirectory = path.join(project, directory, 'agents');
+    await fs.mkdir(agentsDirectory, { recursive: true });
+    await fs.writeFile(path.join(agentsDirectory, filename), contents);
+    await fs.writeFile(path.join(agentsDirectory, `custom${path.extname(filename)}`), contents);
+
+    const installed = await installAgents(project, tool, models);
+
+    await assert.rejects(fs.access(path.join(agentsDirectory, filename)), { code: 'ENOENT' });
+    assert.equal(await fs.readFile(path.join(agentsDirectory, `custom${path.extname(filename)}`), 'utf8'), contents);
+    assert.deepEqual(installed.map((installedPath) => path.basename(installedPath, path.extname(installedPath))), Object.keys(models));
+  }
 });
 
 test('setup rejects an invalid Claude Code model before changing the target project', async (t) => {
@@ -118,9 +135,9 @@ test('setup rejects an invalid model before changing the target project', async 
   const project = await temporaryProject(t);
 
   await assert.rejects(
-    runFile(process.execPath, [setupScript, project, '--planner-model', 'invalid model']),
+    runFile(process.execPath, [setupScript, project, '--code-reviewer-model', 'invalid model']),
     (error) => {
-      assert.match(error.stderr, /Invalid Codex model ID for planner/);
+      assert.match(error.stderr, /Invalid Codex model ID for code-reviewer/);
       return true;
     },
   );

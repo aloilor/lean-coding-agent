@@ -29,20 +29,20 @@ def load_font(name):
 
 FONT, BOLD = load_font("consola.ttf"), load_font("consolab.ttf")
 
-AGENT_COLORS = {"planner": "#c9a7ff", "implementer": "#f0a86a", "code-reviewer": "#6fd3d3"}
+AGENT_COLORS = {"plan": "#c9a7ff", "implementer": "#f0a86a", "code-reviewer": "#6fd3d3"}
 COLORS.update(AGENT_COLORS)
 RULE_CHARS = 74
 
 
 def header(agent, note, pause):
-    """A full-width rule that opens a subagent's block, e.g. ── planner · note ────."""
+    """A full-width rule that opens a step's block, e.g. ── implementer · note ────."""
     label = f"── {agent} "
     rest = f"· {note} "
     return ([(label, agent, True), (rest, "dim", False), ("─" * (RULE_CHARS - len(label) - len(rest)), agent, False)], pause, False)
 
 
 def body(agent, segments, pause):
-    """A line inside a subagent's block, marked with a bar in the agent's color."""
+    """A line inside a step's block, marked with a bar in the step's color."""
     return ([("│ ", agent, True)] + segments, pause, False)
 
 
@@ -54,9 +54,9 @@ SCRIPT = [
     ([("/workflow-feature-development", "user", True)], 150, True),
     ([(" add rate limiting to POST /login", "fg", False)], 500, True),
     BLANK,
-    header("planner", "drafts plan for approval", 700),
-    body("planner", [("√ ", "ok", False), (".agents/plans/plan_20261125_login-rate-limit.md", "path", False)], 600),
-    body("planner", [("Approve this plan? ", "warn", True)], 400),
+    header("plan", "main session drafts plan for approval", 700),
+    body("plan", [("√ ", "ok", False), (".agents/plans/plan_20261125_login-rate-limit.md", "path", False)], 600),
+    body("plan", [("Approve this plan? ", "warn", True)], 400),
     ([("yes", "user", False)], 600, True),
     BLANK,
     header("implementer", "test-first, one behavior at a time", 600),
