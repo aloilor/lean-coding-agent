@@ -1,5 +1,29 @@
 # lean-coding-agent
 
+## 4.0.0
+
+### Major Changes
+
+- [#21](https://github.com/aloilor/lean-coding-agent/pull/21) [`bd01cf1`](https://github.com/aloilor/lean-coding-agent/commit/bd01cf1c0ba28d43e670cf57eb60f4056202d2fa) Thanks [@aloilor](https://github.com/aloilor)! - Rework the `plan` skill into a standalone goal → research → interview flow. It restates the goal, compares viable approaches and recommends one, then runs `lean-grill-with-docs` until the requirements are clear. Plans gain an Approaches Considered section, reference patterns, and public interface signatures, including class signatures. Acceptance criteria and verification merge into one table, and Revisions appears only when an approved plan changes. The skill now bundles small, Django, and complex example plans.
+
+  Remove the `workflow-planning` skill. Run `plan` directly to plan without implementing.
+
+  Remove the `planner` subagent. The feature, refactor, and bug-fixing workflows now run `plan` in the main session, so the grill asks you directly instead of relaying questions through a subagent. Planning uses your session's model, and setup no longer accepts `--planner-model` or `--claude-planner-model`.
+
+  Upgrading: rerun setup without the planner model options. It refreshes the `plan` skill and deletes the old `planner` agent from `.codex/agents/` and `.claude/agents/`. Delete the installed `workflow-planning` skill folder yourself.
+
+- [#20](https://github.com/aloilor/lean-coding-agent/pull/20) [`5335eea`](https://github.com/aloilor/lean-coding-agent/commit/5335eeaa8bd3dd613e1a7e16f957e93d83932a02) Thanks [@aloilor](https://github.com/aloilor)! - Remove agent lessons. Setup no longer creates `.agents/lessons/`, and the baseline `AGENTS.md` no longer reads `.agents/lessons/LESSONS.md` or offers to create lessons. When you correct the agent, it now suggests updating the file that owns the behavior: a prompt, workflow, skill override, or `docs/conventions/` file. The baseline also gains a **Discuss Before Acting** principle: questions and floated suggestions are treated as discussion unless implementation is clearly authorized.
+
+  Upgrading: rerun setup to refresh `AGENTS.md`. Existing `.agents/lessons/` folders are left in place but no longer read; move any rules worth keeping into `docs/conventions/`, then delete the folder.
+
+### Minor Changes
+
+- [`adcca7b`](https://github.com/aloilor/lean-coding-agent/commit/adcca7bfb777d9540776d1ea527b83329d88bb75) Thanks [@aloilor](https://github.com/aloilor)! - Setup now installs the `technical-writing` and `unslop` skills from [backnotprop/pstack](https://github.com/backnotprop/pstack). Rerun setup to add them to an existing project.
+
+### Patch Changes
+
+- [#21](https://github.com/aloilor/lean-coding-agent/pull/21) [`bd01cf1`](https://github.com/aloilor/lean-coding-agent/commit/bd01cf1c0ba28d43e670cf57eb60f4056202d2fa) Thanks [@aloilor](https://github.com/aloilor)! - Remove the Standard Artifacts table from the baseline `AGENTS.md`. The `plan`, `implement`, `code-review`, and `diagnose` skills already define their artifact paths, so the table only repeated them. Workflows now reference only **Workflow Delegation** and **Shared Stop Conditions** in `AGENTS.md`.
+
 ## 3.0.0
 
 ### Major Changes
