@@ -135,12 +135,13 @@ test('setup initializes project files and preserves project-owned content on rer
   });
 
   const firstCommands = await loggedCommands(commandLog);
-  assert.deepEqual(firstCommands.map(({ command }) => command), ['npx', 'npx', 'npx', 'npx', 'npx']);
+  assert.deepEqual(firstCommands.map(({ command }) => command), ['npx', 'npx', 'npx', 'npx', 'npx', 'npx']);
   assert.deepEqual(firstCommands.map(({ args }) => args), [
     ['skills', 'add', 'https://github.com/mattpocock/skills', '--skill', 'handoff', 'tdd', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/github/awesome-copilot', '--skill', 'refactor', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--copy', '-y'],
+    ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'technical-writing', 'unslop', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'code-review', '--agent', 'codex', 'claude-code', '--copy', '-y'],
   ]);
   assert.ok(firstCommands.every(({ cwd }) => cwd === project));
@@ -176,7 +177,7 @@ test('setup initializes project files and preserves project-owned content on rer
   );
   const ignoreRules = await fs.readFile(path.join(project, '.gitignore'), 'utf8');
   assert.match(ignoreRules, /^AGENTS\.override\.md$/m);
-  assert.equal((await loggedCommands(commandLog)).length, 10);
+  assert.equal((await loggedCommands(commandLog)).length, 12);
 });
 
 test('setup preserves installed skills and the CLI lock on rerun', async (t) => {
@@ -216,7 +217,7 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
   }
   await assert.rejects(fs.access(path.join(project, '.codex')), { code: 'ENOENT' });
   const skillCommands = (await loggedCommands(commandLog)).filter(({ command }) => command === 'npx');
-  assert.equal(skillCommands.length, 5);
+  assert.equal(skillCommands.length, 6);
   for (const { args } of skillCommands) {
     assert.deepEqual(args.slice(args.indexOf('--agent')), ['--agent', 'claude-code', '--copy', '-y']);
   }

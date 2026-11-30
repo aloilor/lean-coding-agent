@@ -142,6 +142,8 @@ In Claude Code, `/plan` and `/code-review` are also built-in commands, so the bu
 | [`tdd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | Build a feature or fix a bug test-first, one behavior slice at a time, using red-green-refactor. |
 | [`refactor`](https://github.com/github/awesome-copilot/blob/main/skills/refactor/SKILL.md) | [github/awesome-copilot](https://github.com/github/awesome-copilot) | Improve code structure or readability while preserving externally visible behavior. |
 | [`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | [anthropics/skills](https://github.com/anthropics/skills) | Create, improve, and evaluate agent skills with structured test cases and benchmarks. |
+| [`technical-writing`](https://github.com/backnotprop/pstack/blob/main/skills/technical-writing/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Write or review docs, RFCs, READMEs, PR descriptions, and commit messages against a layered technical-writing standard. |
+| [`unslop`](https://github.com/backnotprop/pstack/blob/main/skills/unslop/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Cut AI tells from any writing. |
 
 ## Configuration
 
@@ -207,6 +209,7 @@ Lean Coding Agent builds on the work of others:
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) — the original grill-with-docs skill, forked and adapted as [`lean-grill-with-docs`](skills/lean-grill-with-docs/SKILL.md), plus the `handoff` and `tdd` skills installed by setup.
 - [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) — the `skill-creator` and `eli5` skills.
 - [github/awesome-copilot](https://github.com/github/awesome-copilot) — the `refactor` skill.
+- [backnotprop/pstack](https://github.com/backnotprop/pstack) — the `technical-writing` and `unslop` skills.
 - [Vercel's Skills CLI](https://github.com/vercel-labs/skills) — installation, tracking, and updates.
 - The research and writing cited in the [`define-conventions` rationale](docs/define-conventions-rationale.md), which shaped how conventions are captured.
 
