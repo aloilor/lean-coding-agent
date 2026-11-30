@@ -79,12 +79,12 @@ test('setup initializes project files and preserves project-owned content on rer
   await runFile(process.execPath, options, { env });
 
   await assertBaselinesMatchBundledReferences(project);
+  await assert.rejects(fs.stat(path.join(project, '.agents', 'lessons')), { code: 'ENOENT' });
 
   for (const relativePath of [
     'AGENTS.md',
     'CLAUDE.md',
     'AGENTS.override.md',
-    '.agents/lessons/LESSONS.md',
     '.agents/skill-overrides/tdd.md',
     '.codex/config.toml',
     '.codex/agents/planner.toml',
