@@ -11,6 +11,7 @@
 - **Scoped Impact** — every changed line must trace to the request or a necessary supporting refactor. Mention unrelated debt instead of fixing it.
 - **Settled Practice** — prefer standards, proven patterns, and established libraries when they fit; explain material deviations without cargo-cult citations.
 - **Verification** — define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
+- **Discuss Before Acting** — treat questions, opinion requests, and floated suggestions (for example, "what about renaming…") as discussion; change files only when the request or context clearly authorizes it.
 - **Explicit Omissions** — close every task with a brief `Did Not Do` note. State `No meaningful omissions` when none exist.
 
 Before non-trivial implementation:
@@ -33,16 +34,14 @@ Diagnose bugs before changing code. Present the symptom, evidence or likely root
 
 ## Self-Improvement
 
-- When the user corrects your behavior, suggest updating its authoritative prompt, workflow, guideline, or project context, or creating a lesson when appropriate. Ask for approval before saving the correction (for example, "Do you want to create this lesson?"). If the user already explicitly requested the update, proceed and state which you updated.
-- Add a lesson only for a reusable agent-behavior mistake with no better canonical owner; never record one-off details or duplicate existing policy.
-- Store one short rule per `.agents/lessons/<descriptive-name>.md`, and add a clickable one-line entry to `.agents/lessons/LESSONS.md`.
-- Review the lessons index and relevant linked lessons at the start of each session.
+- When the user corrects your behavior, suggest updating the file that owns it: the relevant prompt, workflow, skill override, or `docs/conventions/` file. Ask for approval before saving the correction (for example, "Do you want to add this to `docs/conventions/TESTING.md`?"). If the user already explicitly requested the update, proceed and state which file you updated.
+- Record only reusable rules; never record one-off details or duplicate existing policy.
 
 ## Context And Skills
 
 - This file is the shared baseline. Put project-specific shared rules in `docs/conventions/`.
 - For codebase work, read only the `docs/conventions/` files relevant to the task. For example, read `CODING-STANDARDS.md` for coding work, `TESTING.md` for testing, `CHANGE-PROCESS.md` for commits, PRs, and releases, and `DEPLOYMENT.md` for deploys and migrations. Include other convention files when the task scope calls for them; do not load unrelated convention files or load conventions for unrelated conversation or general tasks.
-- Read `.agents/lessons/LESSONS.md` when present, and follow `AGENTS.override.md` when it exists (local, private, git-ignored).
+- Follow `AGENTS.override.md` when it exists (local, private, git-ignored).
 - Before using a skill, check `.agents/skill-overrides/INDEX.md`. Apply a listed `<skill-name>.md` override before the skill and keep the index synchronized when adding overrides.
 
 ## Workflows
