@@ -281,10 +281,10 @@ test('setup reports installer failures and stops before later commands', async (
   await assert.rejects(fs.access(path.join(project, '.codex', 'agents')), { code: 'ENOENT' });
 });
 
-test('setup with --docs-dir points lean-grill-with-docs at the chosen folder and updates it on rerun', async (t) => {
+test('setup with --docs-dir points domain-modeling-fork at the chosen folder and updates it on rerun', async (t) => {
   const { project, env } = await setupFixture(t);
   const overrideDirectory = path.join(project, '.agents', 'skill-overrides');
-  const overridePath = path.join(overrideDirectory, 'lean-grill-with-docs.md');
+  const overridePath = path.join(overrideDirectory, 'domain-modeling-fork.md');
 
   await runFile(process.execPath, [setupScript, project, '--docs-dir', 'docs\\domain/'], { env });
 
@@ -297,7 +297,7 @@ test('setup with --docs-dir points lean-grill-with-docs at the chosen folder and
 
   assert.ok((await fs.readFile(overridePath, 'utf8')).includes('`knowledge/adr/` replaces `docs/conventions/adr/`'));
   const index = await fs.readFile(path.join(overrideDirectory, 'INDEX.md'), 'utf8');
-  assert.equal((index.match(/^- \[lean-grill-with-docs\]\(lean-grill-with-docs\.md\)/gm) ?? []).length, 1);
+  assert.equal((index.match(/^- \[domain-modeling-fork\]\(domain-modeling-fork\.md\)/gm) ?? []).length, 1);
   assert.match(index, /^- \[tdd\]\(tdd\.md\)/m);
 
   await runFile(process.execPath, [setupScript, project], { env });
@@ -306,11 +306,11 @@ test('setup with --docs-dir points lean-grill-with-docs at the chosen folder and
   await runFile(process.execPath, [setupScript, project, '--docs-dir', 'docs/conventions/'], { env });
   await assert.rejects(fs.access(overridePath), { code: 'ENOENT' });
   const restoredIndex = await fs.readFile(path.join(overrideDirectory, 'INDEX.md'), 'utf8');
-  assert.doesNotMatch(restoredIndex, /lean-grill-with-docs/);
+  assert.doesNotMatch(restoredIndex, /domain-modeling-fork/);
   assert.match(restoredIndex, /^- \[tdd\]\(tdd\.md\)/m);
 });
 
-test('setup without --docs-dir does not add a lean-grill-with-docs override', async (t) => {
+test('setup without --docs-dir does not add a domain-modeling-fork override', async (t) => {
   const { project, env } = await setupFixture(t);
 
   await runFile(process.execPath, [setupScript, project], { env });
@@ -320,24 +320,24 @@ test('setup without --docs-dir does not add a lean-grill-with-docs override', as
   await assert.rejects(fs.access(path.join(project, 'AGENTS.local.md')), { code: 'ENOENT' });
 
   const overrideDirectory = path.join(project, '.agents', 'skill-overrides');
-  await assert.rejects(fs.access(path.join(overrideDirectory, 'lean-grill-with-docs.md')), { code: 'ENOENT' });
-  assert.doesNotMatch(await fs.readFile(path.join(overrideDirectory, 'INDEX.md'), 'utf8'), /lean-grill-with-docs/);
+  await assert.rejects(fs.access(path.join(overrideDirectory, 'domain-modeling-fork.md')), { code: 'ENOENT' });
+  assert.doesNotMatch(await fs.readFile(path.join(overrideDirectory, 'INDEX.md'), 'utf8'), /domain-modeling-fork/);
 });
 
-test('setup with --docs-dir preserves a project-owned lean-grill-with-docs override', async (t) => {
+test('setup with --docs-dir preserves a project-owned domain-modeling-fork override', async (t) => {
   const { project, env } = await setupFixture(t);
   const overrideDirectory = path.join(project, '.agents', 'skill-overrides');
   await fs.mkdir(overrideDirectory, { recursive: true });
-  await fs.writeFile(path.join(overrideDirectory, 'lean-grill-with-docs.md'), 'Project-owned override\n');
+  await fs.writeFile(path.join(overrideDirectory, 'domain-modeling-fork.md'), 'Project-owned override\n');
 
   await assert.rejects(
     runFile(process.execPath, [setupScript, project, '--docs-dir', 'docs/domain'], { env }),
     (error) => {
-      assert.match(error.stderr, /lean-grill-with-docs\.md is project-owned/);
+      assert.match(error.stderr, /domain-modeling-fork\.md is project-owned/);
       return true;
     },
   );
-  assert.equal(await fs.readFile(path.join(overrideDirectory, 'lean-grill-with-docs.md'), 'utf8'), 'Project-owned override\n');
+  assert.equal(await fs.readFile(path.join(overrideDirectory, 'domain-modeling-fork.md'), 'utf8'), 'Project-owned override\n');
 });
 
 test('setup rejects a --docs-dir outside the target project before changing it', async (t) => {

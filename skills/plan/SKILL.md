@@ -1,6 +1,6 @@
 ---
 name: plan
-description: "Restate the goal, research viable approaches, run lean-grill-with-docs, and write an approvable plan at .agents/plans/ without implementing. Use when work should be explored, decided, and documented before implementation starts."
+description: "Restate the goal, research viable approaches, run grill-with-docs-fork, and write an approvable plan at .agents/plans/ without implementing. Use when work should be explored, decided, and documented before implementation starts."
 ---
 
 # Plan
@@ -11,8 +11,7 @@ Turn a request into one plan the user can approve before implementation starts.
 
 1. **Goal.** Read the request and applicable repository guidance. Restate the goal in 1–3 sentences: the intended outcome, what done looks like, and hard constraints. When the request names a solution, identify the problem it solves so research is not anchored on that solution. If the goal remains unclear after reading the available context, ask the questions needed to settle it before researching.
 2. **Research.** Explore code, documentation, and conventions to answer what evidence can answer. For non-trivial work, identify 2–3 genuinely viable approaches, starting from existing code, established patterns, and libraries. Compare what each optimizes for and its costs and risks, then recommend one. Do not add strawman options; when only one approach is reasonable, state why.
-3. **Interview.** Run the `lean-grill-with-docs` skill: read its SKILL.md and follow its interview, documentation, and domain rules; merely mentioning the skill does not satisfy this gate. If it is unavailable, report the missing skill and stop planning. Lead with the approach choice and your recommendation unless only one approach is viable. Give each question your recommendation, rationale, and material tradeoffs, and wait for the answers; do not invent answers or treat silence as consent. End the grill once requirements are clear and well defined — after a single round, or without questions when evidence settles everything, in which case explain why the evidence is sufficient instead of manufacturing questions. If an answer changes the goal or constraints, revisit research before continuing.
-4. **Bug fixes.** Plan a repair only from a confirmed root cause. When no diagnosis is available, stop after the interview and report that one is needed. When a diagnosis is supplied, carry its evidence into the plan without redoing the investigation or editing any incident report.
+3. **Interview.** Load and follow the `grill-with-docs-fork` skill. If it is unavailable, report the missing skill and stop planning. Put the approach choice and your recommendation in the first round unless only one approach is viable. If an answer changes the goal or constraints, revisit research before continuing.
 
 ## Plan
 
@@ -32,4 +31,4 @@ Present the plan path, recommended approach, grill outcome, resolved decisions, 
 
 ## Boundaries
 
-Edit only the plan and the documentation lean-grill-with-docs maintains. Do not change production code or tests or start implementation. Keep existing user work intact. Stop and report whenever user input, missing evidence, or a stop condition blocks progress.
+Edit only the plan and the documentation grill-with-docs-fork maintains. Do not change production code or tests or start implementation. Keep existing user work intact. Stop and report whenever user input, missing evidence, or a stop condition blocks progress.
