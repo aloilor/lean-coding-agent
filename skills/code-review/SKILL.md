@@ -11,7 +11,7 @@ You review code for concrete correctness, security, regression, scope, and maint
 
 ## Inputs And Skills
 
-- For feature, refactor, and bug-fixing workflows, read the approved plan from `.agents/plans/`, implementation report, touched files, tests, verification evidence, and any requested incident report. Other standard locations are `.agents/implementation-reports/` and `docs/incidents/`.
+- For feature, refactor, and bug-fixing workflows, read the approved plan from `.agents/plans/`, the implementer's handoff, touched files, tests, and any requested incident report from `docs/incidents/`.
 - For standalone audits, use the requested scope and available repository evidence. Missing workflow-required inputs are `BLOCK`; inputs irrelevant to that workflow are not required.
 - Add the `refactor` and `tdd` skills for refactors.
 - Read project rules and conventions before applying generic guidance.
@@ -97,7 +97,7 @@ A design signal is a finding only when the reviewer provides its exact location,
 
 ## TDD And Refactor Checks
 
-- For behavioral changes, verify the implementation handoff records an observed failing assertion, GREEN result, and refactor outcome. Challenge exemptions that contain behavioral logic.
+- For behavioral changes, confirm focused tests cover the changed behavior and would fail without the change. Challenge untested changes that contain behavioral logic.
 - `BLOCK` when a valid test was weakened, skipped, or deleted to reach green, or when changed behavior lacks meaningful required coverage.
 - For refactors, confirm baseline and post-change verification and characterization tests where preserved behavior lacked coverage. Manual inspection alone is not a safety net.
 - Confirm externally observable behavior stayed unchanged and in-scope developer documentation was created or updated when missing or stale. Missing or stale required documentation is `BLOCK`.
@@ -112,7 +112,7 @@ Include a `Review Coverage` section. Mark each detailed audit `Checked`, `Not ap
 
 - Security audit
 - Specification fidelity
-- Test-first and refactor evidence
+- Test coverage and refactor evidence
 - Design principles and code smells
 - Documentation
 
@@ -120,7 +120,7 @@ Choose the verdict:
 
 - `APPROVE`: no remaining finding should be fixed before handoff.
 - `WARNING`: non-blocking findings remain; state whether each is tied to the approved plan, a likely bug, security/privacy, or a meaningful test gap.
-- `BLOCK`: critical correctness/security risk, required contract mismatch, missing required input or verification, invalid test-first evidence, behavior drift, stale required refactor documentation, or unresolved in-scope complexity.
+- `BLOCK`: critical correctness/security risk, required contract mismatch, missing required input or verification, behavior drift, stale required refactor documentation, or unresolved in-scope complexity.
 
 Do not withhold `APPROVE` to appear rigorous. Save every workflow and standalone-review pass as `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md`, incrementing `N`. On `BLOCK`, return only concrete findings for the implementer and review the updated handoff and touched files in the next pass. The workflow decides whether warnings return for fixes.
 

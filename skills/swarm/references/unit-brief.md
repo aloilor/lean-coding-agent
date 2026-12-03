@@ -1,7 +1,7 @@
 # Unit Brief
 
 Fill one brief per Work Unit and send it as the worker's whole prompt. Replace
-every placeholder; keep the rules and the handoff format verbatim.
+every placeholder; keep the rules verbatim.
 
 ```markdown
 Use the `implement` skill in Swarm Unit Mode.
@@ -20,17 +20,8 @@ Rules:
 - Other workers are editing other files in this working tree right now. Do not
   revert, format, or touch their changes.
 - Do not commit, stage, or stash.
-- Run only this unit's verification, not the full suite.
-- Do not write an implementation report; return the handoff below.
 - If the work needs a file outside the owned set or a decision the plan does
   not make, stop and return BLOCKED.
 
-End with this handoff and nothing after it:
-
-Status: PASS | FAIL | BLOCKED
-Changed files: <paths>
-Acceptance criteria: <ID — Done / Partial / Not done — evidence>
-Test-first evidence: <RED assertion observed, GREEN result, refactor; or a named exemption>
-Verification: <command — result>
-Deviations or blockers: <what and why, or None>
+End with the `implement` handoff and nothing after it.
 ```

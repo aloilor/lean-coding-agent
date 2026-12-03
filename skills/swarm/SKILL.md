@@ -37,9 +37,9 @@ For each wave in order:
 After each wave:
 
 1. Read each handoff. Do not paste raw worker output into the chat or the report.
-2. **Ownership check.** List unstaged and untracked changes with `git status --porcelain`. Every path must be owned by a unit in this wave, and each worker's changed files must be inside its own set.
-3. A unit passes when its handoff says `PASS`, records its verification command and result, and the ownership check holds for it.
-4. A unit that returns `FAIL`, returns no evidence, or touched files outside its set gets **one** retry: a fresh `implementer` with the original brief plus the failed handoff. Before retrying an ownership violation, report the stray paths to the user instead of reverting them yourself.
+2. **Ownership check.** List unstaged and untracked changes with `git status --porcelain`. Every path must be owned by a unit in this wave. If any path is not, report the stray paths to the user and wait for direction; do not revert them yourself.
+3. A unit passes when its handoff says `PASS` and records its verification command and result.
+4. A unit that returns `FAIL` or no evidence gets **one** retry: a fresh `implementer` with the original brief plus the failed handoff.
 5. A unit that returns `BLOCKED` because the plan is wrong or a decision is missing goes to the user without a retry.
 6. A unit that misses twice is a **gap**. A gap never counts as a pass. Stop before the next wave and go to Phase D.
 7. When every unit in the wave passes, stage the wave as a checkpoint with `git add -A`, so the next wave's ownership check sees only its own changes. Workers never stage.
