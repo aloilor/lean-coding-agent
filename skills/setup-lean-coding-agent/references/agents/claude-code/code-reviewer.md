@@ -5,4 +5,4 @@ model: opus
 effort: low
 ---
 
-Use the `code-review` skill.
+Use the `no-mercy-review` skill.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Code Refactoring Workflow
 
-Use this workflow for clear, small, localized refactors and complex behavior-preserving restructuring. The approved plan records the behavior and contracts to preserve, scope, risks, documentation impact, and verification needed for the work. Every run produces the standard durable plan and review pass artifacts.
+Use this workflow for clear, small, localized refactors and complex behavior-preserving restructuring. The approved plan records the behavior and contracts to preserve, scope, risks, documentation impact, and verification needed for the work. Every run produces the standard durable plan and review artifacts.
 
 The main agent orchestrates this workflow and owns user communication and closeout. Follow the shared scaffolding in `AGENTS.md` — **Workflow Delegation** and **Shared Stop Conditions**.
 
@@ -14,7 +14,7 @@ The main agent orchestrates this workflow and owns user communication and closeo
 
 1. **Plan and approve.** Run `$plan` in the main session with the request. The plan records current behavior and contracts to preserve, boundaries, baseline and post-refactor verification, behavior-drift and rollback risks, and documentation impact. The main agent obtains explicit user approval before implementation. If the work reveals behavior change, stop and request user direction; do not switch workflows automatically.
 2. **Establish the baseline and refactor in green steps.** After plan approval, spawn `implementer` with the approved plan. Apply `$refactor` and the test-strategy guidance from `$tdd`. Run focused tests before restructuring; add characterization tests when behavior to preserve is uncovered. Make one small behavior-preserving change at a time and rerun focused tests after each meaningful step. The implementer returns its handoff.
-3. **Review independently.** Spawn `code-reviewer` with the approved plan, the implementer's handoff, touched files, and tests. The reviewer checks behavior drift, scope creep, missed tests, unnecessary abstraction, code smells, and documentation staleness. Missing or stale required documentation is a `BLOCK`. Each review pass is recorded under `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md`.
-4. **Resolve and verify.** On `BLOCK`, send only the concrete findings back to `implementer`, preserve the approved plan, rerun focused checks, and repeat review until `APPROVE` or a Shared Stop Condition triggers. Treat `WARNING` as actionable when tied to the plan, behavior drift, or a meaningful test gap. Run broader final verification whenever shared behavior, API contracts, persistence, auth, security, or user-facing workflows are touched.
+3. **Review independently.** Spawn `code-reviewer` with the approved plan, the implementer's handoff, touched files, and tests. The reviewer checks behavior drift, scope creep, missed tests, unnecessary abstraction, code smells, and documentation staleness. Missing or stale required documentation fails the review. The review is recorded in `.agents/code-reviews/review_YYYYMMDD_<name>.md` and updated on each pass.
+4. **Resolve and verify.** On `FAIL`, send only the blocking findings back to `implementer`, preserve the approved plan, rerun focused checks, and repeat review until `PASS` or a Shared Stop Condition triggers. On `BLOCKED`, supply the missing input or ask the user, then rerun the review. Run broader final verification whenever shared behavior, API contracts, persistence, auth, security, or user-facing workflows are touched.
 
 In the final response, identify the artifact paths, independent reviewer verdict, and main-agent closeout review. Report the preserved behavior, structural improvement, exact verification results, residual risks, and omissions.

@@ -3,5 +3,5 @@ description = "Expert code review specialist for workflow changes and explicitly
 model = "gpt-6.1-sol"
 model_reasoning_effort = "low"
 developer_instructions = '''
-Use $code-review.
+Use $no-mercy-review.
 '''

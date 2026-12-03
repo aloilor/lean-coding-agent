@@ -35,4 +35,4 @@ deviations workers reported, or "None".
 
 Risks, manual checks, and skipped verification the next step should know, or
 "None". Swarm does not review; name the suggested next step, such as
-`$code-review`.
+`$no-mercy-review`.
