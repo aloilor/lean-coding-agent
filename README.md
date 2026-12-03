@@ -87,7 +87,10 @@ Setup only writes inside your project, and every change shows up in `git status`
 
 - [`setup-lean-coding-agent`](skills/setup-lean-coding-agent/SKILL.md) — install the baseline into the current project.
 - [`define-conventions`](skills/define-conventions/SKILL.md) — create or update `docs/conventions/` by grilling you on the non-obvious rules your repository cannot show, including excellent code to imitate.
-- [`lean-grill-with-docs`](skills/lean-grill-with-docs/SKILL.md) — clarify plans against project terminology and documented decisions. Forked and adapted from [Matt Pocock's original skill](https://github.com/mattpocock/skills).
+- [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md) — grill a plan or design while recording its glossary terms and ADRs; runs `grilling-fork` and `domain-modeling-fork`. `plan` runs it.
+- [`grill-me-fork`](skills/grill-me-fork/SKILL.md) — user-invoked shortcut to `grilling-fork` for plans and designs that need no project docs.
+- [`grilling-fork`](skills/grilling-fork/SKILL.md) — interview you about a plan or design one round of questions at a time, looking facts up through the `explorer` subagent.
+- [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) — sharpen project terminology and record `GLOSSARY.md` terms and ADRs in `docs/conventions/`.
 - [`feature-specification`](skills/feature-specification/SKILL.md) — write a client-approvable feature spec from a fixed template.
 
 ### Change workflows
@@ -155,7 +158,7 @@ The defaults spend on judgment and save on execution. Planning runs in your main
 | `code-reviewer` | Independently reviews changes. | `gpt-6.1-sol`, `low` | `opus`, `low` |
 | `bug-diagnostician` | Investigates bugs. | `gpt-6-luna`, `xhigh` | `haiku`, `xhigh` |
 | `implementer` | Carries out approved plans. | `gpt-6-luna`, `xhigh` | `haiku`, `xhigh` |
-| `explorer` | Looks up facts for `lean-grill-with-docs`. | `gpt-6-luna`, `high` | `haiku`, `high` |
+| `explorer` | Looks up facts for `grilling-fork`. | `gpt-6-luna`, `high` | `haiku`, `high` |
 
 Each entry shows the model and its reasoning effort.
 
@@ -169,7 +172,7 @@ Overrides add project guidance to an installed skill without changing the skill 
 
 For example, the bundled [`tdd` override](skills/setup-lean-coding-agent/references/skill-overrides/tdd.md) applies the baseline's testing guidance whenever tests are planned, written, or reviewed. To add your own, create a matching Markdown file in `.agents/skill-overrides/` and link it from `INDEX.md`. Setup refreshes bundled override files while preserving your index entries.
 
-To keep `lean-grill-with-docs` documentation somewhere other than the default `docs/conventions/GLOSSARY.md` and `docs/conventions/adr/`, choose a folder during setup (`--docs-dir docs/domain`). Setup generates the matching override for you.
+To keep `domain-modeling-fork` documentation somewhere other than the default `docs/conventions/GLOSSARY.md` and `docs/conventions/adr/`, choose a folder during setup (`--docs-dir docs/domain`). Setup generates the matching override for you.
 
 ## Updating
 
@@ -204,7 +207,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Lean Coding Agent builds on the work of others:
 
-- [Matt Pocock's skills](https://github.com/mattpocock/skills) — the original grill-with-docs skill, forked and adapted as [`lean-grill-with-docs`](skills/lean-grill-with-docs/SKILL.md), plus the `handoff` and `tdd` skills installed by setup.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills) — the original `grill-with-docs`, `grill-me`, `grilling`, and `domain-modeling` skills, forked as [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md), [`grill-me-fork`](skills/grill-me-fork/SKILL.md), [`grilling-fork`](skills/grilling-fork/SKILL.md), and [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) with only their skill names, subagent, paths, and invocation policy changed, plus the `handoff` and `tdd` skills installed by setup.
 - [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) — the `skill-creator` and `eli5` skills.
 - [github/awesome-copilot](https://github.com/github/awesome-copilot) — the `refactor` skill.
 - [backnotprop/pstack](https://github.com/backnotprop/pstack) — the `technical-writing` and `unslop` skills.

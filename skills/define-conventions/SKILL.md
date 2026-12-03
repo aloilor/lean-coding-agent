@@ -14,7 +14,7 @@ Reach a shared understanding with the user about how work should be done in this
 | `DEPLOYMENT.md` | Environments and URLs, how deploys happen, migration rollout, rollback, hotfixes, incidents, flags, observability | [references/DEPLOYMENT.md](references/DEPLOYMENT.md) |
 | `CHANGE-PROCESS.md` | Branching, commits, PRs, reviews, releases, docs that change with code | [references/CHANGE-PROCESS.md](references/CHANGE-PROCESS.md) |
 
-Create a file only when it has content. Add another file, such as `SECURITY.md`, only when the grill produces enough rules on one topic to justify loading it separately. In a monorepo, keep one root `docs/conventions/` and name the package inside any rule that applies to only one. `GLOSSARY.md` and `adr/` belong to `lean-grill-with-docs`.
+Create a file only when it has content. Add another file, such as `SECURITY.md`, only when the grill produces enough rules on one topic to justify loading it separately. In a monorepo, keep one root `docs/conventions/` and name the package inside any rule that applies to only one. `GLOSSARY.md` and `adr/` belong to `domain-modeling-fork`.
 
 ## Whose Word Counts
 
@@ -47,10 +47,10 @@ Read-only lookups such as `git log`, `rg`, and file reads are fine. Never run mi
 
 ## Process
 
-1. **Check the grill is available.** This skill depends on `$lean-grill-with-docs`. If it is not in the session, read `.agents/skills/lean-grill-with-docs/SKILL.md`. If neither exists, stop and tell the user to install it with `npx skills add aloilor/lean-coding-agent`.
+1. **Check the grill is available.** This skill depends on `$grilling-fork`. If it is not in the session, read `.agents/skills/grilling-fork/SKILL.md`. If neither exists, stop and tell the user to install it with `npx skills add aloilor/lean-coding-agent`.
 2. **Scan.** Read `docs/conventions/`, `README`, `CONTRIBUTING`, `docs/`, CI config, and whatever the guides list under "Look at". If convention files already exist, follow **Updating** below.
 3. **Agree the agenda.** Say the result is a proposal, then show the areas you plan to grill and let the user drop any or add their own. Ask what agents or new contributors keep getting wrong that the list misses, because the guides can only prompt for what they name. Grill an added topic with the area it fits best, or give it its own file if it fits none. An area that seems not to apply, like deployment for a library, gets one confirming question and is then skipped with no file.
-4. **Grill one area at a time**, in this order: change process, testing, deployment, coding standards. Coding standards comes last so exemplar review benefits from the earlier rules. For each area, read its guide and run `$lean-grill-with-docs` on that area alone, so a round stays a size someone can answer. Always ask what agents may do alone in that area.
+4. **Grill one area at a time**, in this order: change process, testing, deployment, coding standards. Coding standards comes last so exemplar review benefits from the earlier rules. For each area, read its guide and run `$grilling-fork` on that area alone, so a round stays a size someone can answer. Always ask what agents may do alone in that area.
 5. **Keep evidence from anchoring the answer.** The grill words questions so "yes" accepts your recommendation, which turns bad code into policy if the recommendation comes from frequency. On questions about what should be true, show the split ("12 files do X, 3 do Y") and recommend on quality. When no candidate is good, ask an open question.
 6. **Draft and confirm each area before moving on.** Re-test every line against **What Earns A Line**, show the draft, and write the file once the user confirms. Writing per area means stopping halfway keeps finished work.
 7. **Report in chat.** List files changed, rules added, changed, and removed, and open questions. Leave everything uncommitted so the team can review it.
