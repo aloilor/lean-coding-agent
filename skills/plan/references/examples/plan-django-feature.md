@@ -134,6 +134,14 @@ class OrderCancelView(APIView):
 `is_cancellable()` is a pure check on the model; anything with side effects
 stays in the service, so models keep not importing other apps.
 
+## Work Units
+
+Single unit — waves could put `cancel_order()` in wave 1 and the view and
+admin action in wave 2, but wave 1 holds nearly all the work and risk (locking,
+on-commit side effects, the race test), while wave 2 is a thin view and a
+one-line admin change. Parallelism would save minutes and add two more workers'
+setup cost, plus a hand-off of `orders/tests/test_cancel_order.py`.
+
 ## Risks (conditional)
 
 - The admin action now rejects cancels outside the window that staff could do

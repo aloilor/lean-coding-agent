@@ -51,7 +51,7 @@ Non-behavioral documentation, configuration, generated output, and explicit spik
 
 ## Implementation Handoff
 
-Read [references/implementation-report.md](references/implementation-report.md) and use it to create or update `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md` for every feature, refactor, and bug-fixing workflow, and for every direct run of this skill. Keep its core headings, scale detail to the work, and mark conditional sections `Not applicable` with a reason. Include the applicable items below:
+Read [references/implementation-report.md](references/implementation-report.md) and use it to create or update `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md` for every feature, refactor, and bug-fixing workflow, and for every direct run of this skill; Swarm Unit Mode returns a handoff instead. Keep its core headings, scale detail to the work, and mark conditional sections `Not applicable` with a reason. Include the applicable items below:
 
 - Source plan, incident report, or direct request.
 - Implemented requirements or behavior and each touched file's purpose.
@@ -60,6 +60,15 @@ Read [references/implementation-report.md](references/implementation-report.md) 
 - Verification commands and results, including failures or checks not run with reasons.
 - For bug fixes: confirmed root cause, fix, verification, follow-ups, and draft incident path when one exists. Do not edit an incident report; the reviewer finalizes it.
 - Review-fix history keyed by the review's stable finding IDs, plan drift, residual risks, manual checks, and skipped tests.
+
+## Swarm Unit Mode
+
+When a `swarm` brief assigns you one Work Unit:
+
+- Your scope is the unit's acceptance criteria and owned files. Create or edit only those files; other workers share the working tree.
+- Follow the implementation loop and test-first rules above, but run only the unit's verification; the orchestrator runs the broader checks.
+- Do not commit, stage, stash, or write an implementation report. End with the handoff format in your brief.
+- Return `BLOCKED` when the work needs a file outside your set or a decision the plan does not make.
 
 ## Review-Fix Mode
 

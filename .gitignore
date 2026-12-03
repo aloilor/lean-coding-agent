@@ -5,6 +5,7 @@
 .agents/refactor-briefs/
 .agents/implementation-plans/
 .agents/implementation-reports/
+.agents/swarm-reports/
 AGENTS.override.md
 node_modules/
 __pycache__/

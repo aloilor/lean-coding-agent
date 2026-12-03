@@ -132,6 +132,19 @@ point for `req.apiKey.id` → under limit: set headers, continue; over limit: `4
 limiter error: log, continue. The library is used directly; a wrapper interface
 would add an abstraction with a single implementation.
 
+## Work Units
+
+| Unit | ACs | Owns (files) | Wave | Uses contracts | Verification |
+| --- | --- | --- | --- | --- | --- |
+| U-1 | AC-3 | `migrations/*_add_rate_limit_per_minute.ts`, `src/data/api-keys.ts`, `test/data/api-keys.test.ts` | 1 | `ApiKeyRepository.rateLimitPerMinute` | `npm test -- api-keys` passes |
+| U-2 | AC-1, AC-3, AC-4, AC-5, AC-6 | `src/http/middleware/rate-limit.ts`, `test/http/rate-limit.test.ts`, `src/http/app.ts`, `package.json`, `package-lock.json`, `docs/api/rate-limits.md` | 1 | `rateLimit`, `RateLimitOptions`, `ApiKeyRepository.rateLimitPerMinute` (stubbed) | `npm test -- rate-limit` passes |
+| U-3 | AC-2, AC-7 | `test/integration/rate-limit-multi.test.ts` | 2 | All of the above | `npm run test:integration -- rate-limit-multi` passes; `npm run bench -- /v1/orders` within 5 ms p99 of the pre-change run |
+
+Split justification: the repository method and the middleware meet only at the
+fixed `rateLimitPerMinute` signature, so U-1 and U-2 share no files and run in
+parallel; U-2's unit tests stub the repository. U-3 needs both the migrated
+column and the mounted middleware, so it runs in wave 2.
+
 ## Risks (conditional)
 
 - Wrong default locks out heavy legitimate clients. Mitigation: ship with metrics

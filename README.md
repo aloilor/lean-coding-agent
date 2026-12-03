@@ -130,6 +130,10 @@ Workflows run `plan` in the main session, and each workflow subagent loads one o
 
 In Claude Code, `/plan` and `/code-review` are also built-in commands, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request (for example, "use the `plan` skill").
 
+### Parallel implementation
+
+- [`swarm`](skills/swarm/SKILL.md) — user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits; run `code-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
+
 ### Engineering and Git
 
 - [`conventional-commit`](skills/conventional-commit/SKILL.md) — create Conventional Commits when asked to commit, and push when asked.

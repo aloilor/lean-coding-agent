@@ -68,6 +68,10 @@ orders list [--status <status>] [--json]
 
 Not applicable — one existing command adopts an existing helper.
 
+## Work Units
+
+Single unit — three small edits to one command, its test, and its docs.
+
 ## Risks (conditional)
 
 Not applicable — additive flag.
