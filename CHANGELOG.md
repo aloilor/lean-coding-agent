@@ -1,5 +1,23 @@
 # lean-coding-agent
 
+## 5.0.0
+
+### Major Changes
+
+- [#23](https://github.com/aloilor/lean-coding-agent/pull/23) [`66fef75`](https://github.com/aloilor/lean-coding-agent/commit/66fef75a069a48cb3973c550bb435fc161839aa5) Thanks [@aloilor](https://github.com/aloilor)! - Replace `lean-grill-with-docs` with `grill-with-docs-fork`, `grill-me-fork`, `grilling-fork`, and `domain-modeling-fork`, forks of Matt Pocock's `grill-with-docs`, `grill-me`, `grilling`, and `domain-modeling` skills. The forks stay as close to upstream as possible: `grill-with-docs-fork` runs `grilling-fork` and `domain-modeling-fork` and can be called by `plan`, `grill-me-fork` is a user-invoked shortcut to `grilling-fork`, `grilling-fork` looks facts up through the `explorer` subagent, and `domain-modeling-fork` keeps `GLOSSARY.md` and ADRs in `docs/conventions/`. `plan` runs `grill-with-docs-fork` and no longer cuts the grill short, `define-conventions` runs only `grilling-fork`, and setup's `--docs-dir` override now targets `domain-modeling-fork`.
+
+  BREAKING CHANGE: the `lean-grill-with-docs` skill is removed. To migrate, run `npx skills remove lean-grill-with-docs`, then `npx skills add aloilor/lean-coding-agent --skill grill-with-docs-fork --skill grill-me-fork --skill grilling-fork --skill domain-modeling-fork`. If you used `--docs-dir`, delete `.agents/skill-overrides/lean-grill-with-docs.md` and its `INDEX.md` entry, then rerun setup with the same `--docs-dir`.
+
+- [`19803ed`](https://github.com/aloilor/lean-coding-agent/commit/19803edf608292d5a7aa6de41ec6e1eb4d1d9b85) Thanks [@aloilor](https://github.com/aloilor)! - Rename `git-conventional-commit` to `conventional-commit` and trim it to its essential rules. It now also covers failed hooks and required commit trailers.
+
+  BREAKING CHANGE: the `git-conventional-commit` skill is now `conventional-commit`. To migrate, run `npx skills remove git-conventional-commit`, then `npx skills add aloilor/lean-coding-agent --skill conventional-commit`.
+
+### Patch Changes
+
+- [#23](https://github.com/aloilor/lean-coding-agent/pull/23) [`66fef75`](https://github.com/aloilor/lean-coding-agent/commit/66fef75a069a48cb3973c550bb435fc161839aa5) Thanks [@aloilor](https://github.com/aloilor)! - Remove the bug-fix step from `plan`. `workflow-bug-fixing` already decides when diagnosis happens, and the plan template already asks for the confirmed root cause.
+
+- [`1dcc3ef`](https://github.com/aloilor/lean-coding-agent/commit/1dcc3efa2c82b3199ec29af6ebf0787b15237a2d) Thanks [@aloilor](https://github.com/aloilor)! - Remove the "Explicit Omissions" principle from the baseline `AGENTS.md`. Agents no longer have to end every task with a `Did Not Do` note.
+
 ## 4.0.0
 
 ### Major Changes
