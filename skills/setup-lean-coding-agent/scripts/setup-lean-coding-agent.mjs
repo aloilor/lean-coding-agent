@@ -61,6 +61,7 @@ const ignoredAgentFiles = [
   '.agents/code-reviews/',
   '.agents/plans/',
   '.agents/implementation-reports/',
+  '.agents/swarm-reports/',
   '.agents/tasks/',
   '.codex/tasks/',
 ];

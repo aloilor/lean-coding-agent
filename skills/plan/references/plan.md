@@ -73,6 +73,17 @@ endpoints, CLI flags, events, or data shapes that cross a module boundary.
 
 <Non-obvious structure or runtime flow, when the table and steps do not make it clear.>
 
+## Work Units
+
+Single unit | split for parallel implementation with `swarm`:
+
+| Unit | ACs | Owns (files) | Wave | Uses contracts | Verification |
+| --- | --- | --- | --- | --- | --- |
+| U-1 | AC-1 | <every file the unit may write, tests included> | 1 | <Interfaces And Contracts entries, or None> | <command and expected result> |
+
+Split justification: <why these N units, why each wave's units are independent,
+and why the waves are ordered this way>
+
 ## Risks (conditional)
 
 Material risks, mitigations, and rollback considerations.

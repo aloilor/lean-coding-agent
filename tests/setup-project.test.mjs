@@ -174,6 +174,7 @@ test('setup initializes project files and preserves project-owned content on rer
   );
   const ignoreRules = await fs.readFile(path.join(project, '.gitignore'), 'utf8');
   assert.match(ignoreRules, /^AGENTS\.override\.md$/m);
+  assert.match(ignoreRules, /^\.agents\/swarm-reports\/$/m);
   assert.equal((await loggedCommands(commandLog)).length, 12);
 });
 
