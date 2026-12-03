@@ -1,19 +1,15 @@
 ---
-name: git-conventional-commit
-description: Create Conventional Commits 1.0.0 when the user explicitly asks to commit, and push when they also ask to push. Do not use for requests that only ask to propose a commit message, review changes, or stage files.
+name: conventional-commit
+description: Create Conventional Commits 1.0.0 when the user explicitly asks to commit, and push when they also ask to push. Not for requests that only ask to propose a message, review changes, or stage files.
 ---
 
-# Git Conventional Commit
+# Conventional Commit
 
-1. Read `git status --short` and `git diff HEAD`.
-2. Commit the whole worktree unless the user narrows the scope, splitting unrelated changes into logical commits. Include changes that predate the session or were written manually. Ask only when boundaries are materially ambiguous.
-3. Stage each commit with `git add <paths>` or `git add -A`, check it with `git diff --cached --stat`, and commit as `<type>[optional scope][!]: <description>`. Use a short lowercase scope only when it adds context, and an imperative, repository-specific description without a trailing period. Add a body or footers only for durable context, issue references, or a `BREAKING CHANGE:` explanation.
-4. Repeat until `git status --short` is empty or only explicitly excluded changes remain; report those and the instruction that excluded them. Never create an empty commit; report when there is nothing to commit.
+1. Inspect `git status --short` and `git diff HEAD`.
+2. Commit the whole worktree, including changes made before the session or by hand, unless the user narrows the scope. Split unrelated changes into logical commits; ask only when the split is materially ambiguous.
+3. Write each message as `<type>[scope][!]: <description>`. Add a body or footers only for durable context, issue references, `BREAKING CHANGE:`, or trailers the environment requires. If a hook fails, fix the cause or report it.
+4. End with a clean worktree, or report what was left out and which instruction excluded it.
 
-## Push
+When asked to push, run `git push` after the commits succeed, using `git push --set-upstream origin HEAD` if the branch has no upstream. If the push fails, report the error; do not rebase or retry another way.
 
-Only when the user asks to push, and only after the commits succeed: run `git push`, or `git push --set-upstream origin HEAD` when the branch has no upstream. If HEAD is detached or there is no upstream and no `origin`, stop and report what is missing. If the push is rejected, report the error; do not rebase or retry with another push mode.
-
-## Safety
-
-Never discard or overwrite user changes, amend, rewrite history, force-push, or run destructive commands such as `git reset --hard`, `git checkout -- <path>`, or `git clean -fd` unless the user explicitly asks.
+Never amend, rewrite history, force-push, bypass hooks with `--no-verify`, or discard changes unless the user explicitly asks.
