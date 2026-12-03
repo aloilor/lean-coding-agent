@@ -224,13 +224,13 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
 const roleSkills = [
   ['plan', 'plan.md'],
   ['diagnose', 'incident-report.md'],
-  ['implement', 'implementation-report.md'],
+  ['implement', null],
   ['code-review', 'code-review.md'],
 ];
 
 const subagentSkills = [
   ['bug-diagnostician', 'diagnose', 'incident-report.md'],
-  ['implementer', 'implement', 'implementation-report.md'],
+  ['implementer', 'implement', null],
   ['code-reviewer', 'code-review', 'code-review.md'],
 ];
 
@@ -240,8 +240,10 @@ test('role skills allow model invocation and bundle the artifact template they w
     const contents = await fs.readFile(path.join(skillDirectory, 'SKILL.md'), 'utf8');
     assert.match(contents, new RegExp(`^name: ${skill}$`, 'm'));
     assert.doesNotMatch(contents, /^disable-model-invocation:/m);
-    assert.ok(contents.includes(`references/${artifact}`), `${skill} points at its bundled template`);
-    await fs.access(path.join(skillDirectory, 'references', artifact));
+    if (artifact) {
+      assert.ok(contents.includes(`references/${artifact}`), `${skill} points at its bundled template`);
+      await fs.access(path.join(skillDirectory, 'references', artifact));
+    }
     assert.doesNotMatch(await fs.readFile(path.join(skillDirectory, 'agents', 'openai.yaml'), 'utf8'), /allow_implicit_invocation/);
   }
 });

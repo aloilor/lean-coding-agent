@@ -5,7 +5,7 @@ Use this workflow for a feature or behavior change, from a small change through 
 ## Process
 
 1. Run `grill-with-docs-fork`, inspect the relevant code and documentation, then write a plan at `.agents/plans/plan_YYYYMMDD_<name>.md`. Get explicit user approval before implementation.
-2. After approval, have the implementer work test-first through RED, GREEN, and REFACTOR. Record implementation and verification evidence in `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md`.
+2. After approval, have the implementer work test-first through RED, GREEN, and REFACTOR, then return a short handoff with acceptance-criteria status, verification results, and deviations.
 3. Have the code reviewer assess the change independently and record each pass at `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md`.
 4. Resolve concrete `BLOCK` findings with the implementer and repeat focused checks and review. Address `WARNING` findings when they identify a plan issue, likely bug, security or privacy risk, or meaningful test gap.
 5. The main agent runs relevant closeout verification, inspects the final diff, and reports behavior, verification, and residual risks.
@@ -13,7 +13,6 @@ Use this workflow for a feature or behavior change, from a small change through 
 ## Artifacts
 
 - Approved plan: `.agents/plans/plan_YYYYMMDD_<name>.md`
-- Implementation report: `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md`
 - One or more review passes: `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md`
 
 ## Flow
@@ -31,7 +30,7 @@ flowchart TD
     I --> J[Run focused verification]
     J --> K{More behaviors to cover?}
     K -->|Yes, next slice| G
-    K -->|No| L[Implementation report with TDD evidence]
+    K -->|No| L[Implementer handoff]
     L --> M[Code reviewer]
     M --> N{Review result}
     N -->|APPROVE| O[Main-agent closeout]

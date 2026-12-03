@@ -42,7 +42,7 @@ New and still-open findings, ordered by severity, or "No findings."
 
 - Reviewed change: <commit, diff, or requested scope>
 - Plan/specification: <link or not applicable>
-- Implementation report: <link or not applicable>
+- Implementer handoff: <supplied or not applicable>
 - Incident investigation: <link or not applicable>
 - Missing required inputs: <list or None>
 
@@ -71,13 +71,13 @@ Status: Checked | Not applicable | Incomplete
 
 If no originating contract applies, explain why this section is not applicable.
 
-### Test-First And Refactor Evidence
+### Test Coverage And Refactor Evidence
 
 Status: Checked | Not applicable | Incomplete
 
-Describe the applicable failing assertion, GREEN result, refactor outcome, and
-baseline and post-change verification evidence. Explain coverage gaps or
-exemptions and link any findings by ID.
+Describe test coverage for the changed behavior, any weakened, skipped, or
+deleted tests, and baseline and post-change verification for refactors. Explain
+coverage gaps and link any findings by ID.
 
 ### Design Principles And Code Smells
 

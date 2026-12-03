@@ -5,7 +5,8 @@ Result: Complete | Stopped at wave <n> — <reason>
 
 <!-- Keep the headings and scale detail to the run. Replace placeholders;
 remove drafting guidance from the completed report. Summarize handoffs; do not
-paste raw worker output. -->
+paste raw worker output. Fill Changed files from `git status`, matched to each
+unit's owned files. -->
 
 ## Units
 

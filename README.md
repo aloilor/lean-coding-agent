@@ -70,14 +70,14 @@ Setup only writes inside your project, and every change shows up in `git status`
 
 </details>
 
-`docs/conventions/` is written by [`define-conventions`](skills/define-conventions/SKILL.md), not by setup. Incident reports in `docs/incidents/` can be committed. Plans, implementation reports, and code reviews are git-ignored by default.
+`docs/conventions/` is written by [`define-conventions`](skills/define-conventions/SKILL.md), not by setup. Incident reports in `docs/incidents/` can be committed. Plans and code reviews are git-ignored by default.
 
 ## Design choices
 
 - **Short instructions.** Workflows coordinate four subagents: diagnostician, implementer, reviewer, and explorer.
 - **A shared baseline, adapted to each project.** The baseline combines shared engineering rules in [`AGENTS.md`](AGENTS.md) with predefined skills, workflows, and subagents. Separate files under `docs/conventions/` capture your project's coding standards, testing, deployment, and change process, loaded only when relevant. [`define-conventions`](skills/define-conventions/SKILL.md) scans your repository for evidence, then grills you on the rules it cannot show. [See why](docs/define-conventions-rationale.md).
 - **Explicit workflow boundaries.** Bug repairs require an approved diagnosis, refactors stop if behavior would change, and reviews don't edit code. Workflows also stop if success would require weakening a test or expanding the approved scope.
-- **Written task records.** Plans, implementation reports, reviews, and any requested incident reports preserve scope, decisions, and verification evidence across context compaction and sessions.
+- **Written task records.** Plans, reviews, and any requested incident reports preserve scope, decisions, and verification evidence across context compaction and sessions.
 - **Models follow the work.** By default, setup spends on judgment and saves on execution: stronger models plan and review, and cheaper models diagnose, implement, and look things up. See [Model defaults](#model-defaults).
 - **Separate skill overrides.** [Overrides](#skill-overrides) add project guidance without editing installed skills, allowing those skills to receive upstream updates.
 
@@ -111,11 +111,10 @@ Each workflow leaves a written record of the agreed scope, decisions, and verifi
 | Record | Path |
 | --- | --- |
 | Approved plan | `.agents/plans/plan_YYYYMMDD_<name>.md` |
-| Implementation report | `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md` |
 | Review pass | `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md` |
 | Incident report, only on request | `docs/incidents/incident_YYYYMMDD_<name>.md` |
 
-Each skill below bundles the template for the record it writes.
+Each skill below that writes a record bundles its template.
 
 ### Plan, diagnose, implement, and review
 
@@ -125,7 +124,7 @@ Workflows run `plan` in the main session, and each workflow subagent loads one o
 | --- | --- | --- | --- |
 | [`plan`](skills/plan/SKILL.md) | Main agent | Approved plan | [plan.md](skills/plan/references/plan.md) |
 | [`diagnose`](skills/diagnose/SKILL.md) | `bug-diagnostician` | Investigation, plus an incident draft on request | [incident-report.md](skills/diagnose/references/incident-report.md) |
-| [`implement`](skills/implement/SKILL.md) | `implementer` | Implementation report | [implementation-report.md](skills/implement/references/implementation-report.md) |
+| [`implement`](skills/implement/SKILL.md) | `implementer` | Short handoff in chat, no file | None |
 | [`code-review`](skills/code-review/SKILL.md) | `code-reviewer` | Review pass | [code-review.md](skills/code-review/references/code-review.md) |
 
 In Claude Code, `/plan` and `/code-review` are also built-in commands, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request (for example, "use the `plan` skill").

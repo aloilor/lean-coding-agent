@@ -79,4 +79,4 @@ Prefer building the seam over testing private internals, monkeypatching globals,
 - The test level matches the risk.
 - The tests are deterministic, isolated, and parallel-safe.
 - Green was reached by fixing production code, not weakening tests.
-- Relevant focused and broader verification commands pass.
+- Relevant focused verification passes; broader checks run where the caller requires them.
