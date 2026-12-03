@@ -102,7 +102,6 @@ Workflows are user-invoked only: name one in your request to start it. The Claud
 | [`workflow-feature-development`](skills/workflow-feature-development/SKILL.md) | Changing externally observable behavior. | Approve a plan, implement test-first, then review and verify. | [Feature development](docs/workflows/feature-development.md) |
 | [`workflow-bug-fixing`](skills/workflow-bug-fixing/SKILL.md) | Investigating and repairing a bug or regression. | Diagnose, approve the repair plan, fix test-first, then review and verify. | [Bug fixing](docs/workflows/bug-fixing.md) |
 | [`workflow-refactor`](skills/workflow-refactor/SKILL.md) | Restructuring code while preserving behavior. | Establish a baseline, approve a plan, make small changes, then review and verify. Stops if behavior would change. | [Refactoring](docs/workflows/refactor.md) |
-| [`workflow-review`](skills/workflow-review/SKILL.md) | Reviewing code or assessing risk. | Record findings in severity order. Makes no fixes unless you ask. | [Code review](docs/workflows/review.md) |
 
 The [workflow guides](docs/workflows/README.md) include process diagrams. The linked skills remain the canonical instructions.
 
@@ -118,7 +117,7 @@ Each skill below that writes a record bundles its template.
 
 ### Plan, diagnose, implement, and review
 
-Workflows run `plan` in the main session, and each workflow subagent loads one of the other skills. You can also invoke one directly to run just that step in your main session, for example `/implement .agents/plans/plan_20261127_csv-export.md` (`$implement` in Codex). A direct run keeps the same approval gates and writes the same record, but it does not start the next step.
+Workflows run `plan` in the main session, and each workflow subagent loads one of the other skills. You can also invoke one directly to run just that step in your main session, for example `/implement .agents/plans/plan_20261127_csv-export.md` (`$implement` in Codex). A direct run keeps the same approval gates and writes the same record, but it does not start the next step. For a review in its own context, ask the agent to spawn `code-reviewer`.
 
 | Skill | Used by | Writes | Template |
 | --- | --- | --- | --- |
