@@ -12,7 +12,6 @@
 - **Settled Practice** — prefer standards, proven patterns, and established libraries when they fit; explain material deviations without cargo-cult citations.
 - **Verification** — define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
 - **Discuss Before Acting** — treat questions, opinion requests, and floated suggestions (for example, "what about renaming…") as discussion; change files only when the request or context clearly authorizes it.
-- **Explicit Omissions** — close every task with a brief `Did Not Do` note. State `No meaningful omissions` when none exist.
 
 Before non-trivial implementation:
 
