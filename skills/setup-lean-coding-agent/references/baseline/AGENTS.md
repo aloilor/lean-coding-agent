@@ -8,7 +8,7 @@
 
 - **Simplest Responsible Solution** — choose the least complex approach that solves the request without creating an obvious future trap.
 - **Root Causes** — diagnose before fixing; avoid temporary patches when the underlying problem is knowable.
-- **Scoped Impact** — every changed line must trace to the request or a necessary supporting refactor. Mention unrelated debt instead of fixing it.
+- **Scoped Impact** — every changed line must trace to the request or a necessary supporting refactor. Remove what your change made unused; mention unrelated debt instead of fixing it.
 - **Settled Practice** — prefer standards, proven patterns, and established libraries when they fit; explain material deviations without cargo-cult citations.
 - **Verification** — define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
 - **Discuss Before Acting** — treat questions, opinion requests, and floated suggestions (for example, "what about renaming…") as discussion; change files only when the request or context clearly authorizes it.
@@ -16,38 +16,28 @@
 Before non-trivial implementation:
 
 - Surface material assumptions, ambiguities, and tradeoffs. Ask when an answer would materially change the result or risk.
-- State the approach, its verification, and why it is the simplest responsible option. Do not add speculative flexibility, impossible-case handling, or abstractions without real value.
+- State the approach, its verification, and why it is the simplest responsible option.
 - If a clearly better approach exists, explain in 2–4 bullets what each option optimizes for, its costs, and whether the requested approach remains reasonable. Stop only when proceeding risks serious harm, wasted work, or an architectural dead end.
-
-During implementation:
-
-- Keep connected code coherent without drive-by cleanup or formatting churn.
-- Allow supporting refactors only when they directly reduce duplication or fragility introduced by the requested change.
-- Remove imports, variables, and functions made unused by your changes; only mention pre-existing dead code.
-- For non-trivial work, challenge a hacky result and replace it with the cleanest solution that stays in scope. Do not over-engineer simple work.
-- Turn goals into checks, for example: `Add validation` → `Test invalid inputs, then make the tests pass`.
 
 ## Bug Fixing
 
-Diagnose bugs before changing code. Present the symptom, evidence or likely root cause, proposed repair, and verification plan, then obtain explicit user approval before every repair. `workflow-bug-fixing` owns detailed routing and artifacts.
+Diagnose bugs before changing code. Present the symptom, evidence or likely root cause, proposed repair, and verification plan, then obtain explicit user approval before every repair.
 
 ## Self-Improvement
 
-- When the user corrects your behavior, suggest updating the file that owns it: the relevant prompt, workflow, skill override, or `docs/conventions/` file. Ask for approval before saving the correction (for example, "Do you want to add this to `docs/conventions/TESTING.md`?"). If the user already explicitly requested the update, proceed and state which file you updated.
+- When the user corrects your behavior, suggest updating the file that owns it: the relevant prompt, workflow, skill override, or `docs/conventions/` file, and ask for approval before saving the correction. If the user already explicitly requested the update, proceed and state which file you updated.
 - Record only reusable rules; never record one-off details or duplicate existing policy.
 
 ## Context And Skills
 
 - This file is the shared baseline. Put project-specific shared rules in `docs/conventions/`.
-- For codebase work, read only the `docs/conventions/` files relevant to the task. For example, read `CODING-STANDARDS.md` for coding work, `TESTING.md` for testing, `CHANGE-PROCESS.md` for commits, PRs, and releases, and `DEPLOYMENT.md` for deploys and migrations. Include other convention files when the task scope calls for them; do not load unrelated convention files or load conventions for unrelated conversation or general tasks.
+- For codebase work, read only the `docs/conventions/` files the task needs, for example `CODING-STANDARDS.md` for coding work, `TESTING.md` for testing, `CHANGE-PROCESS.md` for commits, PRs, and releases, and `DEPLOYMENT.md` for deploys and migrations. Load none for general conversation.
 - Follow `AGENTS.override.md` when it exists (local, private, git-ignored).
 - Before using a skill, check `.agents/skill-overrides/INDEX.md`. Apply a listed `<skill-name>.md` override before the skill and keep the index synchronized when adding overrides.
 
 ## Workflows
 
 ### Workflow Delegation
-
-Run a `workflow-*` skill only when the user explicitly invokes that skill.
 
 In workflows, spawn subagents as directed by the selected `workflow-*` skill. If a required agent is unavailable, stop and report it. Use the stop conditions below.
 
