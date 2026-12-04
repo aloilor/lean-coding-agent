@@ -5,17 +5,17 @@ description: "Restructure code without changing its externally observable behavi
 
 # No-Mercy Refactor
 
-A refactor changes how code works, never what it does. No mercy means every step is proven green, nothing outside the target gets touched, and you stop when the target is gone. It does not mean rewriting code you happen to dislike.
+A refactor changes how code works, never what it does. No mercy means every step is proven green, nothing outside the targets gets touched, and you stop only when every targeted smell is gone. It does not mean rewriting code you happen to dislike.
 
 ## Before Editing
 
 1. **Pin the contract.** List what must not change: return values, error types and messages, side effects and their order, public signatures and exports, serialized formats, and the logs or metrics something consumes. Read callers to find what they rely on.
 2. **Run the baseline.** Run the focused tests and see them pass before touching code. When the behavior to preserve has no tests, add characterization tests that pass against the current code, quirks and bugs included.
-3. **Name the target.** Read the smells listed under the plan's Target smells, find each in the catalog below, and pick the move that removes it.
+3. **Name the targets.** Read the smells listed under the plan's Target smells, find each in the catalog below, and pick the move that removes it.
 
 ## Loop
 
-1. Make one named refactoring per step: rename, extract or inline a function, variable, or module, move code to the data it uses, introduce a parameter object, replace nested conditionals with guard clauses, or replace a repeated type switch with a lookup or polymorphism. Prefer tool-driven renames and moves.
+1. Make one named refactoring per step, such as a rename, extract, inline, or move, using the move you picked for each target.
 2. Rerun the focused tests after every step. When they fail, revert the step and take a smaller one; do not patch forward.
 3. Change a public interface in stages: add the new form, move every caller to it, then delete the old one, staying green throughout.
 4. Delete whatever the step made unused.
@@ -24,12 +24,12 @@ A refactor changes how code works, never what it does. No mercy means every step
 
 Check each step for changes that pass a weak test suite but alter behavior:
 
-- `||` versus `??`, truthiness checks, and changed default values.
-- Evaluation order, short-circuiting, and how many times an expression runs.
-- Exceptions: type, message, and whether they are thrown, returned, or swallowed.
-- Synchronous versus asynchronous execution, and awaited versus fire-and-forget calls.
-- Mutating versus copying, shared references, and iteration order.
-- `this` binding, closures over loop variables, and accidentally added or removed exports.
+- Defaults and empty values: which values count as missing (null, zero, empty string, empty collection), and changed default values.
+- Evaluation order, short-circuiting, and how many times an expression or side effect runs.
+- Errors: their type and message, and whether they are raised, returned, or swallowed.
+- Timing: synchronous versus asynchronous execution, and whether a call is awaited or left running in the background.
+- Aliasing: mutating versus copying, shared references, and the iteration order of collections.
+- Binding and visibility: what moved code captures (its receiver or loop variables), and what the module exposes publicly.
 
 ## Smell Catalog
 
@@ -55,4 +55,4 @@ Fix only the smells the approved plan targets, and leave no step in a state that
 - Introduce a pattern or abstraction for a need the code does not have today.
 - Weaken, skip, or rewrite a test to reach green. A test that breaks under a true refactor was coupled to implementation details; report it instead.
 
-Done means the targeted smell is gone, the contract is unchanged, the baseline and focused tests pass, and the diff contains nothing beyond the target.
+Done means every targeted smell is gone, the contract is unchanged, the baseline and focused tests pass, and the diff contains nothing beyond the targets.
