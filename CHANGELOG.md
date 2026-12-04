@@ -1,5 +1,31 @@
 # lean-coding-agent
 
+## 6.0.0
+
+### Major Changes
+
+- [#26](https://github.com/aloilor/lean-coding-agent/pull/26) [`bf61b3b`](https://github.com/aloilor/lean-coding-agent/commit/bf61b3b307e58a62946c7473161cd45ac5d0136d) Thanks [@aloilor](https://github.com/aloilor)! - Rework `implement`: it no longer writes an implementation report. It ends with a short handoff in chat: status, acceptance-criteria status with evidence, verification results, resolved review findings, and deviations or blockers. In workflows, the main agent passes that handoff to the reviewer. `implement` also never runs the full suite or the plan's Broader checks; the workflow's main agent or `swarm` runs them. The skill is shorter: it drops rules already owned by `AGENTS.md`, the workflows, `plan`, and the `tdd` and `refactor` skills. `code-review` now checks test coverage in the diff instead of self-reported RED evidence. `swarm` workers return the same `implement` handoff, and the ownership check now relies only on `git status`. The `tdd` override no longer requires broader checks to pass.
+
+  BREAKING CHANGE: workflows no longer produce `.agents/implementation-reports/implementation_YYYYMMDD_<name>.md`, and `implement` no longer bundles `references/implementation-report.md`. To migrate, rerun setup to refresh the skills. You can delete `.agents/implementation-reports/`.
+
+- [#27](https://github.com/aloilor/lean-coding-agent/pull/27) [`b894f93`](https://github.com/aloilor/lean-coding-agent/commit/b894f9340767e5f8222a2181315591c82b396c71) Thanks [@aloilor](https://github.com/aloilor)! - Rename `code-review` to `no-mercy-review` so it no longer hides Claude Code's built-in `/code-review`, and cut it roughly in half. In Claude Code the reviewer now runs the built-in `code-review` at `high` to hunt correctness bugs and verifies its leads; elsewhere it does that hunt itself. The security and design-smell tables become short lists, and the reviewer re-reads every cited line before reporting. When test coverage is doubtful, it inverts one condition the change adds to check that the tests catch it. Verdicts now match the `implement` handoff and `swarm`: `PASS`, `FAIL`, or `BLOCKED`, with no separate `WARNING`. A review keeps one file, `.agents/code-reviews/review_YYYYMMDD_<name>.md`, updated on each pass, and the review template is trimmed to verdict, pass log, findings, coverage, and out-of-scope notes, with three worked examples. Incident finalization moves from the reviewer to the main agent, after the final checks, so the reviewer edits only its review file.
+
+  BREAKING CHANGE: the `code-review` skill is renamed to `no-mercy-review`, verdicts change from `APPROVE`/`WARNING`/`BLOCK` to `PASS`/`FAIL`/`BLOCKED`, and review files drop the `_pass_N` suffix. To migrate, run `npx skills remove code-review`, then rerun setup to install `no-mercy-review` and refresh the `code-reviewer` agent.
+
+- [#26](https://github.com/aloilor/lean-coding-agent/pull/26) [`bf61b3b`](https://github.com/aloilor/lean-coding-agent/commit/bf61b3b307e58a62946c7473161cd45ac5d0136d) Thanks [@aloilor](https://github.com/aloilor)! - Remove `workflow-review`. It only spawned `code-reviewer` and recorded a review pass, which running `code-review` directly already does. For a review in its own context, ask the agent to spawn `code-reviewer`.
+
+  BREAKING CHANGE: the `workflow-review` skill is removed. To migrate, run `npx skills remove workflow-review`.
+
+### Minor Changes
+
+- [#24](https://github.com/aloilor/lean-coding-agent/pull/24) [`728fccc`](https://github.com/aloilor/lean-coding-agent/commit/728fccc735507113c80a27b0a2232432737ca034) Thanks [@aloilor](https://github.com/aloilor)! - Add the user-invoked `swarm` skill. After you approve a plan, `swarm` runs one `implementer` per Work Unit in parallel, wave by wave, in a shared working tree. It checks after each wave that every unit edited only its own files, runs the plan's broader checks once, and writes one report to `.agents/swarm-reports/`. It never reviews or commits. `plan` gains a Work Units section: a single unit by default, or up to 10 units that own separate files, with a justification for the split. `implement` gains a Swarm Unit Mode for workers. Setup now git-ignores `.agents/swarm-reports/`.
+
+- [#28](https://github.com/aloilor/lean-coding-agent/pull/28) [`268b735`](https://github.com/aloilor/lean-coding-agent/commit/268b7353b689f94ccfc221c8df4c36be66e8b6b3) Thanks [@aloilor](https://github.com/aloilor)! - Add the `principles` skill, an index of 13 engineering principles from [pstack](https://github.com/backnotprop/pstack) copied word for word from the Principles section of its `poteto-mode` skill. Each entry says when the principle applies, and the agent reads that principle's own skill in full before applying it. `AGENTS.md`, project conventions, and the approved plan win on conflict. Setup now installs `principles` alongside the role skills and the 13 unmodified `principle-*` skills from pstack. The plan template, the review template, and the `implement` handoff gain a field naming each principle that shaped a decision and the choice it changed.
+
+### Patch Changes
+
+- [#29](https://github.com/aloilor/lean-coding-agent/pull/29) [`fc21ee7`](https://github.com/aloilor/lean-coding-agent/commit/fc21ee7b062bf1b43696993a0bff04bc43fd6067) Thanks [@aloilor](https://github.com/aloilor)! - Trim the baseline `AGENTS.md` from 666 to 522 words without changing its rules. The "During implementation" list is removed because the operating principles already cover it; its one new rule, removing what your change made unused, moves into Scoped Impact. Also removed: the sentence restricting `workflow-*` skills to explicit invocation, which their skill settings already enforce, a pointer to `workflow-bug-fixing`, and an example question. The conventions-loading rule is shorter.
+
 ## 5.0.0
 
 ### Major Changes
