@@ -1,0 +1,4 @@
+interface:
+  display_name: "No-Mercy Refactor"
+  short_description: "Restructure code without changing behavior"
+  default_prompt: "Use $no-mercy-refactor for this request."

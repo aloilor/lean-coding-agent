@@ -72,10 +72,6 @@ const upstreamSkillGroups = [
     skills: ['handoff', 'tdd'],
   },
   {
-    source: 'https://github.com/github/awesome-copilot',
-    skills: ['refactor'],
-  },
-  {
     source: 'https://github.com/anthropics/claude-plugins-community',
     skills: ['eli5'],
   },
@@ -105,7 +101,7 @@ const upstreamSkillGroups = [
   },
   {
     source: 'https://github.com/aloilor/lean-coding-agent',
-    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'principles'],
+    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles'],
   },
 ];
 

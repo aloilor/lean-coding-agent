@@ -63,10 +63,10 @@ Setup only writes inside your project, and every change shows up in `git status`
 | Change | Details |
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
-| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, and `no-mercy-review` skills the subagents load, the `principles` index, and the upstream skills below. Your own agents and override index entries are preserved. |
+| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, and the upstream skills below. Your own agents and override index entries are preserved. |
 | Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context; `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
 | Added to `.gitignore` | Local files and agent task and report directories. |
-| Installed | The `plan`, `diagnose`, `implement`, and `no-mercy-review` skills the subagents load, the [`principles`](#engineering-principles) index, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
+| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
 </details>
 
@@ -128,6 +128,8 @@ Workflows run `plan` in the main session, and each workflow subagent loads one o
 
 In Claude Code, `/plan` is also a built-in command, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request (for example, "use the `plan` skill"). In Claude Code, `no-mercy-review` also runs the built-in `code-review` to hunt correctness bugs; elsewhere the reviewer does that hunt itself.
 
+For behavior-preserving restructuring, `implement` loads [`no-mercy-refactor`](skills/no-mercy-refactor/SKILL.md): pin the behavior that must not change, start from passing tests, make one named refactoring per step, and fix only the smells the plan targets. Its smell catalog matches `no-mercy-review`'s word for word, and a test keeps the two in sync.
+
 ### Parallel implementation
 
 - [`swarm`](skills/swarm/SKILL.md) — user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits; run `no-mercy-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
@@ -148,7 +150,6 @@ In Claude Code, `/plan` is also a built-in command, so the built-in may run inst
 | [`eli5`](https://www.skills.sh/anthropics/claude-plugins-community/eli5) | [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) | Explain a topic in beginner-friendly terms using a visual HTML artifact. |
 | [`handoff`](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | Pass ongoing work to another agent or session with a concise summary, next steps, and links to existing artifacts. |
 | [`tdd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | Build a feature or fix a bug test-first, one behavior slice at a time, using red-green-refactor. |
-| [`refactor`](https://github.com/github/awesome-copilot/blob/main/skills/refactor/SKILL.md) | [github/awesome-copilot](https://github.com/github/awesome-copilot) | Improve code structure or readability while preserving externally visible behavior. |
 | [`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | [anthropics/skills](https://github.com/anthropics/skills) | Create, improve, and evaluate agent skills with structured test cases and benchmarks. |
 | [`technical-writing`](https://github.com/backnotprop/pstack/blob/main/skills/technical-writing/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Write or review docs, RFCs, READMEs, PR descriptions, and commit messages against a layered technical-writing standard. |
 | [`unslop`](https://github.com/backnotprop/pstack/blob/main/skills/unslop/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Cut AI tells from any writing. |
@@ -216,7 +217,6 @@ Lean Coding Agent builds on the work of others:
 
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) — the original `grill-with-docs`, `grill-me`, `grilling`, and `domain-modeling` skills, forked as [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md), [`grill-me-fork`](skills/grill-me-fork/SKILL.md), [`grilling-fork`](skills/grilling-fork/SKILL.md), and [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) with only their skill names, subagent, paths, and invocation policy changed, plus the `handoff` and `tdd` skills installed by setup.
 - [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) — the `skill-creator` and `eli5` skills.
-- [github/awesome-copilot](https://github.com/github/awesome-copilot) — the `refactor` skill.
 - [backnotprop/pstack](https://github.com/backnotprop/pstack) — the `technical-writing`, `unslop`, and 13 `principle-*` skills installed by setup, and the `poteto-mode` Principles section copied into [`principles`](skills/principles/SKILL.md).
 - [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `code-review-and-quality`, and [garrytan/gstack](https://github.com/garrytan/gstack) `review` — ideas adapted into [`no-mercy-review`](skills/no-mercy-review/SKILL.md): the compact smell list, the flip-a-condition test check, and re-reading each cited line before reporting.
 - [Vercel's Skills CLI](https://github.com/vercel-labs/skills) — installation, tracking, and updates.

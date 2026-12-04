@@ -132,14 +132,13 @@ test('setup initializes project files and preserves project-owned content on rer
   });
 
   const firstCommands = await loggedCommands(commandLog);
-  assert.deepEqual(firstCommands.map(({ command }) => command), ['npx', 'npx', 'npx', 'npx', 'npx', 'npx']);
+  assert.deepEqual(firstCommands.map(({ command }) => command), ['npx', 'npx', 'npx', 'npx', 'npx']);
   assert.deepEqual(firstCommands.map(({ args }) => args), [
     ['skills', 'add', 'https://github.com/mattpocock/skills', '--skill', 'handoff', 'tdd', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/github/awesome-copilot', '--skill', 'refactor', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'technical-writing', 'unslop', 'principle-laziness-protocol', 'principle-redesign-from-first-principles', 'principle-attack-the-premise', 'principle-subtract-before-you-add', 'principle-minimize-reader-load', 'principle-make-operations-idempotent', 'principle-separate-before-serializing-shared-state', 'principle-prove-it-works', 'principle-fix-root-causes', 'principle-sequence-verifiable-units', 'principle-test-behavior-not-implementation', 'principle-guard-the-context-window', 'principle-encode-lessons-in-structure', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', 'principles', '--agent', 'codex', 'claude-code', '--copy', '-y'],
+    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', '--agent', 'codex', 'claude-code', '--copy', '-y'],
   ]);
   assert.ok(firstCommands.every(({ cwd }) => cwd === project));
 
@@ -175,7 +174,7 @@ test('setup initializes project files and preserves project-owned content on rer
   const ignoreRules = await fs.readFile(path.join(project, '.gitignore'), 'utf8');
   assert.match(ignoreRules, /^AGENTS\.override\.md$/m);
   assert.match(ignoreRules, /^\.agents\/swarm-reports\/$/m);
-  assert.equal((await loggedCommands(commandLog)).length, 12);
+  assert.equal((await loggedCommands(commandLog)).length, 10);
 });
 
 test('setup preserves installed skills and the CLI lock on rerun', async (t) => {
@@ -215,7 +214,7 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
   }
   await assert.rejects(fs.access(path.join(project, '.codex')), { code: 'ENOENT' });
   const skillCommands = (await loggedCommands(commandLog)).filter(({ command }) => command === 'npx');
-  assert.equal(skillCommands.length, 6);
+  assert.equal(skillCommands.length, 5);
   for (const { args } of skillCommands) {
     assert.deepEqual(args.slice(args.indexOf('--agent')), ['--agent', 'claude-code', '--copy', '-y']);
   }
@@ -226,6 +225,7 @@ const roleSkills = [
   ['diagnose', 'incident-report.md'],
   ['implement', null],
   ['no-mercy-review', 'review.md'],
+  ['no-mercy-refactor', null],
 ];
 
 const subagentSkills = [
