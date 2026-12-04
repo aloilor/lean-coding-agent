@@ -48,7 +48,7 @@ After each wave:
 
 1. When every wave passed, run the plan's Broader checks once on the combined result.
 2. Read [references/swarm-report.md](references/swarm-report.md) and write `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md`, using the plan's name.
-3. Reply in chat with the report path, a one-line result per unit, gaps and blockers, the Broader check results, and the suggested next step, such as `$code-review`. The changes stay staged and uncommitted for the user.
+3. Reply in chat with the report path, a one-line result per unit, gaps and blockers, the Broader check results, and the suggested next step, such as `$no-mercy-review`. The changes stay staged and uncommitted for the user.
 
 ## Boundaries
 

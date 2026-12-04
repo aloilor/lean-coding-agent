@@ -139,7 +139,7 @@ test('setup initializes project files and preserves project-owned content on rer
     ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'technical-writing', 'unslop', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'code-review', '--agent', 'codex', 'claude-code', '--copy', '-y'],
+    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', '--agent', 'codex', 'claude-code', '--copy', '-y'],
   ]);
   assert.ok(firstCommands.every(({ cwd }) => cwd === project));
 
@@ -225,13 +225,13 @@ const roleSkills = [
   ['plan', 'plan.md'],
   ['diagnose', 'incident-report.md'],
   ['implement', null],
-  ['code-review', 'code-review.md'],
+  ['no-mercy-review', 'review.md'],
 ];
 
 const subagentSkills = [
   ['bug-diagnostician', 'diagnose', 'incident-report.md'],
   ['implementer', 'implement', null],
-  ['code-reviewer', 'code-review', 'code-review.md'],
+  ['code-reviewer', 'no-mercy-review', 'review.md'],
 ];
 
 test('role skills allow model invocation and bundle the artifact template they write', async () => {

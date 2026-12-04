@@ -1,0 +1,4 @@
+interface:
+  display_name: "No-Mercy Review"
+  short_description: "Review changes and record a verdict"
+  default_prompt: "Use $no-mercy-review for this request."

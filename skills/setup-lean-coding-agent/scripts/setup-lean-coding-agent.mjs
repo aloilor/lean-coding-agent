@@ -89,7 +89,7 @@ const upstreamSkillGroups = [
   },
   {
     source: 'https://github.com/aloilor/lean-coding-agent',
-    skills: ['plan', 'diagnose', 'implement', 'code-review'],
+    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review'],
   },
 ];
 

@@ -9,7 +9,7 @@
 
 Popular coding agent frameworks can be slow and token-hungry: huge ceremony fills the context on every request, and even a one-line fix goes through a full plan-and-review loop. In my experience, newer models don't need that much handholding and that many guardrails. Without a framework, agents tend to skip planning entirely. Lean Coding Agent gives Codex and Claude Code a **plan → test-first implementation → independent review** loop that runs only when you ask for it, with planning done together with you in the main session and each later step handled by a separate subagent in its own context. Predefined workflows set the loop and its stop conditions without scripting every move, each subagent loads a skill of at most 145 lines that you can also run on its own, and [`define-conventions`](skills/define-conventions/SKILL.md) captures your project's rules. Rules follow progressive disclosure: instead of piling everything into `AGENTS.md`, agents load each convention file by topic only when a task needs it. The always-loaded baseline stays under 800 words, and each workflow under 450.
 
-- **Workflows.** The feature, bug-fix, and refactor workflows follow a simple loop: you approve a plan, then an implementer and a reviewer iterate until the reviewer approves. Implementation follows test-driven development, one behavior at a time. If the same problem survives three fix attempts, the loop stops and reports back. Planning and code review can also run on their own.
+- **Workflows.** The feature, bug-fix, and refactor workflows follow a simple loop: you approve a plan, then an implementer and a reviewer iterate until the review passes. Implementation follows test-driven development, one behavior at a time. If the same problem survives three fix attempts, the loop stops and reports back. Planning and code review can also run on their own.
 - **Subagents.** Planning runs in your main session, so the agent can question you directly. Every later step runs in a subagent with its own context: bug diagnostician, implementer, or code reviewer. An explorer looks up facts when needed. Each subagent is a thin definition that loads its [skill](#plan-diagnose-implement-and-review), so you can also run any step yourself without a workflow.
 - **Project conventions.** The [`define-conventions`](skills/define-conventions/SKILL.md) skill scans your repository, asks about rules the code doesn't show, and writes them to `docs/conventions/` as separate files for coding standards, testing, change process, and deployment. Agents load only the files the current task needs, so a testing change reads `TESTING.md` and nothing about deployments. It's the main way to give the workflows your project's context.
 
@@ -63,10 +63,10 @@ Setup only writes inside your project, and every change shows up in `git status`
 | Change | Details |
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
-| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, and `code-review` skills the subagents load, and the upstream skills below. Your own agents and override index entries are preserved. |
+| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, and `no-mercy-review` skills the subagents load, and the upstream skills below. Your own agents and override index entries are preserved. |
 | Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context; `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
 | Added to `.gitignore` | Local files and agent task and report directories. |
-| Installed | The `plan`, `diagnose`, `implement`, and `code-review` skills the subagents load, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
+| Installed | The `plan`, `diagnose`, `implement`, and `no-mercy-review` skills the subagents load, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
 </details>
 
@@ -110,7 +110,7 @@ Each workflow leaves a written record of the agreed scope, decisions, and verifi
 | Record | Path |
 | --- | --- |
 | Approved plan | `.agents/plans/plan_YYYYMMDD_<name>.md` |
-| Review pass | `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md` |
+| Review, updated on each pass | `.agents/code-reviews/review_YYYYMMDD_<name>.md` |
 | Incident report, only on request | `docs/incidents/incident_YYYYMMDD_<name>.md` |
 
 Each skill below that writes a record bundles its template.
@@ -124,13 +124,13 @@ Workflows run `plan` in the main session, and each workflow subagent loads one o
 | [`plan`](skills/plan/SKILL.md) | Main agent | Approved plan | [plan.md](skills/plan/references/plan.md) |
 | [`diagnose`](skills/diagnose/SKILL.md) | `bug-diagnostician` | Investigation, plus an incident draft on request | [incident-report.md](skills/diagnose/references/incident-report.md) |
 | [`implement`](skills/implement/SKILL.md) | `implementer` | Short handoff in chat, no file | None |
-| [`code-review`](skills/code-review/SKILL.md) | `code-reviewer` | Review pass | [code-review.md](skills/code-review/references/code-review.md) |
+| [`no-mercy-review`](skills/no-mercy-review/SKILL.md) | `code-reviewer` | One review file, updated on each pass | [review.md](skills/no-mercy-review/references/review.md) |
 
-In Claude Code, `/plan` and `/code-review` are also built-in commands, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request (for example, "use the `plan` skill").
+In Claude Code, `/plan` is also a built-in command, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request (for example, "use the `plan` skill"). In Claude Code, `no-mercy-review` also runs the built-in `code-review` to hunt correctness bugs; elsewhere the reviewer does that hunt itself.
 
 ### Parallel implementation
 
-- [`swarm`](skills/swarm/SKILL.md) — user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits; run `code-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
+- [`swarm`](skills/swarm/SKILL.md) — user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits; run `no-mercy-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
 
 ### Engineering and Git
 
@@ -213,6 +213,7 @@ Lean Coding Agent builds on the work of others:
 - [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) — the `skill-creator` and `eli5` skills.
 - [github/awesome-copilot](https://github.com/github/awesome-copilot) — the `refactor` skill.
 - [backnotprop/pstack](https://github.com/backnotprop/pstack) — the `technical-writing` and `unslop` skills.
+- [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `code-review-and-quality`, and [garrytan/gstack](https://github.com/garrytan/gstack) `review` — ideas adapted into [`no-mercy-review`](skills/no-mercy-review/SKILL.md): the compact smell list, the flip-a-condition test check, and re-reading each cited line before reporting.
 - [Vercel's Skills CLI](https://github.com/vercel-labs/skills) — installation, tracking, and updates.
 - The research and writing cited in the [`define-conventions` rationale](docs/define-conventions-rationale.md), which shaped how conventions are captured.
 

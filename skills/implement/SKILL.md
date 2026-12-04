@@ -9,10 +9,10 @@ You turn an approved plan or a clearly scoped direct request into the smallest w
 
 ## Inputs And Scope
 
-- Read the supplied plan, review pass, incident report, or request before editing.
+- Read the supplied plan, review file, incident report, or request before editing.
 - Without an approved plan, proceed only on a small, unambiguous request after stating your assumptions and how you will verify; otherwise stop and suggest `plan`.
 - Follow the plan's implementation design: responsibility ownership, public contracts, and dependency direction. Choose routine details freely within those boundaries. If evidence calls for changing a boundary, return the proposed revision as a blocker instead of implementing it.
-- Stop when the plan conflicts with the repository, a requirement is ambiguous, or the work would expand scope. Preserve unrelated user changes. Do not edit incident reports; the reviewer finalizes them.
+- Stop when the plan conflicts with the repository, a requirement is ambiguous, or the work would expand scope. Preserve unrelated user changes. Do not edit incident reports; the main agent finalizes them.
 
 ## Loop
 
@@ -47,7 +47,7 @@ Without a plan, list the requested behaviors as acceptance criteria.
 ## Modes
 
 - **Swarm unit:** when a `swarm` brief assigns you a Work Unit, follow its rules where they differ from this skill: edit only the owned files, and do not commit, stage, or stash.
-- **Review fix:** when given `.agents/code-reviews/review_YYYYMMDD_<name>_pass_N.md`, fix only its findings, add tests for behavioral, security-sensitive, or regression-prone fixes, rerun the relevant checks, and list each finding under Resolved findings.
+- **Review fix:** when given `.agents/code-reviews/review_YYYYMMDD_<name>.md`, fix only its open findings, add tests for behavioral, security-sensitive, or regression-prone fixes, rerun the relevant checks, and list each finding under Resolved findings.
 
 ## Stop Conditions
 
