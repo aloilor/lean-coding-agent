@@ -84,6 +84,10 @@ const upstreamSkillGroups = [
     skills: [
       'technical-writing',
       'unslop',
+      'bro',
+      'how',
+      'why',
+      'teach',
       'principle-laziness-protocol',
       'principle-redesign-from-first-principles',
       'principle-attack-the-premise',
