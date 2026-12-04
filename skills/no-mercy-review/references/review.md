@@ -42,6 +42,14 @@ Explain every `Incomplete` status in its row.
 | Design | Checked / Not applicable / Incomplete | <smells inspected> |
 | Documentation | Checked / Not applicable / Incomplete | <docs updated, missing, or stale> |
 
+## Principles Applied
+
+Name each principle that shaped a decision and the specific choice it changed,
+or "None". Cite only principles whose leaf SKILL.md you read this session; the
+`principles` skill lists them.
+
+- **principle-<name>**: <the choice it changed>
+
 ## Out Of Scope
 
 Pre-existing defects and observations about untouched code, or "None." These

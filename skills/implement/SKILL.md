@@ -40,6 +40,7 @@ Acceptance criteria: <ID — Done / Partial / Not done — evidence>
 Verification: <command — result; checks not run and why>
 Resolved findings: <F-n — change made; review-fix only>
 Deviations or blockers: <what and why, or None>
+Principles: <principle-name — the choice it changed; only leaves read this session, or None>
 ```
 
 Without a plan, list the requested behaviors as acceptance criteria.
