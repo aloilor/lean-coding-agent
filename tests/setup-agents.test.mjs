@@ -45,7 +45,7 @@ test('agent installation assigns selected models and preserves reasoning effort 
       'bug-diagnostician': 'xhigh',
       implementer: 'xhigh',
       'code-reviewer': 'low',
-      explorer: 'high',
+      explorer: 'xhigh',
     }[agentName];
     assert.match(installed, new RegExp(`^model = "${model}"$`, 'm'));
     assert.match(installed, new RegExp(`^model_reasoning_effort = "${expectedEffort}"$`, 'm'));
@@ -73,7 +73,7 @@ test('Claude Code agent installation assigns selected models and preserves effor
       'bug-diagnostician': 'xhigh',
       implementer: 'xhigh',
       'code-reviewer': 'low',
-      explorer: 'high',
+      explorer: 'xhigh',
     }[agentName];
     assert.match(installed, new RegExp(`^---\r?\nname: ${agentName}\r?\n`));
     assert.match(installed, new RegExp(`^model: ${model}$`, 'm'));

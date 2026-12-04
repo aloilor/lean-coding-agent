@@ -4,4 +4,5 @@ Shared baseline overrides for installed skills live here. The bootstrap copies t
 
 Before running a skill, check `.agents/skill-overrides/INDEX.md` in the target repo. If the skill is listed below, read `.agents/skill-overrides/<skill-name>.md` and apply it. These overrides extend installed skills; when an override conflicts with the skill's default behavior, the override wins.
 
+- [how](how.md) - explain code through the `explorer` subagent, so it runs on explorer's configured model and effort.
 - [tdd](tdd.md) - enforce repo-aware, assertion-red TDD with reliable behavior tests; also carries this repo's test-strategy, doubles, and testable-design guidance.
