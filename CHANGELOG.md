@@ -1,5 +1,21 @@
 # lean-coding-agent
 
+## 6.1.0
+
+### Minor Changes
+
+- [`6a9bee9`](https://github.com/aloilor/lean-coding-agent/commit/6a9bee984a6b20b1dff36fbcc1674bc2d709c06e) Thanks [@aloilor](https://github.com/aloilor)! - `how` now explains code through the `explorer` subagent instead of a general-purpose one, through a new shipped `how` skill override. The explanation runs on explorer's configured model instead of your session's model. `explorer` now uses `xhigh` reasoning effort instead of `high`, in both Codex and Claude Code, which also applies when `grilling-fork` uses it to look up facts. Rerun setup to get the override and the new effort.
+
+- [#31](https://github.com/aloilor/lean-coding-agent/pull/31) [`958f6ed`](https://github.com/aloilor/lean-coding-agent/commit/958f6ed2a37616b044a44070605d03c2c5c6dda7) Thanks [@aloilor](https://github.com/aloilor)! - Add `no-mercy-refactor`, a short behavior-preserving refactor skill that replaces the upstream `refactor` skill from github/awesome-copilot. It pins the contract to preserve, starts from a green baseline, makes one named refactoring per step, lists common behavior-drift traps, and carries the same smell catalog as `no-mercy-review`. `implement` and `workflow-refactor` now use it, `plan` reads its contract list and smell catalog when planning a refactor and records the target smells in a new Target smells line, and setup installs it with the role skills instead of the upstream `refactor`. Projects set up earlier keep their installed `refactor` copy until you remove it with `npx skills remove refactor`.
+
+- [`eb0b9e0`](https://github.com/aloilor/lean-coding-agent/commit/eb0b9e016618c528dd93d6a01486fae94ec9c7e2) Thanks [@aloilor](https://github.com/aloilor)! - Setup now installs the `bro`, `how`, `why`, and `teach` skills from [backnotprop/pstack](https://github.com/backnotprop/pstack). You invoke them yourself. `bro` restates the agent's last message in plain language. `how` explains how code works or where new code belongs. `why` explains why code is built the way it is, citing commits and PR discussions. `teach` combines `how` and `why` into one paced explanation. Rerun setup to add them to an existing project.
+
+### Patch Changes
+
+- [`a2e9e9f`](https://github.com/aloilor/lean-coding-agent/commit/a2e9e9f885f93c325f30bba39f79acd948119914) Thanks [@aloilor](https://github.com/aloilor)! - Tighten `no-mercy-refactor`: it now finishes only when every smell the plan targets is gone. Each step uses the move picked from the smell catalog instead of a partial list of refactorings. The behavior-drift traps are now language-neutral instead of JavaScript-specific. The advice to prefer tool-driven renames is gone, since coding agents usually have no such tool.
+
+- [`d4ed342`](https://github.com/aloilor/lean-coding-agent/commit/d4ed342000b505e1fa3441d94066c2523b580d10) Thanks [@aloilor](https://github.com/aloilor)! - `no-mercy-review` now defines each design smell in plain terms, with what the smell looks like and the fix, so the reviewer can recognize it without already knowing the name.
+
 ## 6.0.0
 
 ### Major Changes
