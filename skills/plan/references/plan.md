@@ -44,6 +44,7 @@ Unresolved decisions that block approval, or "None".
 - Non-goals.
 - Constraints.
 - New dependencies: None | <package and why existing code or libraries do not suffice>
+- Target smells (refactors only): <smell name from the `no-mercy-refactor` catalog — where it occurs>
 
 ## Acceptance Criteria
 
