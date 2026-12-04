@@ -39,18 +39,18 @@ Report only issues you are more than 80% confident are real. Each finding needs 
 
 **Design.** Flag smells only in changed or in-scope code. Each is a judgement call and becomes a finding only when you can name a current maintenance, correctness, or contract risk and the smallest fix:
 
-- Long method (over 50 lines), large file or class (over 600 lines), or deep nesting (over 3 levels): split by responsibility when cohesion is lacking.
-- Duplicated code: extract the shared concept.
-- Feature envy: move the logic to the data it uses.
-- Data clumps or long parameter lists: bundle values that travel together.
-- Primitive obsession: give a domain concept with rules its own type.
-- Repeated switches on type: use polymorphism or one shared map.
-- Shotgun surgery or divergent change: group what changes together and split what changes for different reasons.
-- Speculative generality: delete unused flexibility.
-- Message chains: ask the nearest object for the outcome.
-- Middle man or lazy class: inline wrappers that add nothing.
-- Refused bequest or broken substitutability: prefer composition.
-- Dead code: remove what the change made unused.
+- Oversized code (a method over 50 lines, a file or class over 600 lines, or nesting over 3 levels deep): split it by responsibility when its parts do unrelated jobs.
+- Duplicated code (the same logic written in more than one place): extract the shared concept so one fix covers every use.
+- Feature envy (a function mostly reads or changes another object's data rather than its own): move it onto the object that owns that data.
+- Data clumps or long parameter lists (the same few values always passed around together): bundle them into one type.
+- Primitive obsession (a domain concept with rules, such as an email, money, or an ID, passed around as a bare string or number, so every caller re-checks it or mixes it up): give it its own type that enforces those rules once.
+- Repeated type switches (the same `switch` or `if` chain on a kind or type field in several places): use polymorphism or one shared lookup map so a new case is added once.
+- Shotgun surgery (one change forces edits across many files) or divergent change (one file changes for many unrelated reasons): group code that changes together and split code that changes for different reasons.
+- Speculative generality (parameters, hooks, or abstractions for needs nobody has yet): delete the unused flexibility.
+- Message chains (`a.b().c().d()`, so the caller depends on the whole object path): ask the nearest object for the result directly.
+- Middle man or lazy class (a wrapper or class that only forwards calls and adds no behavior): inline it.
+- Refused bequest (a subclass ignores or overrides away most of what it inherits) or broken substitutability (a subclass can't safely stand in for its parent): replace the inheritance with composition.
+- Dead code (functions, branches, imports, or variables that nothing uses any more): remove what the change made unused.
 
 A material smell the change introduces or worsens is blocking.
 
