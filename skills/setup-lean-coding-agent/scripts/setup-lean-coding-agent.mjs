@@ -85,11 +85,27 @@ const upstreamSkillGroups = [
   },
   {
     source: 'https://github.com/backnotprop/pstack',
-    skills: ['technical-writing', 'unslop'],
+    skills: [
+      'technical-writing',
+      'unslop',
+      'principle-laziness-protocol',
+      'principle-redesign-from-first-principles',
+      'principle-attack-the-premise',
+      'principle-subtract-before-you-add',
+      'principle-minimize-reader-load',
+      'principle-make-operations-idempotent',
+      'principle-separate-before-serializing-shared-state',
+      'principle-prove-it-works',
+      'principle-fix-root-causes',
+      'principle-sequence-verifiable-units',
+      'principle-test-behavior-not-implementation',
+      'principle-guard-the-context-window',
+      'principle-encode-lessons-in-structure',
+    ],
   },
   {
     source: 'https://github.com/aloilor/lean-coding-agent',
-    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review'],
+    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'principles'],
   },
 ];
 

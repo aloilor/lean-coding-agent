@@ -26,6 +26,14 @@ What it is, why it fits this request best, and what it costs.
 | --- | --- | --- | --- |
 | <name> | <...> | <...> | <...> |
 
+## Principles Applied
+
+Name each principle that shaped a decision and the specific choice it changed,
+or "None". Cite only principles whose leaf SKILL.md you read this session; the
+`principles` skill lists them.
+
+- **principle-<name>**: <the choice it changed>
+
 ## Open Questions
 
 Unresolved decisions that block approval, or "None".
