@@ -4,6 +4,12 @@
 
 - Write all agent output in English unless the user explicitly asks for another language.
 
+## Writing
+
+Installed skills live at `.claude/skills/<name>/SKILL.md` in Claude Code and `.agents/skills/<name>/SKILL.md` in Codex.
+
+- Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
+
 ## Operating Principles
 
 - **Simplest Responsible Solution** — choose the least complex approach that solves the request without creating an obvious future trap.
