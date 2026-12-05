@@ -1,4 +1,4 @@
-# Feature Development Workflow
+# Feature development workflow
 
 Use this workflow for a feature or behavior change, from a small change through a cross-cutting feature. It establishes an approved plan, test-first implementation, independent review, and main-agent verification.
 

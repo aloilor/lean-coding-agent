@@ -2,7 +2,7 @@
 
 ## Repository layout
 
-The [`skills/`](skills/) directory contains the source skills. The setup skill's `references/` directory contains baseline snapshots it needs when installed on its own; update those copies when their source files change.
+The [`skills/`](skills/) directory contains the source skills. The setup skill's `references/` directory contains baseline snapshots it needs when installed on its own. Update those copies when their source files change.
 
 ## Skill overrides
 

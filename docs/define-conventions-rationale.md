@@ -1,4 +1,4 @@
-# `define-conventions` Rationale: Why Conventions Are Grilled, Not Scanned
+# `define-conventions` rationale: why conventions are grilled, not scanned
 
 The [`define-conventions`](../skills/define-conventions/SKILL.md) skill writes `docs/conventions/` by scanning the repository for evidence and then grilling the user on what the repository cannot show. This page explains why. The skill is the canonical source for the instructions.
 
@@ -9,7 +9,7 @@ The [`define-conventions`](../skills/define-conventions/SKILL.md) skill writes `
 - `init-conventions` gathered evidence section by section, ran commands, and asked about gaps. It still treated the repository as the source of truth, so it recorded existing practice whether or not that practice was any good.
 - `define-conventions` treats the repository as evidence and the user as the authority.
 
-## Design Choices
+## Design choices
 
 ### The repository is evidence, not authority
 
@@ -45,13 +45,13 @@ Commands are recorded only when the user states or confirms them. The skill neve
 
 ## Evidence
 
-- Gloaguen et al., [*Evaluating AGENTS.md*](https://arxiv.org/abs/2602.11988), found that LLM-generated context files slightly reduced task success (−0.5% and −2%, not statistically significant) and raised cost by 20% to 23%. Developer-written files did 2.4% better on average than no file, also not significantly, and cost up to 19% more, but they did significantly better than generated files. Generated files mostly restated existing documentation. **Consequence:** output should be closer to developer-written files, which is why the skill asks rather than only scans.
-- The same study found codebase overviews did not help agents reach the right files sooner. **Consequence:** no directory maps or stack summaries.
-- Lulla et al. ([arXiv:2601.20404](https://arxiv.org/abs/2601.20404)) found 28.64% lower median runtime and 16.58% fewer output tokens with developer-written `AGENTS.md` files, with comparable completion. The study measured efficiency, not correctness. **Consequence:** keep what saves a wrong turn.
-- [*Do Context Files Help Coding Agents?*](https://huggingface.co/papers/2607.27250) found no measurable change in correctness from context injection across 288 evaluated runs on 17 tasks, which bounds any effect to about 10 to 15 percentage points. **Consequence:** convention docs cannot be assumed to improve correctness, so every line has to earn its cost.
+- Gloaguen et al., [*Evaluating AGENTS.md*](https://arxiv.org/abs/2602.11988), found that LLM-generated context files slightly reduced task success (−0.5% and −2%, not statistically significant) and raised cost by 20% to 23%. Developer-written files did 2.4% better on average than no file, also not significantly, and cost up to 19% more, but they did significantly better than generated files. Generated files mostly restated existing documentation. **Consequence.** Output should be closer to developer-written files, which is why the skill asks rather than only scans.
+- The same study found codebase overviews did not help agents reach the right files sooner. **Consequence.** No directory maps or stack summaries.
+- Lulla et al. ([arXiv:2601.20404](https://arxiv.org/abs/2601.20404)) found 28.64% lower median runtime and 16.58% fewer output tokens with developer-written `AGENTS.md` files, with comparable completion. The study measured efficiency, not correctness. **Consequence.** Keep what saves a wrong turn.
+- [*Do Context Files Help Coding Agents?*](https://huggingface.co/papers/2607.27250) found no measurable change in correctness from context injection across 288 evaluated runs on 17 tasks, which bounds any effect to about 10 to 15 percentage points. **Consequence.** Convention docs cannot be assumed to improve correctness, so every line has to earn its cost.
 - Addy Osmani, [*Stop Using /init for AGENTS.md*](https://addyosmani.com/blog/agents-md/), recommends including only what an agent cannot discover from the code.
 
-## Limits Of The Evidence
+## Limits of the evidence
 
 - The studies measure context files in general, mostly on Python issue fixing. None tests grilled conventions.
 - The studies do not show that normative rules improve code quality. That benefit is this skill's premise, not a finding.

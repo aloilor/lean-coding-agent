@@ -7,9 +7,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Works with Codex and Claude Code](https://img.shields.io/badge/works%20with-Codex%20%7C%20Claude%20Code-555)](#quick-start)
 
-Popular coding agent frameworks can be slow and token-hungry: huge ceremony fills the context on every request, and even a one-line fix goes through a full plan-and-review loop. In my experience, newer models don't need that much handholding and that many guardrails. Without a framework, agents tend to skip planning entirely. Lean Coding Agent gives Codex and Claude Code a **plan → test-first implementation → independent review** loop that runs only when you ask for it, with planning done together with you in the main session and each later step handled by a separate subagent in its own context. Predefined workflows set the loop and its stop conditions without scripting every move, each subagent loads a skill of at most 145 lines that you can also run on its own, and [`define-conventions`](skills/define-conventions/SKILL.md) captures your project's rules. Rules follow progressive disclosure: instead of piling everything into `AGENTS.md`, agents load each convention file by topic only when a task needs it. The always-loaded baseline stays under 800 words, and each workflow under 450.
+Popular coding agent frameworks can be slow and token-hungry. Huge ceremony fills the context on every request, and even a one-line fix goes through a full plan-and-review loop. In my experience, newer models don't need that much handholding and that many guardrails. Without a framework, agents tend to skip planning entirely. Lean Coding Agent gives Codex and Claude Code a loop that **plans, implements test-first, and reviews independently**. The loop runs only when you ask for it. You plan together with the agent in the main session, and a separate subagent handles each later step in its own context. Predefined workflows set the loop and its stop conditions without scripting every move. Each subagent loads a skill of at most 145 lines that you can also run on its own. [`define-conventions`](skills/define-conventions/SKILL.md) captures your project's rules. Rules follow progressive disclosure. Instead of piling everything into `AGENTS.md`, agents load each convention file by topic only when a task needs it. The always-loaded baseline stays under 800 words, and each workflow under 450.
 
-- **Workflows.** The feature, bug-fix, and refactor workflows follow a simple loop: you approve a plan, then an implementer and a reviewer iterate until the review passes. Implementation follows test-driven development, one behavior at a time. If the same problem survives three fix attempts, the loop stops and reports back. Planning and code review can also run on their own.
+- **Workflows.** The feature, bug-fix, and refactor workflows follow a simple loop. You approve a plan, then an implementer and a reviewer iterate until the review passes. Implementation follows test-driven development, one behavior at a time. If the same problem survives three fix attempts, the loop stops and reports back. Planning and code review can also run on their own.
 - **Subagents.** Planning runs in your main session, so the agent can question you directly. Every later step runs in a subagent with its own context: bug diagnostician, implementer, or code reviewer. An explorer looks up facts when needed. Each subagent is a thin definition that loads its [skill](#plan-diagnose-implement-and-review), so you can also run any step yourself without a workflow.
 - **Project conventions.** The [`define-conventions`](skills/define-conventions/SKILL.md) skill scans your repository, asks about rules the code doesn't show, and writes them to `docs/conventions/` as separate files for coding standards, testing, change process, and deployment. Agents load only the files the current task needs, so a testing change reads `TESTING.md` and nothing about deployments. It's the main way to give the workflows your project's context.
 
@@ -20,7 +20,7 @@ I wanted short instructions, few additional tools to learn, and no mandatory wor
 ## Why not just…?
 
 - **…write a longer `CLAUDE.md` or `AGENTS.md`?** Every word in it is loaded for every request, including typo fixes. Here the always-loaded part stays small, project conventions load per topic only when a task needs them, and workflow instructions load only when you name a workflow.
-- **…use a bigger skill or agent framework?** Many are bloated with handholding and guardrails that newer models no longer need, and all that instruction is a token sink on every request. Here the guidance lives where it matters: a precise plan you approve for each task, plus a short loop with clear stop conditions, instead of pages of generic rules. Nothing is mandatory: small requests run directly, and you choose when to pay for planning and review.
+- **…use a bigger skill or agent framework?** Many are bloated with handholding and guardrails that newer models no longer need, and all that instruction costs tokens on every request. Here the guidance lives where it matters: a precise plan you approve for each task, plus a short loop with clear stop conditions, instead of pages of generic rules. Nothing is mandatory. Small requests run directly, and you choose when to pay for planning and review.
 - **…let a single agent plan, build, and check its own work?** An agent reviewing its own context tends to approve itself. Here the reviewer is a separate subagent with fresh context, and the loop stops and reports back instead of retrying forever.
 - **…use the strongest model for everything?** It costs more without improving well-specified execution. Strong models plan and review, and cheap models implement against an approved plan and tests. See [Model defaults](#model-defaults).
 
@@ -64,7 +64,7 @@ Setup only writes inside your project, and every change shows up in `git status`
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
 | Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, and the upstream skills below. Your own agents and override index entries are preserved. |
-| Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context; `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
+| Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context. `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
 | Added to `.gitignore` | Local files and agent task and report directories. |
 | Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
@@ -78,24 +78,24 @@ Setup only writes inside your project, and every change shows up in `git status`
 - **A shared baseline, adapted to each project.** The baseline combines shared engineering rules in [`AGENTS.md`](AGENTS.md) with predefined skills, workflows, and subagents. Separate files under `docs/conventions/` capture your project's coding standards, testing, deployment, and change process, loaded only when relevant. [`define-conventions`](skills/define-conventions/SKILL.md) scans your repository for evidence, then grills you on the rules it cannot show. [See why](docs/define-conventions-rationale.md).
 - **Explicit workflow boundaries.** Bug repairs require an approved diagnosis, refactors stop if behavior would change, and reviews don't edit code. Workflows also stop if success would require weakening a test or expanding the approved scope.
 - **Written task records.** Plans, reviews, and any requested incident reports preserve scope, decisions, and verification evidence across context compaction and sessions.
-- **Models follow the work.** By default, setup spends on judgment and saves on execution: stronger models plan and review, and cheaper models diagnose, implement, and look things up. See [Model defaults](#model-defaults).
+- **Models follow the work.** By default, setup spends on judgment and saves on execution. Stronger models plan and review, and cheaper models diagnose, implement, and look things up. See [Model defaults](#model-defaults).
 - **Separate skill overrides.** [Overrides](#skill-overrides) add project guidance without editing installed skills, allowing those skills to receive upstream updates.
 
 ## Skills
 
 ### Setup and project context
 
-- [`setup-lean-coding-agent`](skills/setup-lean-coding-agent/SKILL.md) — install the baseline into the current project.
-- [`define-conventions`](skills/define-conventions/SKILL.md) — create or update `docs/conventions/` by grilling you on the non-obvious rules your repository cannot show, including excellent code to imitate.
-- [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md) — grill a plan or design while recording its glossary terms and ADRs; runs `grilling-fork` and `domain-modeling-fork`. `plan` runs it.
-- [`grill-me-fork`](skills/grill-me-fork/SKILL.md) — user-invoked shortcut to `grilling-fork` for plans and designs that need no project docs.
-- [`grilling-fork`](skills/grilling-fork/SKILL.md) — interview you about a plan or design one round of questions at a time, looking facts up through the `explorer` subagent.
-- [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) — sharpen project terminology and record `GLOSSARY.md` terms and ADRs in `docs/conventions/`.
-- [`feature-specification`](skills/feature-specification/SKILL.md) — write a client-approvable feature spec from a fixed template.
+- [`setup-lean-coding-agent`](skills/setup-lean-coding-agent/SKILL.md) installs the baseline into the current project.
+- [`define-conventions`](skills/define-conventions/SKILL.md) creates or updates `docs/conventions/` by grilling you on the non-obvious rules your repository cannot show, including excellent code to imitate.
+- [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md) grills a plan or design while recording its glossary terms and ADRs. It runs `grilling-fork` and `domain-modeling-fork`, and `plan` runs it.
+- [`grill-me-fork`](skills/grill-me-fork/SKILL.md) is a user-invoked shortcut to `grilling-fork` for plans and designs that need no project docs.
+- [`grilling-fork`](skills/grilling-fork/SKILL.md) interviews you about a plan or design one round of questions at a time, looking facts up through the `explorer` subagent.
+- [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) sharpens project terminology and records `GLOSSARY.md` terms and ADRs in `docs/conventions/`.
+- [`feature-specification`](skills/feature-specification/SKILL.md) writes a client-approvable feature spec from a fixed template.
 
 ### Change workflows
 
-Workflows are user-invoked only: name one in your request to start it. The Claude Code skills set `disable-model-invocation: true`, and the Codex skills set `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
+Workflows are user-invoked only. Name one in your request to start it. The Claude Code skills set `disable-model-invocation: true`, and the Codex skills set `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
 
 | Workflow | Use it for | Process | Guide |
 | --- | --- | --- | --- |
@@ -126,22 +126,22 @@ Workflows run `plan` in the main session, and each workflow subagent loads one o
 | [`implement`](skills/implement/SKILL.md) | `implementer` | Short handoff in chat, no file | None |
 | [`no-mercy-review`](skills/no-mercy-review/SKILL.md) | `code-reviewer` | One review file, updated on each pass | [review.md](skills/no-mercy-review/references/review.md) |
 
-In Claude Code, `/plan` is also a built-in command, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request (for example, "use the `plan` skill"). In Claude Code, `no-mercy-review` also runs the built-in `code-review` to hunt correctness bugs; elsewhere the reviewer does that hunt itself.
+In Claude Code, `/plan` is also a built-in command, so the built-in may run instead of the project skill. To be sure you get the project skill, name it in your request, for example "use the `plan` skill". In Claude Code, `no-mercy-review` also runs the built-in `code-review` to hunt correctness bugs. Elsewhere, the reviewer does that hunt itself.
 
 For behavior-preserving restructuring, `implement` loads [`no-mercy-refactor`](skills/no-mercy-refactor/SKILL.md): pin the behavior that must not change, start from passing tests, make one named refactoring per step, and fix only the smells the plan targets. Its smell catalog matches `no-mercy-review`'s word for word, and a test keeps the two in sync.
 
 ### Parallel implementation
 
-- [`swarm`](skills/swarm/SKILL.md) — user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits; run `no-mercy-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
+- [`swarm`](skills/swarm/SKILL.md) is user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits. Run `no-mercy-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
 
 ### Engineering and Git
 
-- [`conventional-commit`](skills/conventional-commit/SKILL.md) — create Conventional Commits when asked to commit, and push when asked.
-- [`maintain-changelog`](skills/maintain-changelog/SKILL.md) — inspect Git history in any commit format and curate released or unreleased changes using Keep a Changelog and Semantic Versioning.
+- [`conventional-commit`](skills/conventional-commit/SKILL.md) creates Conventional Commits when asked to commit, and pushes when asked.
+- [`maintain-changelog`](skills/maintain-changelog/SKILL.md) inspects Git history in any commit format and curates released or unreleased changes using Keep a Changelog and Semantic Versioning.
 
 ### Engineering principles
 
-- [`principles`](skills/principles/SKILL.md) — an index of 13 engineering principles from [pstack](https://github.com/backnotprop/pstack), copied word for word from the Principles section of its `poteto-mode` skill. Each entry says when the principle applies; the agent then reads that principle's own skill in full before applying it. Setup installs the 13 `principle-*` skills from pstack unchanged. They are user-invoked, so they stay out of the agent's skill list until `principles` points to one. `AGENTS.md`, project conventions, and the approved plan win when a principle conflicts with them. Plans, reviews, and implementer handoffs name each principle that shaped a decision.
+- [`principles`](skills/principles/SKILL.md) is an index of 13 engineering principles from [pstack](https://github.com/backnotprop/pstack), copied word for word from the Principles section of its `poteto-mode` skill. Each entry says when the principle applies. The agent then reads that principle's own skill in full before applying it. Setup installs the 13 `principle-*` skills from pstack unchanged. They are user-invoked, so they stay out of the agent's skill list until `principles` points to one. `AGENTS.md`, project conventions, and the approved plan win when a principle conflicts with them. Plans, reviews, and implementer handoffs name each principle that shaped a decision.
 
 ### Upstream skills installed by setup
 
@@ -174,7 +174,7 @@ The defaults spend on judgment and save on execution. Planning runs in your main
 
 Each entry shows the model and its reasoning effort.
 
-**Why a cheap model implements.** By the time the implementer runs, the hard decisions are already made: you've approved a plan with acceptance criteria, the tests define what "done" means, and a stronger model reviews the result. What's left is mostly careful execution, which a cheap model at high effort handles at a fraction of the cost. When it gets stuck, the reviewer catches it, and the loop stops after three failed attempts rather than spending tokens in silence. If your codebase needs more judgment at implementation time, choose a stronger implementer during setup.
+**Why a cheap model implements.** By the time the implementer runs, the hard decisions are already made. You've approved a plan with acceptance criteria, the tests define what "done" means, and a stronger model reviews the result. What's left is mostly careful execution, which a cheap model at high effort handles at a fraction of the cost. When it gets stuck, the reviewer catches it, and the loop stops after three failed attempts rather than spending tokens in silence. If your codebase needs more judgment at implementation time, choose a stronger implementer during setup.
 
 **Why low effort for the reviewer.** Stronger models already reason well at low effort, and the reviewer checks a bounded change against an approved plan rather than solving an open problem.
 
@@ -219,11 +219,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Lean Coding Agent builds on the work of others:
 
-- [Matt Pocock's skills](https://github.com/mattpocock/skills) — the original `grill-with-docs`, `grill-me`, `grilling`, and `domain-modeling` skills, forked as [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md), [`grill-me-fork`](skills/grill-me-fork/SKILL.md), [`grilling-fork`](skills/grilling-fork/SKILL.md), and [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) with only their skill names, subagent, paths, and invocation policy changed, plus the `handoff` and `tdd` skills installed by setup.
-- [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) — the `skill-creator` and `eli5` skills.
-- [backnotprop/pstack](https://github.com/backnotprop/pstack) — the `technical-writing`, `unslop`, `bro`, `how`, `why`, `teach`, and 13 `principle-*` skills installed by setup, and the `poteto-mode` Principles section copied into [`principles`](skills/principles/SKILL.md).
-- [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `code-review-and-quality`, and [garrytan/gstack](https://github.com/garrytan/gstack) `review` — ideas adapted into [`no-mercy-review`](skills/no-mercy-review/SKILL.md): the compact smell list, the flip-a-condition test check, and re-reading each cited line before reporting.
-- [Vercel's Skills CLI](https://github.com/vercel-labs/skills) — installation, tracking, and updates.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills) provided the original `grill-with-docs`, `grill-me`, `grilling`, and `domain-modeling` skills, forked as [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md), [`grill-me-fork`](skills/grill-me-fork/SKILL.md), [`grilling-fork`](skills/grilling-fork/SKILL.md), and [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) with only their skill names, subagent, paths, and invocation policy changed. Setup also installs their `handoff` and `tdd` skills.
+- [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) provide the `skill-creator` and `eli5` skills.
+- [backnotprop/pstack](https://github.com/backnotprop/pstack) provides the `technical-writing`, `unslop`, `bro`, `how`, `why`, `teach`, and 13 `principle-*` skills installed by setup. Its `poteto-mode` skill is the source of the Principles section copied into [`principles`](skills/principles/SKILL.md) and the prose routing line in `AGENTS.md`.
+- [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `code-review-and-quality`, and [garrytan/gstack](https://github.com/garrytan/gstack) `review` contributed ideas adapted into [`no-mercy-review`](skills/no-mercy-review/SKILL.md): the compact smell list, the flip-a-condition test check, and re-reading each cited line before reporting.
+- [Vercel's Skills CLI](https://github.com/vercel-labs/skills) handles installation, tracking, and updates.
 - The research and writing cited in the [`define-conventions` rationale](docs/define-conventions-rationale.md), which shaped how conventions are captured.
 
 ## License

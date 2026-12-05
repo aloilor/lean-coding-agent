@@ -1,4 +1,4 @@
-# Bug-Fixing Workflow
+# Bug-fixing workflow
 
 Use this workflow for bugs, regressions, failing tests, CI failures, and runtime errors. It investigates the cause before repair and records the approved repair plan, test-first implementation, and independent review. It adds an incident report only when you request one.
 

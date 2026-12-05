@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Use this workflow for clear, small, localized refactors and complex behavior-preserving restructuring. The approved plan records the behavior and contracts to preserve, scope, risks, documentation impact, and verification needed for the work. Every run produces the standard durable plan and review artifacts.
 
-The main agent orchestrates this workflow and owns user communication and closeout. Follow the shared scaffolding in `AGENTS.md` — **Workflow Delegation** and **Shared Stop Conditions**.
+The main agent orchestrates this workflow and owns user communication and closeout. Follow the **Workflow delegation** and **Shared stop conditions** sections of `AGENTS.md`.
 
 ## Steps
 

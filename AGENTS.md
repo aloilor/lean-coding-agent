@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## Output Language
+## Output language
 
 - Write all agent output in English unless the user explicitly asks for another language.
 
@@ -10,44 +10,44 @@ Installed skills live at `.claude/skills/<name>/SKILL.md` in Claude Code and `.a
 
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 
-## Operating Principles
+## Operating principles
 
-- **Simplest Responsible Solution** — choose the least complex approach that solves the request without creating an obvious future trap.
-- **Root Causes** — diagnose before fixing; avoid temporary patches when the underlying problem is knowable.
-- **Scoped Impact** — every changed line must trace to the request or a necessary supporting refactor. Remove what your change made unused; mention unrelated debt instead of fixing it.
-- **Settled Practice** — prefer standards, proven patterns, and established libraries when they fit; explain material deviations without cargo-cult citations.
-- **Verification** — define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
-- **Discuss Before Acting** — treat questions, opinion requests, and floated suggestions (for example, "what about renaming…") as discussion; change files only when the request or context clearly authorizes it.
+- **Simplest responsible solution.** Choose the least complex approach that solves the request without creating an obvious future trap.
+- **Root causes.** Diagnose before fixing. Avoid temporary patches when the underlying problem is knowable.
+- **Scoped impact.** Every changed line must trace to the request or a necessary supporting refactor. Remove what your change made unused. Mention unrelated debt instead of fixing it.
+- **Settled practice.** Prefer standards, proven patterns, and established libraries when they fit. Explain material deviations without cargo-cult citations.
+- **Verification.** Define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
+- **Discuss before acting.** Treat questions, opinion requests, and floated suggestions as discussion, for example "what about renaming…". Change files only when the request or context clearly authorizes it.
 
 Before non-trivial implementation:
 
-- Surface material assumptions, ambiguities, and tradeoffs. Ask when an answer would materially change the result or risk.
+- List material assumptions, ambiguities, and tradeoffs. Ask when an answer would materially change the result or risk.
 - State the approach, its verification, and why it is the simplest responsible option.
-- If a clearly better approach exists, explain in 2–4 bullets what each option optimizes for, its costs, and whether the requested approach remains reasonable. Stop only when proceeding risks serious harm, wasted work, or an architectural dead end.
+- If a clearly better approach exists, explain in two to four bullets what each option optimizes for, its costs, and whether the requested approach remains reasonable. Stop only when proceeding risks serious harm, wasted work, or an architectural dead end.
 
-## Bug Fixing
+## Bug fixing
 
 Diagnose bugs before changing code. Present the symptom, evidence or likely root cause, proposed repair, and verification plan, then obtain explicit user approval before every repair.
 
-## Self-Improvement
+## Self-improvement
 
-- When the user corrects your behavior, suggest updating the file that owns it: the relevant prompt, workflow, skill override, or `docs/conventions/` file, and ask for approval before saving the correction. If the user already explicitly requested the update, proceed and state which file you updated.
-- Record only reusable rules; never record one-off details or duplicate existing policy.
+- When the user corrects your behavior, suggest updating the file that owns it: the relevant prompt, workflow, skill override, or `docs/conventions/` file. Ask for approval before saving the correction. If the user already explicitly requested the update, proceed and state which file you updated.
+- Record only reusable rules. Never record one-off details or duplicate existing policy.
 
-## Context And Skills
+## Context and skills
 
 - This file is the shared baseline. Put project-specific shared rules in `docs/conventions/`.
 - For codebase work, read only the `docs/conventions/` files the task needs, for example `CODING-STANDARDS.md` for coding work, `TESTING.md` for testing, `CHANGE-PROCESS.md` for commits, PRs, and releases, and `DEPLOYMENT.md` for deploys and migrations. Load none for general conversation.
-- Follow `AGENTS.override.md` when it exists (local, private, git-ignored).
+- Follow `AGENTS.override.md` when it exists. It is local, private, and ignored by git.
 - Before using a skill, check `.agents/skill-overrides/INDEX.md`. Apply a listed `<skill-name>.md` override before the skill and keep the index synchronized when adding overrides.
 
 ## Workflows
 
-### Workflow Delegation
+### Workflow delegation
 
 In workflows, spawn subagents as directed by the selected `workflow-*` skill. If a required agent is unavailable, stop and report it. Use the stop conditions below.
 
-### Shared Stop Conditions
+### Shared stop conditions
 
 Stop and report the failing check, actual error, attempts, and best hypothesis when:
 

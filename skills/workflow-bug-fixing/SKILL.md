@@ -10,7 +10,7 @@ Use this workflow for bugs and failures. Every run produces a user-approved plan
 
 Create an incident report only on request; offer one for an outage, data loss, or security exposure.
 
-The main agent orchestrates this workflow and owns user communication, repair approval, and closeout; `bug-diagnostician` owns investigation. Follow the shared scaffolding in `AGENTS.md` — **Workflow Delegation** and **Shared Stop Conditions**.
+The main agent orchestrates this workflow and owns user communication, repair approval, and closeout; `bug-diagnostician` owns investigation. Follow the **Workflow delegation** and **Shared stop conditions** sections of `AGENTS.md`.
 
 ## Steps
 
