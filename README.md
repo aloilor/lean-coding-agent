@@ -63,10 +63,10 @@ Setup only writes inside your project, and every change shows up in `git status`
 | Change | Details |
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
-| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, and the upstream skills below. Your own agents and override index entries are preserved. |
+| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, the `unslop-fork` and `technical-writing-fork` skills, and the upstream skills below. Your own agents and override index entries are preserved. |
 | Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context. `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
 | Added to `.gitignore` | Local files and agent task and report directories. |
-| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
+| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, the [writing](#writing) skills, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
 </details>
 
@@ -143,6 +143,13 @@ For behavior-preserving restructuring, `implement` loads [`no-mercy-refactor`](s
 
 - [`principles`](skills/principles/SKILL.md) is an index of 13 engineering principles from [pstack](https://github.com/backnotprop/pstack), copied word for word from the Principles section of its `poteto-mode` skill. Each entry says when the principle applies. The agent then reads that principle's own skill in full before applying it. Setup installs the 13 `principle-*` skills from pstack unchanged. They are user-invoked, so they stay out of the agent's skill list until `principles` points to one. `AGENTS.md`, project conventions, and the approved plan win when a principle conflicts with them. Plans, reviews, and implementer handoffs name each principle that shaped a decision.
 
+### Writing
+
+`AGENTS.md` routes the agent's prose to these two skills, and setup installs both. They are forks of pstack's `unslop` and `technical-writing` with only their skill names and invocation policy changed, so the agent can invoke them itself.
+
+- [`unslop-fork`](skills/unslop-fork/SKILL.md) cuts AI tells from any writing. `AGENTS.md` sends all prose here, the agent's replies included.
+- [`technical-writing-fork`](skills/technical-writing-fork/SKILL.md) writes or reviews docs, RFCs, READMEs, PR descriptions, and commit messages against a layered technical-writing standard. `AGENTS.md` sends docs, PR descriptions, and commit messages here.
+
 ### Upstream skills installed by setup
 
 | Skill | Source | Use when |
@@ -151,8 +158,6 @@ For behavior-preserving restructuring, `implement` loads [`no-mercy-refactor`](s
 | [`handoff`](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | Pass ongoing work to another agent or session with a concise summary, next steps, and links to existing artifacts. |
 | [`tdd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) | [mattpocock/skills](https://github.com/mattpocock/skills) | Build a feature or fix a bug test-first, one behavior slice at a time, using red-green-refactor. |
 | [`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | [anthropics/skills](https://github.com/anthropics/skills) | Create, improve, and evaluate agent skills with structured test cases and benchmarks. |
-| [`technical-writing`](https://github.com/backnotprop/pstack/blob/main/skills/technical-writing/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Write or review docs, RFCs, READMEs, PR descriptions, and commit messages against a layered technical-writing standard. `AGENTS.md` sends docs, PR descriptions, and commit messages here. |
-| [`unslop`](https://github.com/backnotprop/pstack/blob/main/skills/unslop/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Cut AI tells from any writing. `AGENTS.md` sends all prose here, the agent's replies included. |
 | [`bro`](https://github.com/backnotprop/pstack/blob/main/skills/bro/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Restate the agent's last message in plain language, without jargon. |
 | [`how`](https://github.com/backnotprop/pstack/blob/main/skills/how/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Explain how a part of the codebase works, or where new code should live, through a read-only subagent. |
 | [`why`](https://github.com/backnotprop/pstack/blob/main/skills/why/SKILL.md) | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Explain why code is built the way it is, citing the commits and PR discussions behind it. |
@@ -221,7 +226,7 @@ Lean Coding Agent builds on the work of others:
 
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) provided the original `grill-with-docs`, `grill-me`, `grilling`, and `domain-modeling` skills, forked as [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md), [`grill-me-fork`](skills/grill-me-fork/SKILL.md), [`grilling-fork`](skills/grilling-fork/SKILL.md), and [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) with only their skill names, subagent, paths, and invocation policy changed. Setup also installs their `handoff` and `tdd` skills.
 - [anthropics/skills](https://github.com/anthropics/skills) and [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community) provide the `skill-creator` and `eli5` skills.
-- [backnotprop/pstack](https://github.com/backnotprop/pstack) provides the `technical-writing`, `unslop`, `bro`, `how`, `why`, `teach`, and 13 `principle-*` skills installed by setup. Its `poteto-mode` skill is the source of the Principles section copied into [`principles`](skills/principles/SKILL.md) and the prose routing line in `AGENTS.md`.
+- [backnotprop/pstack](https://github.com/backnotprop/pstack) provides the `bro`, `how`, `why`, `teach`, and 13 `principle-*` skills installed by setup. Its `unslop` and `technical-writing` skills are forked as [`unslop-fork`](skills/unslop-fork/SKILL.md) and [`technical-writing-fork`](skills/technical-writing-fork/SKILL.md) with only their skill names and invocation policy changed. Its `poteto-mode` skill is the source of the Principles section copied into [`principles`](skills/principles/SKILL.md) and the prose routing line in `AGENTS.md`.
 - [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `code-review-and-quality`, and [garrytan/gstack](https://github.com/garrytan/gstack) `review` contributed ideas adapted into [`no-mercy-review`](skills/no-mercy-review/SKILL.md): the compact smell list, the flip-a-condition test check, and re-reading each cited line before reporting.
 - [Vercel's Skills CLI](https://github.com/vercel-labs/skills) handles installation, tracking, and updates.
 - The research and writing cited in the [`define-conventions` rationale](docs/define-conventions-rationale.md), which shaped how conventions are captured.

@@ -6,9 +6,11 @@
 
 ## Writing
 
-Installed skills live at `.claude/skills/<name>/SKILL.md` in Claude Code and `.agents/skills/<name>/SKILL.md` in Codex.
+- Prose, your reply included → **unslop-fork**. Docs, PR descriptions, commit messages → **technical-writing-fork**.
 
-- Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
+## Writing the reply
+
+Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
 
 ## Operating principles
 
