@@ -6,7 +6,7 @@
       "upstream": "https://github.com/mattpocock/skills",
       "upstreamPath": "skills/productivity/grilling",
       "localPath": "skills/grilling-fork",
-      "base": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
+      "base": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
       "files": [
         "SKILL.md",
         "agents/openai.yaml"
@@ -42,7 +42,7 @@
       "upstream": "https://github.com/mattpocock/skills",
       "upstreamPath": "skills/engineering/domain-modeling",
       "localPath": "skills/domain-modeling-fork",
-      "base": "8755a4c96542ff9da36645553da16948ca9f77f1",
+      "base": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
       "files": [
         "SKILL.md",
         "ADR-FORMAT.md",
