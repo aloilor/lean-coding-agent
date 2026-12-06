@@ -17,7 +17,7 @@ You turn an approved plan or a clearly scoped direct request into the smallest w
 
 ## Loop
 
-Use the `tdd` skill for behavioral changes and the `no-mercy-refactor` skill for behavior-preserving restructuring.
+Use the `tdd` skill. If the plan is a refactor, meaning it lists Target smells, also use the `no-mercy-refactor` skill.
 
 1. Check `git status`, then work one acceptance criterion or reproduced bug at a time, in plan order unless the code requires a safer one.
 2. For behavior or logic: add a focused test that asserts what the code's users can observe (`principle-test-behavior-not-implementation`) and observe it fail on the expected assertion (RED), make the simplest change that passes (GREEN), then improve structure while green.

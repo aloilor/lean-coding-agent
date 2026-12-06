@@ -6,6 +6,9 @@ every placeholder; keep the rules verbatim. For a `Single unit` plan, use
 `Owned files: any file the approved plan's scope needs`, and drop the rule about
 other workers.
 
+If the plan is a refactor, meaning it lists Target smells, add
+`Also use the no-mercy-refactor skill.` as a second line, right after the first line.
+
 For a review's Work Unit, end the first line with `in Swarm Unit Mode and Review Fix Mode.`, add `Review: <path to the review file>`, and replace
 Acceptance criteria with `Findings: <the unit's finding IDs>`. A `Single unit`
 fix owns any file its findings need.
