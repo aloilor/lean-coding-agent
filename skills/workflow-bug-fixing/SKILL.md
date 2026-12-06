@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Bug Fixing Workflow
 
-The main agent orchestrates this workflow and owns user communication, repair approval, and closeout. Follow the **Workflow delegation** and **Shared stop conditions** sections of `AGENTS.md`. `bug-diagnostician` owns investigation.
+The main agent orchestrates this workflow and owns user communication, repair approval, and closeout. Follow the **Workflow delegation** and **Shared stop conditions** sections of `AGENTS.md`.
 
 Create an incident report only on request; offer one for an outage, data loss, or security exposure.
 
