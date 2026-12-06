@@ -6,8 +6,6 @@ Open items only, one line each. Delete an item when it's done. Git history and [
 
 ## Next
 
-- Update the workflows to spawn multiple implementers and reviewers so work runs in parallel.
-- Use fresh agents for every implement-review loop pass: spawn a new implementer to address review findings and a new reviewer to check the resulting changes, passing context through durable artifacts instead of resuming previous agents.
 - Add adversarial plan review: given a plan, spawn an agent from a different coding system to challenge its assumptions, identify gaps and risks, and suggest improvements (for example, Claude Code reviews a plan drafted by Codex).
 
 ## Later
