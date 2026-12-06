@@ -8,7 +8,7 @@ Use this workflow for bugs, regressions, failing tests, CI failures, and runtime
 2. Run `plan` with the investigation. It runs `grill-with-docs-fork` and writes a repair plan at `.agents/plans/plan_YYYYMMDD_<name>.md`.
 3. Present the symptom, evidence or likely cause, impact, proposed repair, and verification plan. Get explicit approval before changing production or test code.
 4. After approval, run `swarm` on the plan. Its implementers reproduce the failure and fix the root cause test-first, each returning a short handoff. Swarm runs the plan's broader checks once and summarizes the results. A gap or blocker goes to the user before review.
-5. Have the code reviewer review the repair and regression coverage. On `FAIL`, the reviewer groups the blocking findings into Work Units and `swarm` fixes them, then review repeats. On `BLOCKED`, supply the missing input and rerun the review.
+5. Have the code reviewer review the repair and regression coverage. On `FAIL`, the reviewer groups the blocking findings into Work Units and `swarm` fixes them, then review repeats. When a finding stays open after a fix round, the main agent applies `principle-attack-the-premise` and tests the premise the failed fixes share before the next round. On `BLOCKED`, supply the missing input and rerun the review.
 6. The main agent inspects the final diff, finalizes any requested incident report with the confirmed facts, and closes out the repair. If it expands into feature behavior or contract work, stop and ask for user direction.
 
 ## Artifacts

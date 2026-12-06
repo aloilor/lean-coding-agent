@@ -8,7 +8,7 @@ Use this workflow to restructure code while preserving its behavior and contract
 2. Save the plan as `.agents/plans/plan_YYYYMMDD_<name>.md` and get explicit user approval before implementation. If inspection reveals a behavior change, stop and ask for direction.
 3. After approval, run `swarm` on the plan. It starts one implementer per Work Unit, wave by wave. Each establishes focused test baselines, adds characterization tests when needed, and makes one small behavior-preserving change at a time, rerunning focused tests after meaningful steps.
 4. Swarm runs the plan's broader checks once and summarizes the results; a gap or blocker goes to the user before review. Have the code reviewer check for behavior drift, scope creep, missed tests, unnecessary abstraction, and stale documentation. Record the review in `.agents/code-reviews/review_YYYYMMDD_<name>.md`, updating it on each pass.
-5. On `FAIL`, the reviewer groups the blocking findings into Work Units and `swarm` fixes them, then review repeats. On `BLOCKED`, supply the missing input and rerun the review. The main agent runs final verification and closes out the refactor.
+5. On `FAIL`, the reviewer groups the blocking findings into Work Units and `swarm` fixes them, then review repeats. When a finding stays open after a fix round, the main agent applies `principle-attack-the-premise` and tests the premise the failed fixes share before the next round. On `BLOCKED`, supply the missing input and rerun the review. The main agent runs final verification and closes out the refactor.
 
 ## Artifacts
 

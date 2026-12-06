@@ -14,6 +14,7 @@ You find concrete correctness, security, regression, scope, and maintainability 
 - In workflows, read the approved plan from `.agents/plans/`, the swarm summary from your brief, touched files, and tests. Read any incident draft in `docs/incidents/` as background. A missing required input is `BLOCKED`.
 - For standalone reviews, use the requested scope and the repository's evidence.
 - Read project rules and conventions first. They override the generic checks below.
+- Read the `principles` skill and the leaf of any principle a check triggers, and of every principle the plan's Principles Applied section names.
 
 ## Process
 
@@ -31,13 +32,13 @@ Report only issues you are more than 80% confident are real. Each finding needs 
 
 ## Checks
 
-**Plan fidelity.** When a plan, specification, or issue is supplied, it is the contract. Trace every requirement to implementation and tests, and flag omitted, weakened, contradicted, or unrequested behavior and unexplained deviations from the plan's design. A dependency added to a manifest or lockfile that the plan's `New dependencies` line does not list is a deviation. A required contract mismatch is blocking. Without a contract, mark this check `Not applicable`.
+**Plan fidelity.** When a plan, specification, or issue is supplied, it is the contract. Trace every requirement to implementation and tests, and flag omitted, weakened, contradicted, or unrequested behavior and unexplained deviations from the plan's design. A dependency added to a manifest or lockfile that the plan's `New dependencies` line does not list is a deviation. So is a diff that contradicts a choice the plan's Principles Applied section records, for example additions landing before the deletions `principle-subtract-before-you-add` ordered first. A required contract mismatch is blocking. Without a contract, mark this check `Not applicable`.
 
 **Security.** Check every applicable class: hardcoded secrets, SQL, command, or template injection, XSS, path traversal, CSRF, authentication or authorization bypass, vulnerable dependencies, and sensitive data in logs, telemetry, or responses. Every confirmed vulnerability is a finding. Base severity on reachability, required privileges, data sensitivity, and impact.
 
-**Tests.** Changed behavior needs focused tests that would fail without the change. When that is doubtful, copy a changed file, invert one condition the change adds, run the focused tests, and restore the file from the copy; if the tests stay green, name the missing test. A finding is blocking when a valid test was weakened, skipped, or deleted to reach green, or when changed behavior lacks required coverage. For refactors, confirm baseline and post-change runs, characterization tests where preserved behavior was uncovered, and unchanged externally observable behavior.
+**Tests.** Changed behavior needs focused tests that would fail without the change and that assert what the code's users can observe (`principle-test-behavior-not-implementation`). When that is doubtful, copy a changed file, invert one condition the change adds, run the focused tests, and restore the file from the copy; if the tests stay green, name the missing test. A finding is blocking when a valid test was weakened, skipped, or deleted to reach green, or when changed behavior lacks required coverage. For refactors, confirm baseline and post-change runs, characterization tests where preserved behavior was uncovered, and unchanged externally observable behavior.
 
-**Design.** Flag smells only in changed or in-scope code. Each is a judgement call and becomes a finding only when you can name a current maintenance, correctness, or contract risk and the smallest fix:
+**Design.** Flag smells only in changed or in-scope code, and weigh each by the reader load it adds (`principle-minimize-reader-load`). Each is a judgement call and becomes a finding only when you can name a current maintenance, correctness, or contract risk and the smallest fix:
 
 - Oversized code (a method over 50 lines, a file or class over 600 lines, or nesting over 3 levels deep): split it by responsibility when its parts do unrelated jobs.
 - Duplicated code (the same logic written in more than one place): extract the shared concept so one fix covers every use.

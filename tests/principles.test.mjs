@@ -38,3 +38,25 @@ test('every principle the index lists is a pstack leaf that setup installs, and 
   const installedLeaves = (await pstackSkillsInstalledBySetup()).filter((name) => name.startsWith('principle-'));
   assert.deepEqual([...listed].sort(), [...installedLeaves].sort());
 });
+
+async function markdownFiles(directory) {
+  const entries = await fs.readdir(directory, { withFileTypes: true, recursive: true });
+  return entries.filter((entry) => entry.isFile() && entry.name.endsWith('.md')).map((entry) => path.join(entry.parentPath, entry.name));
+}
+
+test('every principle leaf the skills, workflow docs, and AGENTS.md name is one setup installs', async () => {
+  const installed = new Set(await pstackSkillsInstalledBySetup());
+  const files = [
+    ...(await markdownFiles(path.join(repositoryRoot, 'skills'))),
+    ...(await markdownFiles(path.join(repositoryRoot, 'docs', 'workflows'))),
+    path.join(repositoryRoot, 'AGENTS.md'),
+  ];
+
+  const missing = [];
+  for (const file of files) {
+    for (const [name] of (await fs.readFile(file, 'utf8')).matchAll(/(?<![<\w-])principle-[a-z0-9]+(?:-[a-z0-9]+)*/g)) {
+      if (!installed.has(name)) missing.push(`${path.relative(repositoryRoot, file)}: ${name}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});

@@ -15,7 +15,7 @@ A refactor changes how code works, never what it does. No mercy means every step
 
 ## Loop
 
-1. Make one named refactoring per step, such as a rename, extract, inline, or move, using the move you picked for each target.
+1. Make one named refactoring per step, such as a rename, extract, inline, or move, using the move you picked for each target. Take the deleting steps before the adding ones (`principle-subtract-before-you-add`).
 2. Rerun the focused tests after every step. When they fail, revert the step and take a smaller one; do not patch forward.
 3. Change a public interface in stages: add the new form, move every caller to it, then delete the old one, staying green throughout.
 4. Delete whatever the step made unused.

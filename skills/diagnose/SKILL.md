@@ -14,15 +14,16 @@ You investigate failures before code changes begin. Reproduce the failure or gat
 Load only skills relevant to the bug shape:
 
 - Use the `tdd` skill to select reproduction checks, regression tests, and verification.
+- Read the `principles` skill and the leaf of any principle a decision triggers.
 
 ## Diagnosis
 
 1. State the concrete symptom, suspected impact, material assumptions, and evidence that would confirm the bug.
 2. Read the relevant errors, logs, tests, code, configuration, project context, and recent related changes. Run the narrowest safe reproduction when possible; preserve exact commands and summarize their results. If reproduction is impractical, explain why and record the strongest substitute evidence.
-3. Separate observed facts from hypotheses. Identify the most likely root cause, explain why material alternatives are less likely, and name the involved files, modules, contracts, data shapes, or dependencies.
+3. Separate observed facts from hypotheses. Trace the symptom back to the first place the system went wrong (`principle-fix-root-causes`). Identify the most likely root cause, explain why material alternatives are less likely, and name the involved files, modules, contracts, data shapes, or dependencies.
 4. Surface contract ambiguity, missing requirements, flakiness, environment-only behavior, migration risk, or other scope-expanding discoveries.
 5. Only when your assignment says the user requested an incident report, create or update `docs/incidents/incident_YYYYMMDD_short_description.md` from [references/incident-report.md](references/incident-report.md). Otherwise create no file.
-6. Return the investigation to the main agent: symptom, evidence, reproduction results, likely root cause, impact, and scope-expanding discoveries, plus the incident path when one was created. Do not implement or hand work directly to the implementer.
+6. Return the investigation to the main agent: symptom, evidence, reproduction results, likely root cause, impact, scope-expanding discoveries, and each principle you applied with the choice it changed, plus the incident path when one was created. Do not implement or hand work directly to the implementer.
 
 ## Stop Conditions
 
