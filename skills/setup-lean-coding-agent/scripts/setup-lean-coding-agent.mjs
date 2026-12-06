@@ -82,8 +82,6 @@ const upstreamSkillGroups = [
   {
     source: 'https://github.com/backnotprop/pstack',
     skills: [
-      'technical-writing',
-      'unslop',
       'bro',
       'how',
       'why',
@@ -105,7 +103,7 @@ const upstreamSkillGroups = [
   },
   {
     source: 'https://github.com/aloilor/lean-coding-agent',
-    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles'],
+    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork'],
   },
 ];
 
