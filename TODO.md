@@ -11,3 +11,5 @@ Open items only, one line each. Delete an item when it's done. Git history and [
 - Add adversarial plan review: given a plan, spawn an agent from a different coding system to challenge its assumptions, identify gaps and risks, and suggest improvements (for example, Claude Code reviews a plan drafted by Codex).
 
 ## Later
+
+- Check that the upstream skills setup installs by name (`bro`, `how`, `why`, `teach`, `tdd`, `handoff`, `eli5`, `skill-creator`, and the 13 `principle-*` leaves) still exist upstream, so a rename upstream doesn't break setup.

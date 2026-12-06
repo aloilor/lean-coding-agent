@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sync Upstream Forks"
+  short_description: "Merge upstream changes into forked skills"
+policy:
+  allow_implicit_invocation: false
