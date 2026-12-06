@@ -20,6 +20,7 @@ Write short declarative sentences with no long dash and no colon as a connector.
 - **Settled practice.** Prefer standards, proven patterns, and established libraries when they fit. Explain material deviations without cargo-cult citations.
 - **Verification.** Define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
 - **Discuss before acting.** Treat questions, opinion requests, and floated suggestions as discussion, for example "what about renaming…". Change files only when the request or context clearly authorizes it.
+- **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
 Before non-trivial implementation:
 
