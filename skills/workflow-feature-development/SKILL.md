@@ -6,16 +6,13 @@ disable-model-invocation: true
 
 # Feature Development Workflow
 
-Use this workflow for clear, small changes and complex or cross-cutting features. The approved plan records the requirements, scope, constraints, acceptance criteria, risks, and verification needed for the work. Every run produces the standard durable plan and review artifacts.
-
-The main agent orchestrates this workflow and owns user communication and closeout. Follow the **Workflow delegation** and **Shared stop conditions** sections of `AGENTS.md`.
+The main agent orchestrates this workflow and owns user communication, plan approval, and closeout. Follow the **Workflow delegation** and **Shared stop conditions** sections of `AGENTS.md`.
 
 ## Steps
 
-1. **Plan and approve.** Run `$plan` in the main session with the request. The plan covers behavior, scenarios, non-goals, contracts, constraints, acceptance criteria, implementation approach, risks, and verification. The main agent obtains explicit user approval of the plan before implementation.
-2. **Implement test-first.** After plan approval, spawn `implementer` with the approved plan. Apply `$tdd`; drive each behavior through RED, GREEN, and REFACTOR. The implementer returns its handoff.
-3. **Review independently.** Spawn `code-reviewer` with the approved plan, the implementer's handoff, touched files, and tests. The reviewer checks correctness, security, test coverage, SOLID, DRY, YAGNI, KISS, and code smells, then records the review in `.agents/code-reviews/review_YYYYMMDD_<name>.md`, updating it on each pass, and returns `PASS`, `FAIL`, or `BLOCKED`.
-4. **Resolve and verify.** On `FAIL`, send only the blocking findings back to `implementer`, preserve the approved plan, rerun the relevant checks, and repeat review until `PASS` or a Shared Stop Condition triggers. On `BLOCKED`, supply the missing input or ask the user, then rerun the review.
-5. **Close out.** Run the relevant focused and broader verification for the change, with broader checks whenever it touches shared behavior, API contracts, persistence, auth, security, or user-facing workflows. Inspect the final diff and report residual risks and omissions.
+1. **Plan.** Run `$plan` in the main session with the request. Get explicit user approval of the plan before implementation.
+2. **Implement.** Run `$swarm` in the main session on the approved plan.
+3. **Review and fix.** Spawn `code-reviewer` with the approved plan and swarm's summary. On `FAIL`, run `$swarm` on the review file, then review again. On `BLOCKED`, supply the missing input or ask the user, then review again. Repeat until `PASS` or a Shared Stop Condition triggers.
+4. **Close out.** If the plan listed no broader checks and the change touches shared behavior, API contracts, persistence, auth, security, or user-facing workflows, run the project's broader checks yourself. Inspect the final diff with `git diff HEAD`, since swarm leaves its changes staged. Report the artifact paths, the reviewer's verdict, the implemented behavior, exact verification results, residual risks, and omissions.
 
-In the final response, identify the artifact paths, independent reviewer verdict, and main-agent closeout review. Report the implemented behavior, exact verification results, residual risks, and omissions.
+Whenever swarm reports a gap or a `BLOCKED` unit, stop and bring it to the user instead of reviewing. A plan problem goes back through `$plan` as a revision.

@@ -99,9 +99,9 @@ Workflows are user-invoked only. Name one in your request to start it. The Claud
 
 | Workflow | Use it for | Process | Guide |
 | --- | --- | --- | --- |
-| [`workflow-feature-development`](skills/workflow-feature-development/SKILL.md) | Changing externally observable behavior. | Approve a plan, implement test-first, then review and verify. | [Feature development](docs/workflows/feature-development.md) |
-| [`workflow-bug-fixing`](skills/workflow-bug-fixing/SKILL.md) | Investigating and repairing a bug or regression. | Diagnose, approve the repair plan, fix test-first, then review and verify. | [Bug fixing](docs/workflows/bug-fixing.md) |
-| [`workflow-refactor`](skills/workflow-refactor/SKILL.md) | Restructuring code while preserving behavior. | Establish a baseline, approve a plan, make small changes, then review and verify. Stops if behavior would change. | [Refactoring](docs/workflows/refactor.md) |
+| [`workflow-feature-development`](skills/workflow-feature-development/SKILL.md) | Changing externally observable behavior. | Approve a plan, implement test-first through `swarm`, then review and verify. | [Feature development](docs/workflows/feature-development.md) |
+| [`workflow-bug-fixing`](skills/workflow-bug-fixing/SKILL.md) | Investigating and repairing a bug or regression. | Diagnose, approve the repair plan, fix test-first through `swarm`, then review and verify. | [Bug fixing](docs/workflows/bug-fixing.md) |
+| [`workflow-refactor`](skills/workflow-refactor/SKILL.md) | Restructuring code while preserving behavior. | Approve a plan, establish a baseline and make small changes through `swarm`, then review and verify. Stops if behavior would change. | [Refactoring](docs/workflows/refactor.md) |
 
 The [workflow guides](docs/workflows/README.md) include process diagrams. The linked skills remain the canonical instructions.
 
@@ -117,11 +117,12 @@ Each skill below that writes a record bundles its template.
 
 ### Plan, diagnose, implement, and review
 
-Workflows run `plan` in the main session, and each workflow subagent loads one of the other skills. You can also invoke one directly to run just that step in your main session, for example `/implement .agents/plans/plan_20261127_csv-export.md` (`$implement` in Codex). A direct run keeps the same approval gates and writes the same record, but it does not start the next step. For a review in its own context, ask the agent to spawn `code-reviewer`.
+Workflows run `plan` and `swarm` in the main session, and each workflow subagent loads one of the other skills. You can also invoke one directly to run just that step in your main session, for example `/implement .agents/plans/plan_20261127_csv-export.md` (`$implement` in Codex). A direct run keeps the same approval gates and writes the same record, but it does not start the next step. For a review in its own context, ask the agent to spawn `code-reviewer`.
 
 | Skill | Used by | Writes | Template |
 | --- | --- | --- | --- |
 | [`plan`](skills/plan/SKILL.md) | Main agent | Approved plan | [plan.md](skills/plan/references/plan.md) |
+| [`swarm`](skills/swarm/SKILL.md) | Main agent | Summary in chat, no file | None |
 | [`diagnose`](skills/diagnose/SKILL.md) | `bug-diagnostician` | Investigation, plus an incident draft on request | [incident-report.md](skills/diagnose/references/incident-report.md) |
 | [`implement`](skills/implement/SKILL.md) | `implementer` | Short handoff in chat, no file | None |
 | [`no-mercy-review`](skills/no-mercy-review/SKILL.md) | `code-reviewer` | One review file, updated on each pass | [review.md](skills/no-mercy-review/references/review.md) |
@@ -132,7 +133,7 @@ For behavior-preserving restructuring, `implement` loads [`no-mercy-refactor`](s
 
 ### Parallel implementation
 
-- [`swarm`](skills/swarm/SKILL.md) is user-invoked. After you approve a plan whose Work Units split the work, `swarm` runs one `implementer` per unit in parallel, wave by wave, in a shared working tree. Each unit edits only its own files. It checks file ownership after every wave, runs the plan's broader checks once, and writes `.agents/swarm-reports/swarm_YYYYMMDD_<name>.md` from [swarm-report.md](skills/swarm/references/swarm-report.md). It never reviews or commits. Run `no-mercy-review` afterwards if you want a review. A plan with a single unit goes to `implement` instead.
+- [`swarm`](skills/swarm/SKILL.md) implements every workflow's approved plan, and you can also run it directly. It runs one `implementer` per Work Unit in parallel, wave by wave, in a shared working tree. A plan with a single unit runs as one wave with one worker. With several units, each unit edits only its own files, and swarm checks file ownership after every wave. If the tree already has changes, swarm stages them first so the checks see only the workers' edits. It runs the plan's broader checks once and summarizes the results in chat. It never reviews or commits, and it leaves its changes staged. When a review fails, the reviewer groups the blocking findings into Work Units and swarm runs them the same way. Outside a workflow, run `no-mercy-review` afterwards if you want a review.
 
 ### Engineering and Git
 

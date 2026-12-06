@@ -4,12 +4,12 @@ Use this workflow for bugs, regressions, failing tests, CI failures, and runtime
 
 ## Process
 
-1. Run `grill-with-docs-fork` before diagnosing or planning. Inspect relevant code, callers, tests, project context, and documentation.
-2. Have the bug diagnostician investigate and, only if an incident report was requested, draft `docs/incidents/incident_YYYYMMDD_<name>.md`. The main agent uses the evidence to write a plan at `.agents/plans/plan_YYYYMMDD_<name>.md`.
+1. Have the bug diagnostician reproduce the failure and find the likely root cause. Only if an incident report was requested, it drafts `docs/incidents/incident_YYYYMMDD_<name>.md`.
+2. Run `plan` with the investigation. It runs `grill-with-docs-fork` and writes a repair plan at `.agents/plans/plan_YYYYMMDD_<name>.md`.
 3. Present the symptom, evidence or likely cause, impact, proposed repair, and verification plan. Get explicit approval before changing production or test code.
-4. After approval, have the implementer reproduce the failure and fix the root cause test-first, then return a short handoff with verification results and deviations.
-5. Have the code reviewer review the repair and regression coverage. On `FAIL`, resolve the blocking findings and repeat review. On `BLOCKED`, supply the missing input and rerun the review.
-6. The main agent runs relevant broader checks, finalizes any requested incident report with the confirmed facts, and closes out the repair. If it expands into feature behavior or contract work, stop and ask for user direction.
+4. After approval, run `swarm` on the plan. Its implementers reproduce the failure and fix the root cause test-first, each returning a short handoff. Swarm runs the plan's broader checks once and summarizes the results. A gap or blocker goes to the user before review.
+5. Have the code reviewer review the repair and regression coverage. On `FAIL`, the reviewer groups the blocking findings into Work Units and `swarm` fixes them, then review repeats. On `BLOCKED`, supply the missing input and rerun the review.
+6. The main agent inspects the final diff, finalizes any requested incident report with the confirmed facts, and closes out the repair. If it expands into feature behavior or contract work, stop and ask for user direction.
 
 ## Artifacts
 
@@ -21,21 +21,23 @@ Use this workflow for bugs, regressions, failing tests, CI failures, and runtime
 
 ```mermaid
 flowchart TD
-    A[Bug report] --> B[grill-with-docs-fork]
-    B --> C[Bug diagnostician]
-    C --> D[Draft repair plan and any requested incident report]
+    A[Bug report] --> B[Bug diagnostician and any requested incident draft]
+    B --> C[plan with grill-with-docs-fork]
+    C --> D[Repair plan]
     D --> E[User approval]
-    E --> F[Implementer]
+    E --> S[Swarm: one implementer per Work Unit]
+    S --> F[Implementer]
     F --> G[RED: failing test reproduces the bug]
     G --> H[GREEN: fix the root cause]
     H --> I[Run focused verification]
     I --> J{Bug fixed and no regression?}
     J -->|No| G
-    J -->|Yes| K[Implementer handoff]
+    J -->|Yes| K[Broader checks and swarm summary]
     K --> L[Code reviewer]
     L --> M{Review result}
-    M -->|PASS| N[Main agent: broader checks, finalize any requested incident report]
-    M -->|FAIL| F
+    M -->|PASS| N[Main agent: closeout, finalize any requested incident report]
+    M -->|FAIL| R[Swarm fixes the review's Work Units]
+    R --> L
     M -->|BLOCKED| O[Supply the missing input]
     O --> L
 ```

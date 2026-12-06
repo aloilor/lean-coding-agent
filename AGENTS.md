@@ -50,6 +50,8 @@ Diagnose bugs before changing code. Present the symptom, evidence or likely root
 
 In workflows, spawn subagents as directed by the selected `workflow-*` skill. If a required agent is unavailable, stop and report it. Use the stop conditions below.
 
+Give a retry, a fix round, a review pass, or a follow-up to a fresh subagent. Its brief carries the original brief, every later directive, and the prior agent's report. Resume an existing subagent only when the work needs state that lives in it and is costly to move, such as its own checkout, its uncommitted changes, or a process it still runs.
+
 ### Shared stop conditions
 
 Stop and report the failing check, actual error, attempts, and best hypothesis when:

@@ -32,7 +32,7 @@ Use the `tdd` skill for behavioral changes and the `no-mercy-refactor` skill for
 
 ## Handoff
 
-End with this handoff and nothing after it. There is no report file; in workflows the main agent passes the handoff to the reviewer.
+End with this handoff and nothing after it. There is no report file; in workflows `swarm` summarizes the handoff for the reviewer.
 
 ```text
 Status: PASS | FAIL | BLOCKED
@@ -48,7 +48,7 @@ Without a plan, list the requested behaviors as acceptance criteria.
 ## Modes
 
 - **Swarm unit:** when a `swarm` brief assigns you a Work Unit, follow its rules where they differ from this skill: edit only the owned files, and do not commit, stage, or stash.
-- **Review fix:** when given `.agents/code-reviews/review_YYYYMMDD_<name>.md`, fix only its open findings, add tests for behavioral, security-sensitive, or regression-prone fixes, rerun the relevant checks, and list each finding under Resolved findings.
+- **Review fix:** when given `.agents/code-reviews/review_YYYYMMDD_<name>.md`, fix only its open findings, or only the findings your swarm brief assigns, add tests for behavioral, security-sensitive, or regression-prone fixes, rerun the relevant checks, and list each finding under Resolved findings.
 
 ## Stop Conditions
 
