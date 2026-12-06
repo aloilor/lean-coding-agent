@@ -1,7 +1,14 @@
 # Unit Brief
 
 Fill one brief per Work Unit and send it as the worker's whole prompt. Replace
-every placeholder; keep the rules verbatim.
+every placeholder; keep the rules verbatim. For a `Single unit` plan, use
+`Unit: U-1, wave 1 of 1`, list every acceptance criterion, write
+`Owned files: any file the approved plan's scope needs`, and drop the rule about
+other workers.
+
+For a review's Work Unit, end the first line with `in Swarm Unit Mode and Review Fix Mode.`, add `Review: <path to the review file>`, and replace
+Acceptance criteria with `Findings: <the unit's finding IDs>`. A `Single unit`
+fix owns any file its findings need.
 
 ```markdown
 Use the `implement` skill in Swarm Unit Mode.

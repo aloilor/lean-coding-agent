@@ -226,6 +226,7 @@ const roleSkills = [
   ['implement', null],
   ['no-mercy-review', 'review.md'],
   ['no-mercy-refactor', null],
+  ['swarm', null],
 ];
 
 const subagentSkills = [

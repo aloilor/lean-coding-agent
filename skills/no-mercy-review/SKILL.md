@@ -11,7 +11,7 @@ You find concrete correctness, security, regression, scope, and maintainability 
 
 ## Inputs
 
-- In workflows, read the approved plan from `.agents/plans/`, the implementer's handoff, touched files, and tests. Read any incident draft in `docs/incidents/` as background. A missing required input is `BLOCKED`.
+- In workflows, read the approved plan from `.agents/plans/`, the swarm summary from your brief, touched files, and tests. Read any incident draft in `docs/incidents/` as background. A missing required input is `BLOCKED`.
 - For standalone reviews, use the requested scope and the repository's evidence.
 - Read project rules and conventions first. They override the generic checks below.
 
@@ -66,4 +66,10 @@ Write the review from [references/review.md](references/review.md), using severi
 
 Do not withhold `PASS` to look rigorous.
 
-Keep one file per review at `.agents/code-reviews/review_YYYYMMDD_<name>.md`. On later passes, update the same file: keep finding IDs, update each earlier finding's status, number new findings after the highest ID, and add a row to the pass log. On `FAIL`, return only the blocking findings for the implementer.
+Keep one file per review at `.agents/code-reviews/review_YYYYMMDD_<name>.md`. On later passes, update the same file: keep finding IDs, update each earlier finding's status, number new findings after the highest ID, and add a row to the pass log.
+
+## Work Units
+
+On `FAIL`, group the open blocking findings into Work Units in the review file, so `swarm` can fix them in parallel. Default to a single unit. Split only when independent fixes make up a substantial share of the work, because every unit pays a fixed worker setup cost. Units in one wave own disjoint files, tests included; a fix that needs another's output goes in a later wave. Keep at most 10 units and justify any split. Rewrite the section on every `FAIL` pass and remove it on `PASS` or `BLOCKED`.
+
+Return the blocking findings and the Work Units.

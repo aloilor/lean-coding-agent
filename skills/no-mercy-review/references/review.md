@@ -29,6 +29,19 @@ listed.
 - Fix: <smallest responsible correction>
 - Blocking: yes | no
 
+## Work Units
+
+<!-- On FAIL only; remove this section otherwise. Cover every open blocking
+finding. -->
+
+Single unit | split for parallel fixes with `swarm`:
+
+| Unit | Findings | Owns (files) | Wave | Verification |
+| --- | --- | --- | --- | --- |
+| U-1 | F-1 | <every file the unit may write, tests included> | 1 | <command and expected result> |
+
+Split justification: <why these units are independent, or remove for a single unit>
+
 ## Coverage
 
 Explain every `Incomplete` status in its row.
