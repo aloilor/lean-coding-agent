@@ -1,0 +1,5 @@
+---
+"lean-coding-agent": minor
+---
+
+`diagnose` now builds a feedback loop before it forms any theory. The loop is one command that fails on the user's exact symptom, gives the same verdict every run, and finishes in seconds. When the report already contains a failing command, diagnosis uses that command and skips building a loop. Diagnosis then minimizes the repro, ranks 3 to 5 falsifiable hypotheses, and rules them out with runtime evidence until one mechanism is confirmed. Diagnosis may now add throwaway repro files and tagged debug logs, and must remove them and confirm the working tree matches its starting state before it returns. The investigation now has a fixed format with a `CONFIRMED`, `LIKELY`, or `BLOCKED` status, the loop command, other places with the same fault, and the seam where a regression test can catch the bug. `workflow-bug-fixing` brings a `BLOCKED` investigation to the user before planning. Ideas are adapted from mattpocock's `diagnosing-bugs` and pstack's bug-fix playbook. Rerun setup to update an existing project.
