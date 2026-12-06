@@ -1,0 +1,52 @@
+name: Upstream forks
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check upstream forks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Compare forks with upstream
+        id: check
+        run: |
+          set +e
+          node scripts/sync-upstream-forks.mjs --check > report.md
+          code=$?
+          set -e
+          cat report.md
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ge 2 ]; then exit "$code"; fi
+          printf '\nRun `/sync-upstream-forks` locally to apply the clean merges and review the rest.\n' >> report.md
+
+      - name: Open, update, or close the upstream-forks issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.check.outputs.code }}
+        run: |
+          issue=$(gh issue list --label upstream-forks --state open --json number --jq '.[0].number // empty')
+          if [ "$CODE" = "1" ]; then
+            gh label create upstream-forks --description "Upstream changes to forked skills" --color 0E8A16 --force
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file report.md
+            else
+              gh issue create --title "Upstream forks have changes" --label upstream-forks --body-file report.md
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Every fork is current again."
+          fi

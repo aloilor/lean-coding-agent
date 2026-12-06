@@ -1,0 +1,84 @@
+{
+  "forks": [
+    {
+      "name": "grilling-fork",
+      "kind": "files",
+      "upstream": "https://github.com/mattpocock/skills",
+      "upstreamPath": "skills/productivity/grilling",
+      "localPath": "skills/grilling-fork",
+      "base": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    },
+    {
+      "name": "grill-me-fork",
+      "kind": "files",
+      "upstream": "https://github.com/mattpocock/skills",
+      "upstreamPath": "skills/productivity/grill-me",
+      "localPath": "skills/grill-me-fork",
+      "base": "fcf0071560d32913c9d4f820e0d7ca467c881619",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    },
+    {
+      "name": "grill-with-docs-fork",
+      "kind": "files",
+      "upstream": "https://github.com/mattpocock/skills",
+      "upstreamPath": "skills/engineering/grill-with-docs",
+      "localPath": "skills/grill-with-docs-fork",
+      "base": "447ca70872026d5b79d6073a546dac082117fed7",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ]
+    },
+    {
+      "name": "domain-modeling-fork",
+      "kind": "files",
+      "upstream": "https://github.com/mattpocock/skills",
+      "upstreamPath": "skills/engineering/domain-modeling",
+      "localPath": "skills/domain-modeling-fork",
+      "base": "8755a4c96542ff9da36645553da16948ca9f77f1",
+      "files": [
+        "SKILL.md",
+        "ADR-FORMAT.md",
+        "GLOSSARY-FORMAT.md",
+        "agents/openai.yaml"
+      ]
+    },
+    {
+      "name": "unslop-fork",
+      "kind": "files",
+      "upstream": "https://github.com/backnotprop/pstack",
+      "upstreamPath": "skills/unslop",
+      "localPath": "skills/unslop-fork",
+      "base": "d164eec2abdeffe63b2f4cd9fa1426723910a3be",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "technical-writing-fork",
+      "kind": "files",
+      "upstream": "https://github.com/backnotprop/pstack",
+      "upstreamPath": "skills/technical-writing",
+      "localPath": "skills/technical-writing-fork",
+      "base": "d164eec2abdeffe63b2f4cd9fa1426723910a3be",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "principles",
+      "kind": "principles-section",
+      "upstream": "https://github.com/backnotprop/pstack",
+      "upstreamFile": "skills/poteto-mode/SKILL.md",
+      "localFile": "skills/principles/SKILL.md",
+      "base": "0443efead2c627009aa57fc766d238ee0d3dda96"
+    }
+  ]
+}
