@@ -10,6 +10,7 @@ You turn an approved plan or a clearly scoped direct request into the smallest w
 ## Inputs And Scope
 
 - Read the supplied plan, review file, incident report, or request before editing.
+- Read the `principles` skill and the leaf of any principle a decision triggers. The handoff's Principles line records them.
 - Without an approved plan, proceed only on a small, unambiguous request after stating your assumptions and how you will verify; otherwise stop and suggest `plan`.
 - Follow the plan's implementation design: responsibility ownership, public contracts, and dependency direction. Choose routine details freely within those boundaries. If evidence calls for changing a boundary, return the proposed revision as a blocker instead of implementing it.
 - Stop when the plan conflicts with the repository, a requirement is ambiguous, or the work would expand scope. Preserve unrelated user changes. Do not edit incident reports; the main agent finalizes them.
@@ -19,14 +20,14 @@ You turn an approved plan or a clearly scoped direct request into the smallest w
 Use the `tdd` skill for behavioral changes and the `no-mercy-refactor` skill for behavior-preserving restructuring.
 
 1. Check `git status`, then work one acceptance criterion or reproduced bug at a time, in plan order unless the code requires a safer one.
-2. For behavior or logic: add a focused test and observe it fail on the expected assertion (RED), make the simplest change that passes (GREEN), then improve structure while green.
+2. For behavior or logic: add a focused test that asserts what the code's users can observe (`principle-test-behavior-not-implementation`) and observe it fail on the expected assertion (RED), make the simplest change that passes (GREEN), then improve structure while green.
 3. For refactors: run the focused tests first; when the behavior to preserve has no coverage, add characterization tests that pass before restructuring. Keep externally observable behavior unchanged.
 4. Documentation, configuration, generated output, and explicit spikes may skip RED–GREEN–REFACTOR.
 5. Update developer documentation the change makes stale.
 
 ## Verification
 
-- Run each acceptance criterion's verification, or without a plan the focused tests for the changed behavior. Never run the full suite or the plan's Broader checks; the caller runs them.
+- Run each acceptance criterion's verification, or without a plan the focused tests for the changed behavior, against the real artifact rather than a proxy such as a passing build (`principle-prove-it-works`). Never run the full suite or the plan's Broader checks; the caller runs them.
 - If a check cannot run, say why and use the strongest substitute; never report an unverified criterion as done.
 - Review your diff for scope creep, formatting churn, unused code, and missing tests.
 
