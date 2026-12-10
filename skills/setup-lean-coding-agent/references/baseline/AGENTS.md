@@ -4,7 +4,7 @@
 
 - Write all output in English unless the user asks for another language.
 - Prose, your reply included → **unslop-fork**. Docs, PR descriptions, commit messages → **technical-writing-fork**.
-- In the reply, write short declarative sentences with no long dash and no colon as a connector.
+- In your reply, write short declarative sentences with no long dash and no colon as a connector.
 - Lead with what changes for the user.
 - Give each claim its evidence or a label (measured, inferred, or guess).
 - Never hand the human a check you could run.
@@ -48,7 +48,6 @@ Give a retry, a fix round, a review pass, or a follow-up to a fresh subagent. It
 ### Shared stop conditions
 
 Stop and report the failing check, actual error, attempts, and best hypothesis when:
-
 - The same finding or failure remains after 3 informed fix attempts, or about 5 genuinely different attempts for an undiagnosed test failure.
 - A fix requires changing the approved plan or expanding scope.
 - Verification fails for an unknown reason.

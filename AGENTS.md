@@ -4,7 +4,7 @@
 
 - Write all output in English unless the user asks for another language.
 - Prose, your reply included → **unslop-fork**. Docs, PR descriptions, commit messages → **technical-writing-fork**.
-- In the reply, write short declarative sentences with no long dash and no colon as a connector.
+- In your reply, write short declarative sentences with no long dash and no colon as a connector.
 - Lead with what changes for the user.
 - Give each claim its evidence or a label (measured, inferred, or guess).
 - Never hand the human a check you could run.
