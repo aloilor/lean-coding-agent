@@ -43,6 +43,7 @@ Fix only the smells the approved plan targets, and leave no step in a state that
 - Repeated type switches (the same `switch` or `if` chain on a kind or type field in several places): use polymorphism or one shared lookup map so a new case is added once.
 - Shotgun surgery (one change forces edits across many files) or divergent change (one file changes for many unrelated reasons): group code that changes together and split code that changes for different reasons.
 - Speculative generality (parameters, hooks, or abstractions for needs nobody has yet): delete the unused flexibility.
+- Defensive code for impossible states (try/catch, null checks, or fallbacks for states no caller can produce): delete it and validate at the system boundary instead.
 - Message chains (`a.b().c().d()`, so the caller depends on the whole object path): ask the nearest object for the result directly.
 - Middle man or lazy class (a wrapper or class that only forwards calls and adds no behavior): inline it.
 - Refused bequest (a subclass ignores or overrides away most of what it inherits) or broken substitutability (a subclass can't safely stand in for its parent): replace the inheritance with composition.

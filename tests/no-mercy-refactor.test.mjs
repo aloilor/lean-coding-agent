@@ -14,6 +14,6 @@ async function smellBullets(skillName) {
 
 test('no-mercy-refactor and no-mercy-review share the same smell catalog', async () => {
   const review = await smellBullets('no-mercy-review');
-  assert.equal(review.length, 12);
+  assert.equal(review.length, 13);
   assert.deepEqual(await smellBullets('no-mercy-refactor'), review);
 });
