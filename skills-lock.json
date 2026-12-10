@@ -1,17 +1,33 @@
 {
-  "version": 1,
   "skills": {
     "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "computedHash": "7e3c9cd74e9e2b4828527a857170e86310f2dab5ea8030a9043df2c7e6c88857"
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "technical-writing-fork": {
+      "commit": "11d8aa7f99ae3ed84fd8eaa7ec7e5d2b1350a713",
+      "computedHash": "8621e5867b97a001523be399c3235f1c2a65a755f9700d2bdcc79f2000982ef4",
+      "installMode": "copy",
+      "skillPath": "skills/technical-writing-fork/SKILL.md",
+      "source": "aloilor/lean-coding-agent",
+      "sourceType": "github"
+    },
+    "unslop-fork": {
+      "commit": "11d8aa7f99ae3ed84fd8eaa7ec7e5d2b1350a713",
+      "computedHash": "ae7e7c2a0ee20caa43a6a49e0a3b46e59da2ecd9bc85014f78eb96aac8617436",
+      "installMode": "copy",
+      "skillPath": "skills/unslop-fork/SKILL.md",
+      "source": "aloilor/lean-coding-agent",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
