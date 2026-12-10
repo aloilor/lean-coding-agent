@@ -31,10 +31,10 @@ Before non-trivial implementation:
 
 ## Context and skills
 
+- Planning, implementing, debugging, or reviewing → **principles**. Read the leaf of any principle a decision triggers.
 - Put project-specific shared rules in `docs/conventions/`.
 - For codebase work, read only the `docs/conventions/` files the task needs, for example `CODING-STANDARDS.md` for coding work, `TESTING.md` for testing, `CHANGE-PROCESS.md` for commits, PRs, and releases, and `DEPLOYMENT.md` for deploys and migrations. Load none for general conversation.
 - Follow `AGENTS.override.md` when it exists. It is local, private, and ignored by git.
-- Planning, implementing, debugging, or reviewing → **principles**. Read the leaf of any principle a decision triggers.
 - Before using a skill, check `.agents/skill-overrides/INDEX.md`. Apply a listed `<skill-name>.md` override before the skill and keep the index synchronized when adding overrides.
 
 ## Workflows
