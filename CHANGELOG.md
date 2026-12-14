@@ -1,5 +1,31 @@
 # lean-coding-agent
 
+## 6.2.0
+
+### Minor Changes
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - The baseline `AGENTS.md` now tells agents to ask before irreversible or outward-facing actions: force-pushing, deleting branches or data, publishing, sending messages, or changing shared infrastructure. Pushing a branch and opening a PR need no confirmation. Once the user confirms an action, the agent does not ask again for it in the same task. Rerun setup to update an existing project.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - The baseline `AGENTS.md` drops its `Bug fixing` section, so agents no longer stop for approval before every direct bug fix. Diagnosis before fixing is still required by the `Root causes` principle, and `workflow-bug-fixing` still asks you to approve the repair plan. Rerun setup to update an existing project.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - Agents now skip defensive code for impossible states. The baseline `AGENTS.md` tells them not to add try/catch, null checks, or fallbacks for states no caller can produce, and to validate at system boundaries such as user input, external APIs, and files. `no-mercy-review` and `no-mercy-refactor` add the matching smell, so a review blocks on defensive code the change introduces and a refactor plan can target it. Rerun setup to update an existing project.
+
+### Patch Changes
+
+- [#40](https://github.com/aloilor/lean-coding-agent/pull/40) [`a1256f1`](https://github.com/aloilor/lean-coding-agent/commit/a1256f1cb5b5cf589a0ef8f940ac932993648c91) Thanks [@aloilor](https://github.com/aloilor)! - Plans no longer run the full test suite locally. `plan` now defines Broader checks as the cheapest checks that catch breakage between units or outside the changed files, such as typecheck, lint, build, and the affected modules' test suites. It never lists the full suite, which is left to CI. Workflows also stop repeating checks: implementers run focused tests, `swarm` runs Broader checks once per round, the reviewer relies on the recorded results, and closeout no longer runs checks.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - The baseline `AGENTS.md` drops the sentence "This file is the shared baseline." The rule to put project-specific shared rules in `docs/conventions/` stays. Rerun setup to update an existing project.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - The baseline `AGENTS.md` drops the closing line of its shared stop conditions, "Never silently expand scope or force a green result." The stop conditions above it already cover both cases. Rerun setup to update an existing project.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - The baseline `AGENTS.md` now has a single `Writing` section in bullets. It replaces the separate `Output language`, `Writing`, and `Writing the reply` sections. The rules are unchanged. Rerun setup to update an existing project.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - Before non-trivial work, the baseline `AGENTS.md` now asks for one recommendation when a clearly better approach exists, instead of a two-to-four-bullet comparison of options. The rules to list assumptions, ask when an answer matters, and stop only on serious harm, wasted work, or an architectural dead end are unchanged. Rerun setup to update an existing project.
+
+- [#37](https://github.com/aloilor/lean-coding-agent/pull/37) [`78afc81`](https://github.com/aloilor/lean-coding-agent/commit/78afc81a418eb01deb0a9e8b547148da9e700e82) Thanks [@aloilor](https://github.com/aloilor)! - When you correct an agent, the baseline `AGENTS.md` now lists skills among the files it can suggest updating. Rerun setup to update an existing project.
+
+- [`0890cd2`](https://github.com/aloilor/lean-coding-agent/commit/0890cd27a8e76c2f092237bb6897a0b2b24d5b7d) Thanks [@aloilor](https://github.com/aloilor)! - `grilling-fork` now ends a session only when every fact is looked up, in addition to every branch of the design tree being visited. This syncs the fork with upstream.
+
 ## 6.1.0
 
 ### Minor Changes
