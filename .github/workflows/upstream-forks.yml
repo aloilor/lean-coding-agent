@@ -45,7 +45,7 @@ jobs:
             if [ -n "$issue" ]; then
               gh issue edit "$issue" --body-file report.md
             else
-              gh issue create --title "Upstream forks have changes" --label upstream-forks --body-file report.md
+              gh issue create --assignee "$GITHUB_REPOSITORY_OWNER" --title "Upstream forks have changes" --label upstream-forks --body-file report.md
             fi
           elif [ -n "$issue" ]; then
             gh issue close "$issue" --comment "Every fork is current again."
