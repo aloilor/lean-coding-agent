@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: '17 7 * * 1,4'
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -12,11 +14,30 @@ jobs:
     name: Version
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       pull-requests: write
     steps:
+      # A merge made with GITHUB_TOKEN does not trigger the push event, so this run also releases it.
+      - name: Merge version pull request
+        id: merge
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pulls="repos/$GITHUB_REPOSITORY/pulls"
+          # The owner prefix excludes a fork's branch of the same name.
+          pr=$(gh api "$pulls?head=$GITHUB_REPOSITORY_OWNER:changeset-release/main&base=main" --jq '.[0].number // empty')
+          ref=main
+          if [ -n "$pr" ]; then
+            ref=$(gh api --method PUT "$pulls/$pr/merge" -f merge_method=squash --jq .sha)
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.merge.outputs.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -28,6 +49,7 @@ jobs:
         run: npm ci
 
       - name: Create Version Pull Request
+        id: changesets
         uses: changesets/action@v1
         with:
           version: npm run version
@@ -37,3 +59,10 @@ jobs:
           createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # GitHub holds pull_request runs on bot-opened PRs for approval, so start CI directly.
+      - name: Run CI on the version pull request
+        if: steps.changesets.outputs.pullRequestNumber
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref changeset-release/main

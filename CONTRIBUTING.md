@@ -38,4 +38,4 @@ The root [`package.json`](package.json) is the release version source. This repo
 npm run changeset
 ```
 
-The release workflow opens a version pull request after changesets reach `main`. Merging that pull request updates `package.json` and `CHANGELOG.md`, then creates a GitHub tag and release for the skills collection.
+The release workflow opens a version pull request after changesets reach `main`. It merges that pull request every Monday and Thursday, and a maintainer can merge it sooner. The merge updates `package.json` and `CHANGELOG.md`, then creates a GitHub tag and release for the skills collection.
