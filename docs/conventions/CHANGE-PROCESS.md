@@ -12,6 +12,7 @@
 
 ## CI and release
 
-- `.github/workflows/ci.yml` runs `node --test` and `npm run check-skill-overrides` on PRs to `main` and pushes to `main`. A ruleset on `main` blocks a PR merge until its `Test` check passes on a branch that is up to date with `main`.
-- `.github/workflows/release.yml` runs on every push to `main`. When changesets are pending, it opens the `chore: version skills` PR from `changeset-release/main`, a generated branch exempt from the naming rule. Bot-opened PRs do not trigger CI, so close and reopen that PR (`gh pr close <n> && gh pr reopen <n>`) to run `Test` before merging.
-- Merging that PR updates `package.json` and `CHANGELOG.md`, then creates the tag and GitHub release. Do not bump the version by hand.
+- `.github/workflows/ci.yml` runs `node --test` and `npm run check-skill-overrides` on PRs to `main` and pushes to `main`. `release.yml` also starts it on the version PR. A ruleset on `main` blocks a PR merge until its `Test` check passes on a branch that is up to date with `main`.
+- `.github/workflows/release.yml` runs on every push to `main`. When changesets are pending, it opens the `chore: version skills` PR from `changeset-release/main`, a generated branch exempt from the naming rule. It then starts CI on that branch, because GitHub holds the PR's own run for approval.
+- On the 1st and 15th of each month, `release.yml` merges the version PR if `Test` passes. To release sooner, merge the PR yourself.
+- Merging the version PR updates `package.json` and `CHANGELOG.md`, then creates the tag and GitHub release. Do not bump the version by hand.
