@@ -74,7 +74,7 @@ None.
 | AC-5 | A cancel racing `ship_order` leaves the order either cancelled or shipped, never both | `pytest orders/tests/test_cancel_order.py -k concurrent` (transactional test) |
 | AC-6 | The staff admin action uses the same rules and side effects | `pytest orders/tests/test_admin.py -k cancel` |
 
-Broader checks: `python manage.py makemigrations --check`, `pytest`, `ruff check .`
+Broader checks: `python manage.py makemigrations --check`, `pytest orders shipping`, `ruff check .`
 
 ## Implementation Steps
 
