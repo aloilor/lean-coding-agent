@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: '17 7 1,15 * *'
+    - cron: '17 7 * * 1,4'
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
