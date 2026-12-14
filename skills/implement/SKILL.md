@@ -27,7 +27,7 @@ Use the `tdd` skill. If the plan is a refactor, meaning it lists Target smells, 
 
 ## Verification
 
-- Run each acceptance criterion's verification, or without a plan the focused tests for the changed behavior, against the real artifact rather than a proxy such as a passing build (`principle-prove-it-works`). Never run the full suite or the plan's Broader checks; the caller runs them.
+- Run each acceptance criterion's verification, or without a plan the focused tests for the changed behavior, against the real artifact rather than a proxy such as a passing build (`principle-prove-it-works`). Never run the plan's Broader checks, which the caller runs, or the full test suite, which CI runs.
 - If a check cannot run, say why and use the strongest substitute; never report an unverified criterion as done.
 - Review your diff for scope creep, formatting churn, unused code, and missing tests.
 

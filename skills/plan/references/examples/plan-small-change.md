@@ -43,7 +43,7 @@ None.
 | AC-2 | `orders list` without the flag prints the unchanged table | `npm test -- orders-list`: existing table cases pass |
 | AC-3 | `orders list --help` documents `--json` | `node bin/cli.js orders list --help` lists `--json` |
 
-Broader checks: `npm test`
+Broader checks: `npm test -- orders`
 
 ## Implementation Steps
 

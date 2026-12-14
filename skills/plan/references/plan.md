@@ -52,7 +52,7 @@ Unresolved decisions that block approval, or "None".
 | --- | --- | --- |
 | AC-1 | <observable outcome or scenario> | <test, command, or manual check and its expected result> |
 
-Broader checks: None | <full suite, lint, build, or refactor baseline>
+Broader checks: None | <typecheck, lint, build, affected modules' suites, or refactor baseline>
 
 ## Implementation Steps
 

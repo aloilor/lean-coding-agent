@@ -75,7 +75,7 @@ None.
 | AC-6 | Under-limit responses carry `RateLimit-Limit` and `RateLimit-Remaining` | `npm test -- rate-limit` |
 | AC-7 | Added latency stays under 5 ms p99 | `npm run bench -- /v1/orders` compared with the pre-change run |
 
-Broader checks: `npm test`, `npm run lint`
+Broader checks: `npm test -- test/http test/data`, `npm run lint`
 
 ## Implementation Steps
 
