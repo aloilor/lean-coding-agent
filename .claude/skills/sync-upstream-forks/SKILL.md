@@ -1,6 +1,6 @@
 ---
 name: sync-upstream-forks
-description: Merge upstream changes into this repo's forked skills (grilling-fork, grill-me-fork, grill-with-docs-fork, domain-modeling-fork, unslop-fork, technical-writing-fork, and principles) and review them with the user. Use for /sync-upstream-forks, or when the weekly upstream-forks issue reports changes.
+description: Merge upstream changes into this repo's forked skills (grilling-fork, grill-me-fork, grill-with-docs-fork, domain-modeling-fork, unslop-fork, technical-writing-fork, and principles) and review them with the user. Use for /sync-upstream-forks, or when the daily upstream-forks issue reports changes.
 disable-model-invocation: true
 metadata:
   internal: true
