@@ -25,13 +25,11 @@ test('agent installation assigns selected models and preserves reasoning effort 
     'bug-diagnostician': 'gpt-6-luna',
     implementer: 'gpt-6-luna',
     'code-reviewer': 'gpt-6-luna',
-    explorer: 'gpt-6-luna',
   };
   const selectedModels = {
     'bug-diagnostician': 'gpt-6-sol',
     implementer: 'gpt-6-astra',
     'code-reviewer': 'gpt-6-sol',
-    explorer: 'gpt-6-sol',
   };
 
   await installAgents(project, 'codex', firstModels);
@@ -45,7 +43,6 @@ test('agent installation assigns selected models and preserves reasoning effort 
       'bug-diagnostician': 'xhigh',
       implementer: 'xhigh',
       'code-reviewer': 'low',
-      explorer: 'xhigh',
     }[agentName];
     assert.match(installed, new RegExp(`^model = "${model}"$`, 'm'));
     assert.match(installed, new RegExp(`^model_reasoning_effort = "${expectedEffort}"$`, 'm'));
@@ -59,7 +56,6 @@ test('Claude Code agent installation assigns selected models and preserves effor
     'bug-diagnostician': 'inherit',
     implementer: 'sonnet',
     'code-reviewer': 'claude-opus-5-5',
-    explorer: 'haiku',
   };
   const customAgent = path.join(project, '.claude', 'agents', 'custom.md');
   await fs.mkdir(path.dirname(customAgent), { recursive: true });
@@ -73,7 +69,6 @@ test('Claude Code agent installation assigns selected models and preserves effor
       'bug-diagnostician': 'xhigh',
       implementer: 'xhigh',
       'code-reviewer': 'low',
-      explorer: 'xhigh',
     }[agentName];
     assert.match(installed, new RegExp(`^---\r?\nname: ${agentName}\r?\n`));
     assert.match(installed, new RegExp(`^model: ${model}$`, 'm'));
@@ -83,13 +78,15 @@ test('Claude Code agent installation assigns selected models and preserves effor
   assert.equal(await fs.readFile(customAgent, 'utf8'), '---\nname: custom\n---\n');
 });
 
-test('agent installation removes retired planner definitions and keeps custom agents', async (t) => {
+test('agent installation removes retired planner and explorer definitions and keeps custom agents', async (t) => {
   const project = await temporaryProject(t);
   const cases = [
     ['codex', '.codex', 'planner.toml', 'name = "planner"\n'],
     ['claude-code', '.claude', 'planner.md', '---\nname: planner\n---\n'],
+    ['codex', '.codex', 'explorer.toml', 'name = "explorer"\n'],
+    ['claude-code', '.claude', 'explorer.md', '---\nname: explorer\n---\n'],
   ];
-  const models = { 'bug-diagnostician': 'm', implementer: 'm', 'code-reviewer': 'm', explorer: 'm' };
+  const models = { 'bug-diagnostician': 'm', implementer: 'm', 'code-reviewer': 'm' };
 
   for (const [tool, directory, filename, contents] of cases) {
     const agentsDirectory = path.join(project, directory, 'agents');

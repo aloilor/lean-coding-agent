@@ -4,4 +4,7 @@ This override extends the upstream `how` skill. When this file conflicts with th
 
 ## Explain
 
-Spawn the `explorer` subagent instead of a general-purpose one, and give it the same question and brief: `Agent` with `subagent_type: explorer` in Claude Code, `spawn_agent` with the `explorer` agent in Codex. Keep its configured model and reasoning effort. Setup defaults them to `haiku` with `xhigh` effort in Claude Code and `gpt-6-luna` with `xhigh` reasoning effort in Codex. If `explorer` is unavailable, follow the skill's default.
+Spawn the sub-agent with the question and brief the skill gives, and set its model and effort:
+
+- **Claude Code:** call `Agent` with `subagent_type: general-purpose`, `model: haiku`, and `effort: high`.
+- **Codex:** call `spawn_agent` with `model: gpt-6-luna`, `reasoning_effort: high`, and `fork_turns: none`.
