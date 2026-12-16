@@ -84,16 +84,15 @@ test('setup initializes project files and preserves project-owned content on rer
     'AGENTS.md',
     'CLAUDE.md',
     'AGENTS.override.md',
+    '.agents/skill-overrides/grilling.md',
     '.agents/skill-overrides/tdd.md',
     '.codex/config.toml',
     '.codex/agents/bug-diagnostician.toml',
     '.codex/agents/implementer.toml',
     '.codex/agents/code-reviewer.toml',
-    '.codex/agents/explorer.toml',
     '.claude/agents/bug-diagnostician.md',
     '.claude/agents/implementer.md',
     '.claude/agents/code-reviewer.md',
-    '.claude/agents/explorer.md',
     '.claude/statusline.mjs',
     '.claude/settings.json',
     'docs/incidents/README.md',
@@ -134,7 +133,7 @@ test('setup initializes project files and preserves project-owned content on rer
   const firstCommands = await loggedCommands(commandLog);
   assert.deepEqual(firstCommands.map(({ command }) => command), ['npx', 'npx', 'npx', 'npx', 'npx']);
   assert.deepEqual(firstCommands.map(({ args }) => args), [
-    ['skills', 'add', 'https://github.com/mattpocock/skills', '--skill', 'handoff', 'tdd', '--agent', 'codex', 'claude-code', '--copy', '-y'],
+    ['skills', 'add', 'https://github.com/mattpocock/skills', '--skill', 'grilling', 'grill-me', 'handoff', 'tdd', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'bro', 'how', 'why', 'teach', 'principle-laziness-protocol', 'principle-redesign-from-first-principles', 'principle-attack-the-premise', 'principle-subtract-before-you-add', 'principle-minimize-reader-load', 'principle-make-operations-idempotent', 'principle-separate-before-serializing-shared-state', 'principle-prove-it-works', 'principle-fix-root-causes', 'principle-sequence-verifiable-units', 'principle-test-behavior-not-implementation', 'principle-guard-the-context-window', 'principle-encode-lessons-in-structure', '--agent', 'codex', 'claude-code', '--copy', '-y'],
@@ -207,7 +206,7 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
 
   await runFile(process.execPath, [setupScript, project, '--tools', 'claude-code'], { env });
 
-  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer']) {
+  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer']) {
     const installed = await fs.readFile(path.join(project, '.claude', 'agents', `${agentName}.md`), 'utf8');
     const expectedModel = agentName === 'code-reviewer' ? 'opus' : 'haiku';
     assert.match(installed, new RegExp(`^model: ${expectedModel}$`, 'm'));
