@@ -1,6 +1,6 @@
 ---
 name: conventional-commit
-description: Create Conventional Commits 1.0.0 when the user explicitly asks to commit, and push when they also ask to push. Not for requests that only ask to propose a message, review changes, or stage files.
+description: Create Conventional Commits, and push if asked. Use when the user asks to commit or push.
 ---
 
 # Conventional Commit
