@@ -1,5 +1,26 @@
 # lean-coding-agent
 
+## 7.0.0
+
+### Major Changes
+
+- [#43](https://github.com/aloilor/lean-coding-agent/pull/43) [`754a91b`](https://github.com/aloilor/lean-coding-agent/commit/754a91b413f54aad90ea5379398649bac7fcf847) Thanks [@aloilor](https://github.com/aloilor)! - Replace `grilling-fork` and `grill-me-fork` with Matt Pocock's upstream `grilling` and `grill-me` skills, which setup now installs. `grill-with-docs-fork` and `define-conventions` now run `grilling`. Remove the `explorer` subagent. The bundled `grilling` and `how` overrides now tell the agent to spawn a general-purpose sub-agent on `haiku` at `high` effort in Claude Code, or on `gpt-6-luna` at `high` reasoning effort in Codex.
+
+  BREAKING CHANGE: the `grilling-fork` and `grill-me-fork` skills, the `explorer` subagent, and the `--explorer-model` and `--claude-explorer-model` setup options are removed. To migrate:
+
+  1. Run `npx skills remove grilling-fork grill-me-fork`.
+  2. Run `npx skills update -p`.
+  3. Delete the `how` line from `.agents/skill-overrides/INDEX.md`, because setup keeps existing entries and the old line names `explorer`.
+  4. Rerun setup without the removed options. It installs the new skills and overrides, and deletes the `explorer` agent files.
+
+### Minor Changes
+
+- [`224de57`](https://github.com/aloilor/lean-coding-agent/commit/224de577110bddb61dcea7d0013d524fea0c00d2) Thanks [@aloilor](https://github.com/aloilor)! - The Codex `code-reviewer` subagent now defaults to `gpt-6.2-sol` instead of `gpt-6.1-sol`. Its reasoning effort stays `low`. To update an existing project, rerun setup with the default models. The model list that setup shows now offers `gpt-6.3-astra` and `gpt-6.2-sol` in place of `gpt-6-astra` and `gpt-6.1-sol`.
+
+### Patch Changes
+
+- [`ccff05f`](https://github.com/aloilor/lean-coding-agent/commit/ccff05f9a022d1430118aeb7bcb503fdd2c4492e) Thanks [@aloilor](https://github.com/aloilor)! - Shorten the `conventional-commit` description, so the skill takes less context in every session. The agent now uses the skill when you ask to commit or push. A request to push also commits any uncommitted changes first.
+
 ## 6.2.0
 
 ### Minor Changes
