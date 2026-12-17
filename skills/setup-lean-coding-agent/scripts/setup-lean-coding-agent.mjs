@@ -21,7 +21,7 @@ const agentTools = {
     defaultModels: {
       'bug-diagnostician': 'gpt-6-luna',
       implementer: 'gpt-6-luna',
-      'code-reviewer': 'gpt-6.1-sol',
+      'code-reviewer': 'gpt-6.2-sol',
     },
     modelOptionPrefix: '',
     modelAssignmentPattern: /^model\s*=\s*"[^"]*"\s*$/m,

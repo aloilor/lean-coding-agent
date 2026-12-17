@@ -1,6 +1,6 @@
 name = "code-reviewer"
 description = "Expert code review specialist for workflow changes and explicitly requested standalone audits. Reviews code for security, correctness, and maintainability."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "low"
 developer_instructions = '''
 Use $no-mercy-review.

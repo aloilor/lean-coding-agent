@@ -14,12 +14,12 @@ Run this skill after installing it with the Skills CLI to initialize the current
 3. For each selected coding agent, show its current models before asking about them. Treat these lists as current references; replace them with newer options if the official documentation has changed.
 
    **Codex.** Check the official [OpenAI model catalog](https://developers.openai.com/api/docs/models) and [reasoning guide](https://developers.openai.com/api/docs/guides/reasoning). Show the latest generally available coding-capable model IDs and their supported reasoning-effort levels, with a short description of each model:
-   - `gpt-6-astra` — most capable for complex reasoning and coding; supports `low`, `medium`, `high`, `xhigh`, and `max`.
-   - `gpt-6.1-sol` — near-Astra performance for complex work at a lower cost; supports `low`, `medium`, `high`, `xhigh`, and `max`.
+   - `gpt-6.3-astra` — flagship for complex reasoning and coding; supports `low`, `medium`, `high`, `xhigh`, and `max`.
+   - `gpt-6.2-sol` — go-to model for everyday work, from coding to powering agents at scale; supports `low`, `medium`, `high`, `xhigh`, and `max`.
    - `gpt-6-sol` — designed for complex coding and agentic workflows; supports `none`, `low`, `medium`, `high`, `xhigh`, and `max`.
    - `gpt-6-luna` — efficient for focused, high-volume work; supports `none`, `low`, `medium`, `high`, `xhigh`, and `max`.
 
-   Codex subagents default to `gpt-6.1-sol` for `code-reviewer`, and `gpt-6-luna` for `bug-diagnostician` and `implementer`.
+   Codex subagents default to `gpt-6.2-sol` for `code-reviewer`, and `gpt-6-luna` for `bug-diagnostician` and `implementer`.
 
    **Claude Code.** Check the official [Claude models overview](https://platform.claude.com/docs/en/about-claude/models/overview) and [subagent documentation](https://code.claude.com/docs/en/sub-agents). Subagents accept an alias (`fable`, `opus`, `sonnet`, `haiku`), a full model ID, or `inherit` to use the main conversation's model:
    - `fable` (`claude-fable-5-1`) — for demanding reasoning and long-horizon agentic work; slowest and most expensive.

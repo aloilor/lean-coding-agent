@@ -173,7 +173,7 @@ The defaults spend on judgment and save on execution. Planning runs in your main
 
 | Subagent | Role | Codex | Claude Code |
 | --- | --- | --- | --- |
-| `code-reviewer` | Independently reviews changes. | `gpt-6.1-sol`, `low` | `opus`, `low` |
+| `code-reviewer` | Independently reviews changes. | `gpt-6.2-sol`, `low` | `opus`, `low` |
 | `bug-diagnostician` | Investigates bugs. | `gpt-6-luna`, `xhigh` | `haiku`, `xhigh` |
 | `implementer` | Carries out approved plans. | `gpt-6-luna`, `xhigh` | `haiku`, `xhigh` |
 
