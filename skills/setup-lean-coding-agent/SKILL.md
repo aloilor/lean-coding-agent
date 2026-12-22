@@ -22,9 +22,9 @@ Run this skill after installing it with the Skills CLI to initialize the current
    Codex subagents default to `gpt-6.2-sol` for `code-reviewer`, and `gpt-6-luna` for `bug-diagnostician` and `implementer`.
 
    **Claude Code.** Check the official [Claude models overview](https://platform.claude.com/docs/en/about-claude/models/overview) and [subagent documentation](https://code.claude.com/docs/en/sub-agents). Subagents accept an alias (`fable`, `opus`, `sonnet`, `haiku`), a full model ID, or `inherit` to use the main conversation's model:
-   - `fable` (`claude-fable-5-1`) — for demanding reasoning and long-horizon agentic work; slowest and most expensive.
-   - `opus` (`claude-opus-5-5`) — for long-running agentic coding and knowledge work.
-   - `sonnet` (`claude-sonnet-5-5`) — the best combination of speed and intelligence.
+   - `fable` (`claude-fable-5-2`) — for demanding reasoning and long-horizon agentic work; most expensive.
+   - `opus` (`claude-opus-5-6`) — for long-running agentic coding and knowledge work.
+   - `sonnet` (`claude-sonnet-5-6`) — the best combination of speed and intelligence.
    - `haiku` (`claude-haiku-5-5`) — fastest.
 
    Claude Code subagents default to `opus` for `code-reviewer`, and `haiku` for `bug-diagnostician` and `implementer`.

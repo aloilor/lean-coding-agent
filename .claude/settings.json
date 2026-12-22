@@ -8,6 +8,12 @@
     },
     "claude-sonnet-5-5": {
       "autoCompactWindow": 350000
+    },
+    "claude-opus-5-6": {
+      "autoCompactWindow": 450000
+    },
+    "claude-sonnet-5-6": {
+      "autoCompactWindow": 350000
     }
   },
   "statusLine": {

@@ -125,6 +125,8 @@ test('setup initializes project files and preserves project-owned content on rer
       'claude-opus-5-5': { autoCompactWindow: 450000 },
       'claude-haiku-5-5': { autoCompactWindow: 250000 },
       'claude-sonnet-5-5': { autoCompactWindow: 350000 },
+      'claude-opus-5-6': { autoCompactWindow: 450000 },
+      'claude-sonnet-5-6': { autoCompactWindow: 350000 },
     },
     statusLine: { type: 'command', command: 'node "$CLAUDE_PROJECT_DIR/.claude/statusline.mjs"' },
     permissions: { deny: ['Artifact', 'PowerShell'] },
@@ -160,6 +162,8 @@ test('setup initializes project files and preserves project-owned content on rer
       'claude-opus-5-5': { autoCompactWindow: 1 },
       'claude-haiku-5-5': { autoCompactWindow: 250000 },
       'claude-sonnet-5-5': { autoCompactWindow: 350000 },
+      'claude-opus-5-6': { autoCompactWindow: 450000 },
+      'claude-sonnet-5-6': { autoCompactWindow: 350000 },
     },
     permissions: { deny: ['Artifact', 'PowerShell'] },
   });
@@ -372,6 +376,8 @@ test('setup adds the Claude Code status line to existing settings and skips it f
       'claude-opus-5-5': { autoCompactWindow: 450000 },
       'claude-haiku-5-5': { autoCompactWindow: 250000 },
       'claude-sonnet-5-5': { autoCompactWindow: 350000 },
+      'claude-opus-5-6': { autoCompactWindow: 450000 },
+      'claude-sonnet-5-6': { autoCompactWindow: 350000 },
     },
     statusLine: { type: 'command', command: 'node "$CLAUDE_PROJECT_DIR/.claude/statusline.mjs"' },
   });

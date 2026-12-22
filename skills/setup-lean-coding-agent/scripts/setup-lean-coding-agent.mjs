@@ -293,6 +293,8 @@ const CLAUDE_AUTO_COMPACT_WINDOWS = {
   'claude-opus-5-5': 450000,
   'claude-haiku-5-5': 250000,
   'claude-sonnet-5-5': 350000,
+  'claude-opus-5-6': 450000,
+  'claude-sonnet-5-6': 350000,
 };
 
 const CLAUDE_DENIED_TOOLS = ['Artifact', 'PowerShell'];
