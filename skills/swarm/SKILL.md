@@ -28,7 +28,7 @@ Open a todo list with one entry per phase before launching anything: Frame, Fan 
 For each wave in order. A `Single unit` split runs as one wave with one worker, `U-1`.
 
 1. Build one brief per unit from [references/unit-brief.md](references/unit-brief.md). Every brief stands alone: a worker sees only its brief and the files it points to.
-2. Spawn every `implementer` in the wave in one message, in the background where your tool supports it: `Agent` with `subagent_type: implementer` in Claude Code, `spawn_agent` with the `implementer` agent in Codex. Keep each agent's configured model.
+2. Spawn every `implementer` in the wave in one message, in the background where your tool supports it.
 3. Wait for every worker in the wave to return before checking results.
 
 ## Phase C: Aggregate

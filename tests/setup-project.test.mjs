@@ -74,6 +74,8 @@ test('setup initializes project files and preserves project-owned content on rer
     '--implementer-model', 'gpt-6-astra',
     '--code-reviewer-model', 'gpt-6-sol',
     '--claude-code-reviewer-model', 'sonnet',
+    '--explorer-model', 'gpt-6-sol',
+    '--claude-explorer-model', 'sonnet',
   ];
   await runFile(process.execPath, options, { env });
 
@@ -90,9 +92,11 @@ test('setup initializes project files and preserves project-owned content on rer
     '.codex/agents/bug-diagnostician.toml',
     '.codex/agents/implementer.toml',
     '.codex/agents/code-reviewer.toml',
+    '.codex/agents/explorer.toml',
     '.claude/agents/bug-diagnostician.md',
     '.claude/agents/implementer.md',
     '.claude/agents/code-reviewer.md',
+    '.claude/agents/explorer.md',
     '.claude/statusline.mjs',
     '.claude/settings.json',
     'docs/incidents/README.md',
@@ -111,6 +115,10 @@ test('setup initializes project files and preserves project-owned content on rer
   const claudeImplementer = await fs.readFile(path.join(project, '.claude', 'agents', 'implementer.md'), 'utf8');
   assert.match(claudeReviewer, /^model: sonnet$/m);
   assert.match(claudeImplementer, /^model: haiku$/m);
+  const explorer = await fs.readFile(path.join(project, '.codex', 'agents', 'explorer.toml'), 'utf8');
+  const claudeExplorer = await fs.readFile(path.join(project, '.claude', 'agents', 'explorer.md'), 'utf8');
+  assert.match(explorer, /^model = "gpt-6-sol"$/m);
+  assert.match(claudeExplorer, /^model: sonnet$/m);
   assert.equal(
     await fs.readFile(path.join(project, '.codex', 'config.toml'), 'utf8'),
     await fs.readFile(path.join(repositoryRoot, 'skills', 'setup-lean-coding-agent', 'references', 'config.toml'), 'utf8'),
@@ -210,7 +218,7 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
 
   await runFile(process.execPath, [setupScript, project, '--tools', 'claude-code'], { env });
 
-  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer']) {
+  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer']) {
     const installed = await fs.readFile(path.join(project, '.claude', 'agents', `${agentName}.md`), 'utf8');
     const expectedModel = agentName === 'code-reviewer' ? 'opus' : 'haiku';
     assert.match(installed, new RegExp(`^model: ${expectedModel}$`, 'm'));
