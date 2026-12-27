@@ -1,5 +1,19 @@
 # lean-coding-agent
 
+## 7.2.0
+
+### Minor Changes
+
+- [#47](https://github.com/aloilor/lean-coding-agent/pull/47) [`98276b1`](https://github.com/aloilor/lean-coding-agent/commit/98276b17c499adfba3f1b04891e0afa72b27439b) Thanks [@aloilor](https://github.com/aloilor)! - Bring back the `explorer` subagent, which looks up facts for `grilling` and explains code for `how`. You can choose its model during setup, or with `--explorer-model` for Codex and `--claude-explorer-model` for Claude Code. The defaults stay `gpt-6-luna` in Codex and `haiku` in Claude Code, both at `high` effort. To update an existing project, rerun setup. Setup overwrites a custom agent named `explorer`, so rename yours first. `swarm` now spawns `implementer` by name, without separate instructions for each tool.
+
+- [#50](https://github.com/aloilor/lean-coding-agent/pull/50) [`610ab50`](https://github.com/aloilor/lean-coding-agent/commit/610ab505d788ad94202e762b5b8888989c4efeb9) Thanks [@aloilor](https://github.com/aloilor)! - The new `split-into-tasks` skill splits work that is too big for one plan, such as a project idea or a spec, into tasks in `docs/tasks/`. It interviews you about the goal, the scope, and the decisions that several tasks share. After you approve the list, it writes the task files and board lines. You then run one workflow per task. `plan` now stops and suggests this skill when one plan cannot hold a request. Setup installs the skill. Its interview needs `grill-with-docs-fork` and `domain-modeling-fork`, which you select in the Skills CLI installer.
+
+- [#49](https://github.com/aloilor/lean-coding-agent/pull/49) [`88ece3f`](https://github.com/aloilor/lean-coding-agent/commit/88ece3f5e6c43f72bde4bda3510d4e364c4954f8) Thanks [@aloilor](https://github.com/aloilor)! - Setup now creates `docs/tasks/`, a task tracker made of Markdown files. Each task is one `TASK-NNN-<name>.md` file, and `docs/tasks/BOARD.md` lists tasks under In progress, To do, Backlog, and Done. The files of finished tasks move to `docs/tasks/done/`, and the board keeps the 10 most recent. You can start a workflow from a task ID, such as `/workflow-feature-development TASK-012`, and the workflow closes the task after review. To add the tracker to an existing project, update your skills and rerun setup. Setup never changes an existing README, board, or task in `docs/tasks/`.
+
+### Patch Changes
+
+- [`bee765b`](https://github.com/aloilor/lean-coding-agent/commit/bee765b27832a67318c370512479f529cb5aa8e7) Thanks [@aloilor](https://github.com/aloilor)! - `workflow-refactor` now tells `plan` that it is writing a refactor plan, so `plan` applies its refactor rules without working out the kind of change from the request.
+
 ## 7.1.0
 
 ### Minor Changes
