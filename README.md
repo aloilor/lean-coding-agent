@@ -64,13 +64,25 @@ Setup only writes inside your project, and every change shows up in `git status`
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
 | Refreshed on every run | The four bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, the `unslop-fork` and `technical-writing-fork` skills, and the upstream skills below. Your own agents and override index entries are preserved. |
-| Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context. `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
+| Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, `docs/incidents/README.md`, `docs/tasks/README.md`, `docs/tasks/BOARD.md`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context. `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
 | Added to `.gitignore` | Local files and agent task and report directories. |
 | Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, the [writing](#writing) skills, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
 </details>
 
-`docs/conventions/` is written by [`define-conventions`](skills/define-conventions/SKILL.md), not by setup. Incident reports in `docs/incidents/` can be committed. Plans and code reviews are git-ignored by default.
+`docs/conventions/` is written by [`define-conventions`](skills/define-conventions/SKILL.md), not by setup. Commit the tasks and the board in `docs/tasks/` so everyone shares them. Incident reports in `docs/incidents/` can be committed. Plans and code reviews are git-ignored by default.
+
+## Track tasks
+
+Setup creates `docs/tasks/`, a task tracker made of Markdown files. Each task is one file with an ID, such as `TASK-012-retry-failed-webhooks.md`, and records why the work matters, when it is done, and what blocks it. `docs/tasks/BOARD.md` lists tasks under **In progress**, **To do**, **Backlog**, and **Done**. The files of finished tasks move to `docs/tasks/done/`, and the board keeps the 10 most recent.
+
+Ask your agent to add a task, or start a workflow from one:
+
+```text
+/workflow-feature-development TASK-012
+```
+
+The workflow closes the task when the work passes review. The [tasks README](skills/setup-lean-coding-agent/references/docs/tasks/README.md) has the naming rules and the template.
 
 ## Design choices
 

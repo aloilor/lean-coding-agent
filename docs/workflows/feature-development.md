@@ -8,7 +8,7 @@ Use this workflow for a feature or behavior change, from a small change through 
 2. After approval, run `swarm` on the plan. It starts one implementer per Work Unit, wave by wave; each works test-first through RED, GREEN, and REFACTOR and returns a short handoff. Swarm runs the plan's broader checks once and summarizes the results. A gap or blocker goes to the user before review.
 3. Have the code reviewer assess the change independently and record the review in `.agents/code-reviews/review_YYYYMMDD_<name>.md`, updating it on each pass.
 4. On `FAIL`, the reviewer groups the blocking findings into Work Units and `swarm` fixes them, then review repeats. When a finding stays open after a fix round, the main agent applies `principle-attack-the-premise` and tests the premise the failed fixes share before the next round. On `BLOCKED`, supply the missing input and rerun the review.
-5. The main agent inspects the final diff and reports behavior, verification, and residual risks.
+5. The main agent inspects the final diff, closes the linked task if there is one, and reports behavior, verification, and residual risks.
 
 ## Artifacts
 

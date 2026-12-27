@@ -4,8 +4,8 @@ Status: Draft | Awaiting approval | Approved (<user approval reference>)
 
 ## Objective
 
-The goal and what done looks like. Link the originating request, specification,
-or incident when available. For bug fixes, state the confirmed root cause and
+The goal and what done looks like. Link the originating request, task,
+specification, or incident when available. For bug fixes, state the confirmed root cause and
 the repair contract.
 
 ## Evidence And Decisions

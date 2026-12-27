@@ -325,6 +325,40 @@ test('setup with --docs-dir points domain-modeling-fork at the chosen folder and
   assert.match(restoredIndex, /^- \[tdd\]\(tdd\.md\)/m);
 });
 
+test('setup creates docs/tasks with a committable README and board and keeps project tasks on rerun', async (t) => {
+  const { project, env } = await setupFixture(t);
+  const tasksDirectory = path.join(project, 'docs', 'tasks');
+  const readmePath = path.join(tasksDirectory, 'README.md');
+  const boardPath = path.join(tasksDirectory, 'BOARD.md');
+
+  await runFile(process.execPath, [setupScript, project], { env });
+
+  const readme = await fs.readFile(readmePath, 'utf8');
+  assert.match(readme, /TASK-NNN-<kebab-case-name>\.md/);
+  for (const field of ['type', 'blocked_by']) {
+    assert.match(readme, new RegExp(`^${field}: `, 'm'), `template has ${field}`);
+  }
+  assert.doesNotMatch(readme, /^(status|priority): /m, 'only the board records where a task stands');
+  const board = await fs.readFile(boardPath, 'utf8');
+  assert.deepEqual(board.match(/^## .+$/gm), ['## In progress', '## To do', '## Backlog', '## Done']);
+  assert.doesNotMatch(await fs.readFile(path.join(project, '.gitignore'), 'utf8'), /docs\/tasks/);
+
+  const openTask = path.join(tasksDirectory, 'TASK-002-open.md');
+  const doneTask = path.join(tasksDirectory, 'done', 'TASK-001-done.md');
+  await fs.mkdir(path.dirname(doneTask));
+  await fs.writeFile(readmePath, 'Project task rules\n');
+  await fs.writeFile(boardPath, 'Project board\n');
+  await fs.writeFile(openTask, 'Open task\n');
+  await fs.writeFile(doneTask, 'Done task\n');
+
+  await runFile(process.execPath, [setupScript, project], { env });
+
+  assert.equal(await fs.readFile(readmePath, 'utf8'), 'Project task rules\n');
+  assert.equal(await fs.readFile(boardPath, 'utf8'), 'Project board\n');
+  assert.equal(await fs.readFile(openTask, 'utf8'), 'Open task\n');
+  assert.equal(await fs.readFile(doneTask, 'utf8'), 'Done task\n');
+});
+
 test('setup without --docs-dir does not add a domain-modeling-fork override', async (t) => {
   const { project, env } = await setupFixture(t);
 
