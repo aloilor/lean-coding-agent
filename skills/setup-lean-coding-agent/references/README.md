@@ -7,6 +7,7 @@ These references let `setup-lean-coding-agent` initialize a project using only i
 - [`statusline.mjs`](statusline.mjs) is the Claude Code status line copied to `.claude/statusline.mjs` when missing and registered in `.claude/settings.json` when no status line is set; the repository's own `.claude/statusline.mjs` is a copy of it.
 - [`baseline/AGENTS.md`](baseline/AGENTS.md) and [`baseline/CLAUDE.md`](baseline/CLAUDE.md) are snapshots of the repository baseline files.
 - [`docs/incidents/README.md`](docs/incidents/README.md) is copied into projects to explain incident reports; keep its template in sync with [`skills/diagnose/references/incident-report.md`](../../diagnose/references/incident-report.md).
+- [`docs/tasks/README.md`](docs/tasks/README.md) and [`docs/tasks/BOARD.md`](docs/tasks/BOARD.md) are copied into projects when missing. The README holds the task naming rules, lifecycle, and template. The board starts empty.
 - [Skill override files](skill-overrides/) are snapshots of `skills/skill-overrides/`.
 
 Update these copies whenever their source files change. Skills are installed and tracked by the Skills CLI.

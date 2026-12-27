@@ -357,14 +357,14 @@ export async function installAgents(targetProject, tool, models) {
   return installedPaths;
 }
 
-async function ensureIncidentsReadme(targetProject) {
-  const targetDirectory = path.join(targetProject, 'docs', 'incidents');
-  const readmePath = path.join(targetDirectory, 'README.md');
+async function ensureDocsFile(targetProject, folder, filename) {
+  const targetDirectory = path.join(targetProject, 'docs', folder);
+  const targetPath = path.join(targetDirectory, filename);
   await fs.mkdir(targetDirectory, { recursive: true });
-  if (!(await pathExists(readmePath))) {
-    await fs.copyFile(await requiredReference('docs', 'incidents', 'README.md'), readmePath);
+  if (!(await pathExists(targetPath))) {
+    await fs.copyFile(await requiredReference('docs', folder, filename), targetPath);
   }
-  return readmePath;
+  return targetPath;
 }
 
 function indexEntryForSkill(indexText, skillName) {
@@ -519,7 +519,9 @@ async function installUpstreamSkills(targetProject, tools) {
 }
 
 async function initializeProject(targetProject, tools, models, docsDirectory) {
-  const incidentReadme = await ensureIncidentsReadme(targetProject);
+  const incidentReadme = await ensureDocsFile(targetProject, 'incidents', 'README.md');
+  const tasksReadme = await ensureDocsFile(targetProject, 'tasks', 'README.md');
+  const taskBoard = await ensureDocsFile(targetProject, 'tasks', 'BOARD.md');
   const overridePaths = await syncBaselineSkillOverrides(targetProject);
   const docsOverride = docsDirectory === null ? null : await syncDomainModelingOverride(targetProject, docsDirectory);
   if (docsOverride !== null && docsDirectory !== defaultDocsDirectory) overridePaths.push(docsOverride.overridePath);
@@ -544,6 +546,8 @@ async function initializeProject(targetProject, tools, models, docsDirectory) {
     });
   }
   console.log(`Ensured incident reports file: ${incidentReadme}`);
+  console.log('Ensured task tracker files:');
+  for (const filePath of [tasksReadme, taskBoard]) console.log(`- ${filePath}`);
   console.log(`Ensured skill overrides: ${path.join(targetProject, agentsDirectoryName, skillOverridesDirectoryName)}`);
   for (const filePath of overridePaths) console.log(`- ${filePath}`);
   if (docsOverride?.removed) console.log(`Removed domain-modeling-fork folder override: ${docsOverride.overridePath}`);
