@@ -1,0 +1,4 @@
+interface:
+  display_name: "Split Into Tasks"
+  short_description: "Split big work into tasks for separate workflow runs"
+  default_prompt: "Use $split-into-tasks for this request."

@@ -63,10 +63,10 @@ Setup only writes inside your project, and every change shows up in `git status`
 | Change | Details |
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
-| Refreshed on every run | The four bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, the `unslop-fork` and `technical-writing-fork` skills, and the upstream skills below. Your own agents and override index entries are preserved. |
+| Refreshed on every run | The four bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, the `unslop-fork` and `technical-writing-fork` skills, the `split-into-tasks` skill, and the upstream skills below. Your own agents and override index entries are preserved. |
 | Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, `docs/incidents/README.md`, `docs/tasks/README.md`, `docs/tasks/BOARD.md`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context. `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
 | Added to `.gitignore` | Local files and agent task and report directories. |
-| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, the [writing](#writing) skills, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
+| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, the [writing](#writing) skills, the [`split-into-tasks`](#track-tasks) skill, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
 </details>
 
@@ -83,6 +83,14 @@ Ask your agent to add a task, or start a workflow from one:
 ```
 
 The workflow closes the task when the work passes review. The [tasks README](skills/setup-lean-coding-agent/references/docs/tasks/README.md) has the naming rules and the template.
+
+When an idea is too big for one workflow run, split it first:
+
+```text
+/split-into-tasks Build an eBay price tracker
+```
+
+[`split-into-tasks`](skills/split-into-tasks/SKILL.md) interviews you about the goal, the scope, and the decisions that several tasks share. After you approve the list, it writes the tasks and stops, and you run one workflow per task. If the work is only one task, it says so and writes nothing. `plan` suggests this skill when a request is too big for one plan. The interview uses `grill-with-docs-fork` and `domain-modeling-fork`, which setup does not install, so select them in the installer.
 
 ## Design choices
 
@@ -101,6 +109,7 @@ The workflow closes the task when the work passes review. The [tasks README](ski
 - [`define-conventions`](skills/define-conventions/SKILL.md) creates or updates `docs/conventions/` by grilling you on the non-obvious rules your repository cannot show, including excellent code to imitate.
 - [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md) grills a plan or design while recording its glossary terms and ADRs. It runs the upstream [`grilling`](#upstream-skills-installed-by-setup) skill and `domain-modeling-fork`, and `plan` runs it.
 - [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) sharpens project terminology and records `GLOSSARY.md` terms and ADRs in `docs/conventions/`.
+- [`split-into-tasks`](skills/split-into-tasks/SKILL.md) splits work that is too big for one plan into [tasks](#track-tasks), each built with its own workflow run.
 - [`feature-specification`](skills/feature-specification/SKILL.md) writes a client-approvable feature spec from a fixed template.
 
 ### Change workflows
