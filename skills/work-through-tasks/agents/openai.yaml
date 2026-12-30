@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Through Tasks"
+  short_description: "Run the ready tasks in parallel, one agent each"
+  default_prompt: "Use $work-through-tasks to go through the ready tasks."

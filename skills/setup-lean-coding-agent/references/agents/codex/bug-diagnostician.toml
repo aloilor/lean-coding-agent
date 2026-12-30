@@ -1,7 +1,7 @@
 name = "bug-diagnostician"
 description = "Bug triage and root-cause specialist that investigates assigned failures before implementation and produces an actionable investigation."
-model = "gpt-6-luna"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
 developer_instructions = '''
 Use $diagnose.
 '''

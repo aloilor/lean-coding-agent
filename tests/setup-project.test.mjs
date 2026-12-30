@@ -76,6 +76,8 @@ test('setup initializes project files and preserves project-owned content on rer
     '--claude-code-reviewer-model', 'sonnet',
     '--explorer-model', 'gpt-6-sol',
     '--claude-explorer-model', 'sonnet',
+    '--task-lead-model', 'gpt-6-astra',
+    '--claude-task-lead-model', 'fable',
   ];
   await runFile(process.execPath, options, { env });
 
@@ -93,10 +95,12 @@ test('setup initializes project files and preserves project-owned content on rer
     '.codex/agents/implementer.toml',
     '.codex/agents/code-reviewer.toml',
     '.codex/agents/explorer.toml',
+    '.codex/agents/task-lead.toml',
     '.claude/agents/bug-diagnostician.md',
     '.claude/agents/implementer.md',
     '.claude/agents/code-reviewer.md',
     '.claude/agents/explorer.md',
+    '.claude/agents/task-lead.md',
     '.claude/statusline.mjs',
     '.claude/settings.json',
     'docs/incidents/README.md',
@@ -108,17 +112,22 @@ test('setup initializes project files and preserves project-owned content on rer
   const reviewer = await fs.readFile(path.join(project, '.codex', 'agents', 'code-reviewer.toml'), 'utf8');
   const implementer = await fs.readFile(path.join(project, '.codex', 'agents', 'implementer.toml'), 'utf8');
   assert.match(reviewer, /^model = "gpt-6-sol"$/m);
-  assert.match(reviewer, /^model_reasoning_effort = "low"$/m);
+  assert.match(reviewer, /^model_reasoning_effort = "medium"$/m);
   assert.match(implementer, /^model = "gpt-6-astra"$/m);
-  assert.match(implementer, /^model_reasoning_effort = "xhigh"$/m);
+  assert.match(implementer, /^model_reasoning_effort = "low"$/m);
   const claudeReviewer = await fs.readFile(path.join(project, '.claude', 'agents', 'code-reviewer.md'), 'utf8');
   const claudeImplementer = await fs.readFile(path.join(project, '.claude', 'agents', 'implementer.md'), 'utf8');
   assert.match(claudeReviewer, /^model: sonnet$/m);
-  assert.match(claudeImplementer, /^model: haiku$/m);
+  assert.match(claudeImplementer, /^model: opus$/m);
+  assert.match(claudeImplementer, /^effort: low$/m);
   const explorer = await fs.readFile(path.join(project, '.codex', 'agents', 'explorer.toml'), 'utf8');
   const claudeExplorer = await fs.readFile(path.join(project, '.claude', 'agents', 'explorer.md'), 'utf8');
   assert.match(explorer, /^model = "gpt-6-sol"$/m);
   assert.match(claudeExplorer, /^model: sonnet$/m);
+  const taskLead = await fs.readFile(path.join(project, '.codex', 'agents', 'task-lead.toml'), 'utf8');
+  const claudeTaskLead = await fs.readFile(path.join(project, '.claude', 'agents', 'task-lead.md'), 'utf8');
+  assert.match(taskLead, /^model = "gpt-6-astra"$/m);
+  assert.match(claudeTaskLead, /^model: fable$/m);
   assert.equal(
     await fs.readFile(path.join(project, '.codex', 'config.toml'), 'utf8'),
     await fs.readFile(path.join(repositoryRoot, 'skills', 'setup-lean-coding-agent', 'references', 'config.toml'), 'utf8'),
@@ -147,7 +156,7 @@ test('setup initializes project files and preserves project-owned content on rer
     ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--copy', '-y'],
     ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'bro', 'how', 'why', 'teach', 'principle-laziness-protocol', 'principle-redesign-from-first-principles', 'principle-attack-the-premise', 'principle-subtract-before-you-add', 'principle-minimize-reader-load', 'principle-make-operations-idempotent', 'principle-separate-before-serializing-shared-state', 'principle-prove-it-works', 'principle-fix-root-causes', 'principle-sequence-verifiable-units', 'principle-test-behavior-not-implementation', 'principle-guard-the-context-window', 'principle-encode-lessons-in-structure', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork', 'split-into-tasks', '--agent', 'codex', 'claude-code', '--copy', '-y'],
+    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork', 'split-into-tasks', 'work-through-tasks', 'lead-task', '--agent', 'codex', 'claude-code', '--copy', '-y'],
   ]);
   assert.ok(firstCommands.every(({ cwd }) => cwd === project));
 
@@ -185,6 +194,7 @@ test('setup initializes project files and preserves project-owned content on rer
   const ignoreRules = await fs.readFile(path.join(project, '.gitignore'), 'utf8');
   assert.match(ignoreRules, /^AGENTS\.override\.md$/m);
   assert.match(ignoreRules, /^\.agents\/swarm-reports\/$/m);
+  assert.equal((ignoreRules.match(/^\.worktrees\/$/gm) ?? []).length, 1);
   assert.equal((await loggedCommands(commandLog)).length, 10);
 });
 
@@ -211,6 +221,11 @@ test('setup preserves installed skills and the CLI lock on rerun', async (t) => 
     }
     assert.equal(await fs.readFile(lockPath, 'utf8'), lock);
   }
+  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer', 'task-lead']) {
+    const installed = await fs.readFile(path.join(project, '.codex', 'agents', `${agentName}.toml`), 'utf8');
+    const expectedModel = agentName === 'explorer' ? 'gpt-6-luna' : 'gpt-6.2-sol';
+    assert.ok(installed.includes(`model = "${expectedModel}"`), agentName);
+  }
 });
 
 test('setup for Claude Code only installs Claude Code agents and skills without Codex files', async (t) => {
@@ -218,9 +233,9 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
 
   await runFile(process.execPath, [setupScript, project, '--tools', 'claude-code'], { env });
 
-  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer']) {
+  for (const agentName of ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer', 'task-lead']) {
     const installed = await fs.readFile(path.join(project, '.claude', 'agents', `${agentName}.md`), 'utf8');
-    const expectedModel = agentName === 'code-reviewer' ? 'opus' : 'haiku';
+    const expectedModel = agentName === 'explorer' ? 'haiku' : 'opus';
     assert.match(installed, new RegExp(`^model: ${expectedModel}$`, 'm'));
   }
   await assert.rejects(fs.access(path.join(project, '.codex')), { code: 'ENOENT' });
@@ -239,12 +254,18 @@ const roleSkills = [
   ['no-mercy-refactor', null],
   ['swarm', null],
   ['split-into-tasks', null],
+  ['work-through-tasks', null],
+  ['lead-task', null],
+  ['workflow-feature-development', null],
+  ['workflow-bug-fixing', null],
+  ['workflow-refactor', null],
 ];
 
 const subagentSkills = [
   ['bug-diagnostician', 'diagnose', 'incident-report.md'],
   ['implementer', 'implement', null],
   ['code-reviewer', 'no-mercy-review', 'review.md'],
+  ['task-lead', 'lead-task', null],
 ];
 
 test('role skills allow model invocation and bundle the artifact template they write', async () => {
@@ -258,6 +279,13 @@ test('role skills allow model invocation and bundle the artifact template they w
       await fs.access(path.join(skillDirectory, 'references', artifact));
     }
     assert.doesNotMatch(await fs.readFile(path.join(skillDirectory, 'agents', 'openai.yaml'), 'utf8'), /allow_implicit_invocation/);
+  }
+});
+
+test('workflows start only when asked for by name', async () => {
+  for (const workflow of ['workflow-feature-development', 'workflow-bug-fixing', 'workflow-refactor']) {
+    const contents = await fs.readFile(path.join(repositoryRoot, 'skills', workflow, 'SKILL.md'), 'utf8');
+    assert.match(contents, /^description: .*Use only when asked by name\.$/m);
   }
 });
 

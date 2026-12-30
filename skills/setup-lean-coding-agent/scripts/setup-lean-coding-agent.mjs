@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const skillDirectory = path.resolve(scriptDirectory, '..');
 const referencesDirectory = path.join(skillDirectory, 'references');
-const agentNames = ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer'];
+const agentNames = ['bug-diagnostician', 'implementer', 'code-reviewer', 'explorer', 'task-lead'];
 // Agents earlier setup versions installed; removed on rerun so stale definitions do not linger.
 const retiredAgentNames = ['planner'];
 const modelIdPattern = /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/;
@@ -19,10 +19,11 @@ const agentTools = {
     targetDirectory: ['.codex', 'agents'],
     extension: '.toml',
     defaultModels: {
-      'bug-diagnostician': 'gpt-6-luna',
-      implementer: 'gpt-6-luna',
+      'bug-diagnostician': 'gpt-6.2-sol',
+      implementer: 'gpt-6.2-sol',
       'code-reviewer': 'gpt-6.2-sol',
       explorer: 'gpt-6-luna',
+      'task-lead': 'gpt-6.2-sol',
     },
     modelOptionPrefix: '',
     modelAssignmentPattern: /^model\s*=\s*"[^"]*"\s*$/m,
@@ -34,10 +35,11 @@ const agentTools = {
     targetDirectory: ['.claude', 'agents'],
     extension: '.md',
     defaultModels: {
-      'bug-diagnostician': 'haiku',
-      implementer: 'haiku',
+      'bug-diagnostician': 'opus',
+      implementer: 'opus',
       'code-reviewer': 'opus',
       explorer: 'haiku',
+      'task-lead': 'opus',
     },
     modelOptionPrefix: 'claude-',
     modelAssignmentPattern: /^model:\s*\S+\s*$/m,
@@ -64,6 +66,7 @@ const ignoredAgentFiles = [
   '.agents/swarm-reports/',
   '.agents/tasks/',
   '.codex/tasks/',
+  '.worktrees/',
 ];
 
 const upstreamSkillGroups = [
@@ -103,7 +106,7 @@ const upstreamSkillGroups = [
   },
   {
     source: 'https://github.com/aloilor/lean-coding-agent',
-    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork', 'split-into-tasks'],
+    skills: ['plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork', 'split-into-tasks', 'work-through-tasks', 'lead-task'],
   },
 ];
 
@@ -136,11 +139,11 @@ function readOptions() {
         'Options:',
         '  --tools <codex|claude-code|both>   Coding agents to set up (default codex)',
         `  --<agent>-model <id>               Codex model for bug-diagnostician, implementer,`,
-        `                                     code-reviewer, or explorer`,
-        `                                     defaults: code-reviewer ${agentTools.codex.defaultModels['code-reviewer']};`,
-        `                                     bug-diagnostician/implementer/explorer ${agentTools.codex.defaultModels.implementer}`,
-        '  --claude-<agent>-model <id>        Claude Code model for the same agents (default opus for code-reviewer;',
-        '                                     haiku for bug-diagnostician, implementer, and explorer)',
+        `                                     code-reviewer, explorer, or task-lead`,
+        `                                     defaults: explorer ${agentTools.codex.defaultModels.explorer};`,
+        `                                     all others ${agentTools.codex.defaultModels.implementer}`,
+        '  --claude-<agent>-model <id>        Claude Code model for the same agents (default haiku for',
+        '                                     explorer; opus for all others)',
         '  --docs-dir <path>                  Project folder for domain-modeling-fork GLOSSARY.md and adr/',
         '  -h, --help                         Show this help',
       ].join('\n'),
