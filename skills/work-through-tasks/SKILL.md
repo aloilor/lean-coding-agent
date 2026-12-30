@@ -18,8 +18,6 @@ You run in the main session. You start one `task-lead` agent per ready task and 
 
 ## Start The Agents
 
-Record the main checkout's branch, commit, and `git status --porcelain`.
-
 Spawn one `task-lead` per task, in board order, with your coding agent's own subagents. Run them in the background, at most 10 at a time. Start the next task when one reaches `PR OPEN` or the user drops it. Fill in this brief:
 
 ```text
@@ -34,19 +32,29 @@ Start: New | Continue the work in this worktree
 
 A task's name is its file name without `.md`. Use the whole name, or the ID with a few words such as "TASK-012 retry failed webhooks", whenever you mention a task. Never use the ID alone.
 
-## Carry Messages
+## Relay Messages
 
-Each time an agent stops:
+Each agent talks to the user through you. It stops when it needs the user or when its pull request is open, and its message starts with a status.
 
-1. Compare the main checkout with your record. Report any difference to the user, and don't revert it. The user may have made it.
-2. Show the user the agent's message under the task's name. Keep every question, option, and recommendation word for word.
-3. If your tool wakes you when a background agent stops, end your turn. Otherwise, wait for the next agent only while no question or approval is open, and collect waiting messages at the start of every turn.
+**When an agent stops,** show its message to the user under the task's name. Copy every question, option, and recommendation word for word.
 
-When the user replies, resume the same agent, and quote the user's words for its task. One reply may answer several tasks. If you can't tell which task or question an answer belongs to, ask. Never fill in an answer that the user left out.
+- `QUESTIONS`, `PLAN READY`, or `BLOCKED`: the agent needs a reply from the user. Leave the other agents running.
+- `PR OPEN`: the agent is finished. Don't wait for the pull request to be reviewed or merged.
 
-If an agent is gone, for example after a restart, start a new one with `Start: Continue the work in this worktree`, and give it the user's earlier answers that you still have.
+**When the user replies,** resume the agent that asked, and quote the user's words.
 
-An agent is finished when it returns `PR OPEN`. No agent waits for a pull request to be reviewed or merged. Never hold a task because another task changes the same files. The user resolves conflicts, or asks you to have the agent update its branch.
+- If the reply covers several tasks, send each agent only the part about its task.
+- If you can't tell which task or question an answer belongs to, ask the user.
+- If the user skipped a question, tell the agent that it is still open. Never answer it yourself.
+
+**While agents are running,** keep the session free for the user to type.
+
+- If your tool wakes you when an agent stops, end your turn.
+- If it doesn't, end your turn only when the user owes a reply. Otherwise, wait for the next agent. At the start of each turn, check for agents that stopped in the meantime.
+
+**If an agent is gone,** for example after a restart, start a new one with `Start: Continue the work in this worktree`. Include the user's earlier answers that you still have.
+
+**If two tasks change the same files,** run both anyway. The user resolves the conflicts, or asks you to have an agent update its branch.
 
 ## After A Merge
 
