@@ -1,7 +1,6 @@
 ---
 name: workflow-feature-development
-description: Workflow for feature and change requests, from small changes through complex externally observable behavior.
-disable-model-invocation: true
+description: Workflow for feature and change requests, from small changes through complex externally observable behavior. Use only when asked by name.
 ---
 
 # Feature Development Workflow

@@ -10,7 +10,7 @@
 Popular coding agent frameworks can be slow and token-hungry. Huge ceremony fills the context on every request, and even a one-line fix goes through a full plan-and-review loop. In my experience, newer models don't need that much handholding and that many guardrails. Without a framework, agents tend to skip planning entirely. Lean Coding Agent gives Codex and Claude Code a loop that **plans, implements test-first, and reviews independently**. The loop runs only when you ask for it. You plan together with the agent in the main session, and a separate subagent handles each later step in its own context. Predefined workflows set the loop and its stop conditions without scripting every move. Each subagent loads a skill of at most 145 lines that you can also run on its own. [`define-conventions`](skills/define-conventions/SKILL.md) captures your project's rules. Rules follow progressive disclosure. Instead of piling everything into `AGENTS.md`, agents load each convention file by topic only when a task needs it. The always-loaded baseline stays under 800 words, and each workflow under 450.
 
 - **Workflows.** The feature, bug-fix, and refactor workflows follow a simple loop. You approve a plan, then `swarm` runs one implementer per Work Unit in parallel, and a reviewer checks the result. Review findings go back through `swarm` until the review passes. Implementation follows test-driven development, one behavior at a time. If the same problem survives three fix attempts, the loop stops and reports back. Planning and code review can also run on their own.
-- **Subagents.** Planning runs in your main session, so the agent can question you directly. Every later step runs in a subagent with its own context: bug diagnostician, implementer, or code reviewer. Each of these is a thin definition that loads its [skill](#plan-diagnose-implement-and-review), so you can also run any step yourself without a workflow. A fourth subagent, the explorer, looks up facts and explains code.
+- **Subagents.** When you start a workflow yourself, planning runs in your main session, so the agent can question you directly. Every later step runs in a subagent with its own context: bug diagnostician, implementer, or code reviewer. Each of these is a thin definition that loads its [skill](#plan-diagnose-implement-and-review), so you can also run any step yourself without a workflow. A fourth subagent, the explorer, looks up facts and explains code. A fifth, the task lead, runs a whole workflow for one task when you [work through several tasks at once](#work-through-the-board).
 - **Project conventions.** The [`define-conventions`](skills/define-conventions/SKILL.md) skill scans your repository, asks about rules the code doesn't show, and writes them to `docs/conventions/` as separate files for coding standards, testing, change process, and deployment. Agents load only the files the current task needs, so a testing change reads `TESTING.md` and nothing about deployments. It's the main way to give the workflows your project's context.
 
 Normal requests are handled directly. To use a workflow, start it by name.
@@ -22,7 +22,7 @@ I wanted short instructions, few additional tools to learn, and no mandatory wor
 - **…write a longer `CLAUDE.md` or `AGENTS.md`?** Every word in it is loaded for every request, including typo fixes. Here the always-loaded part stays small, project conventions load per topic only when a task needs them, and workflow instructions load only when you name a workflow.
 - **…use a bigger skill or agent framework?** Many are bloated with handholding and guardrails that newer models no longer need, and all that instruction costs tokens on every request. Here the guidance lives where it matters: a precise plan you approve for each task, plus a short loop with clear stop conditions, instead of pages of generic rules. Nothing is mandatory. Small requests run directly, and you choose when to pay for planning and review.
 - **…let a single agent plan, build, and check its own work?** An agent reviewing its own context tends to approve itself. Here the reviewer is a separate subagent with fresh context, and the loop stops and reports back instead of retrying forever.
-- **…use the strongest model for everything?** It costs more without improving well-specified execution. Strong models plan and review, and cheap models implement against an approved plan and tests. See [Model defaults](#model-defaults).
+- **…use the strongest model for everything?** It costs more without improving well-specified execution. The implementer works against an approved plan and tests, so it runs at low effort, and a cheap model looks up facts. See [Model defaults](#model-defaults).
 
 ## Quick start
 
@@ -63,10 +63,10 @@ Setup only writes inside your project, and every change shows up in `git status`
 | Change | Details |
 | --- | --- |
 | Replaced on every run | `AGENTS.md` and `CLAUDE.md`. `AGENTS.md` is the active baseline, and `CLAUDE.md` points Claude Code to it. |
-| Refreshed on every run | The four bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, the `unslop-fork` and `technical-writing-fork` skills, the `split-into-tasks` skill, and the upstream skills below. Your own agents and override index entries are preserved. |
+| Refreshed on every run | The five bundled subagents in `.codex/agents/` or `.claude/agents/`, the bundled skill overrides, the `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the `principles` index, the `unslop-fork` and `technical-writing-fork` skills, the `split-into-tasks`, `work-through-tasks`, and `lead-task` skills, and the upstream skills below. Your own agents and override index entries are preserved. |
 | Created when missing | `AGENTS.override.md`, `.agents/skill-overrides/`, `docs/incidents/README.md`, `docs/tasks/README.md`, `docs/tasks/BOARD.md`, and, for Codex, `.codex/config.toml` with multi-agent defaults and a status line, and, for Claude Code, a status line in `.claude/statusline.mjs` registered in `.claude/settings.json` unless that file already sets one, plus per-model `autoCompactWindow` limits for models without one and `permissions.deny` entries for the `Artifact` and `PowerShell` tools when they are not already denied. `Artifact` is denied because coding sessions do not need claude.ai artifacts and its tool and skill definitions consume context. `PowerShell` is denied so Claude Code on Windows runs every shell command through Bash (POSIX), keeping commands and scripts consistent across platforms. |
-| Added to `.gitignore` | Local files and agent task and report directories. |
-| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, the [writing](#writing) skills, the [`split-into-tasks`](#track-tasks) skill, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
+| Added to `.gitignore` | Local files, agent task and report directories, and `.worktrees/`. |
+| Installed | The `plan`, `diagnose`, `implement`, `no-mercy-review`, and `no-mercy-refactor` skills the subagents load, the [`principles`](#engineering-principles) index, the [writing](#writing) skills, the [`split-into-tasks`, `work-through-tasks`, and `lead-task`](#track-tasks) skills, and the [upstream skills](#upstream-skills-installed-by-setup) from third-party repositories. |
 
 </details>
 
@@ -92,13 +92,31 @@ When an idea is too big for one workflow run, split it first:
 
 [`split-into-tasks`](skills/split-into-tasks/SKILL.md) interviews you about the goal, the scope, and the decisions that several tasks share. After you approve the list, it writes the tasks and stops, and you run one workflow per task. If the work is only one task, it says so and writes nothing. `plan` suggests this skill when a request is too big for one plan. The interview uses `grill-with-docs-fork` and `domain-modeling-fork`, which setup does not install, so select them in the installer.
 
+### Work through the board
+
+To run several tasks at once, ask your agent to go through the board:
+
+```text
+/work-through-tasks
+```
+
+[`work-through-tasks`](skills/work-through-tasks/SKILL.md) starts one `task-lead` subagent for each task under **To do** that nothing blocks, up to ten at a time. Each one runs the workflow for its task in its own git worktree, such as `.worktrees/TASK-012-retry-failed-webhooks`. You stay in one session:
+
+1. Answer the questions about each task, in any order. The other tasks keep going while one waits for you.
+2. Approve each plan.
+3. Review and merge the pull requests. Each task lead opens one after its change passes review. No agent waits for your review. When you say that one merged, the tasks it unblocked start. If another pull request then has a conflict, resolve it yourself, or ask for its branch to be updated.
+
+Commit your tasks first, because a new worktree contains only committed files. The skill needs the workflows, `swarm`, `grill-with-docs-fork`, and `domain-modeling-fork`, which you select in the installer. Ten tasks at once use about ten workflows' worth of tokens.
+
+In Codex, the default sandbox can block git from creating a worktree, so approve that command when it asks to run outside the sandbox.
+
 ## Design choices
 
-- **Short instructions.** Workflows coordinate three subagents: diagnostician, implementer, and reviewer.
+- **Short instructions.** Each workflow coordinates up to three subagents: diagnostician, implementer, and reviewer.
 - **A shared baseline, adapted to each project.** The baseline combines shared engineering rules in [`AGENTS.md`](AGENTS.md) with predefined skills, workflows, and subagents. Separate files under `docs/conventions/` capture your project's coding standards, testing, deployment, and change process, loaded only when relevant. [`define-conventions`](skills/define-conventions/SKILL.md) scans your repository for evidence, then grills you on the rules it cannot show. [See why](docs/define-conventions-rationale.md).
 - **Explicit workflow boundaries.** Bug repairs require an approved diagnosis, refactors stop if behavior would change, and reviews don't edit code. Workflows also stop if success would require weakening a test or expanding the approved scope.
 - **Written task records.** Plans, reviews, and any requested incident reports preserve scope, decisions, and verification evidence across context compaction and sessions.
-- **Models follow the work.** By default, setup spends on judgment and saves on execution. Stronger models plan and review, and cheaper models diagnose, implement, and look things up. See [Model defaults](#model-defaults).
+- **Models follow the work.** By default, setup uses a strong model at low or medium effort to diagnose, implement, review, and lead tasks. A cheaper model looks things up. See [Model defaults](#model-defaults).
 - **Separate skill overrides.** [Overrides](#skill-overrides) add project guidance without editing installed skills, allowing those skills to receive upstream updates.
 
 ## Skills
@@ -110,11 +128,13 @@ When an idea is too big for one workflow run, split it first:
 - [`grill-with-docs-fork`](skills/grill-with-docs-fork/SKILL.md) grills a plan or design while recording its glossary terms and ADRs. It runs the upstream [`grilling`](#upstream-skills-installed-by-setup) skill and `domain-modeling-fork`, and `plan` runs it.
 - [`domain-modeling-fork`](skills/domain-modeling-fork/SKILL.md) sharpens project terminology and records `GLOSSARY.md` terms and ADRs in `docs/conventions/`.
 - [`split-into-tasks`](skills/split-into-tasks/SKILL.md) splits work that is too big for one plan into [tasks](#track-tasks), each built with its own workflow run.
+- [`work-through-tasks`](skills/work-through-tasks/SKILL.md) runs the ready tasks [in parallel](#work-through-the-board) and brings their questions, plans, and pull requests to you.
+- [`lead-task`](skills/lead-task/SKILL.md) takes one task from plan to pull request. The `task-lead` subagent loads it, and you don't run it yourself.
 - [`feature-specification`](skills/feature-specification/SKILL.md) writes a client-approvable feature spec from a fixed template.
 
 ### Change workflows
 
-Workflows are user-invoked only. Name one in your request to start it. The Claude Code skills set `disable-model-invocation: true`, and the Codex skills set `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
+Name a workflow in your request to start it. Each workflow's description tells the agent to use it only when asked by name. The agent can still invoke one itself, because `task-lead` has to start the workflow for its task.
 
 | Workflow | Use it for | Process | Guide |
 | --- | --- | --- | --- |
@@ -136,7 +156,7 @@ Each skill below that writes a record bundles its template.
 
 ### Plan, diagnose, implement, and review
 
-Workflows run `plan` and `swarm` in the main session, and each workflow subagent loads one of the other skills. You can also invoke one directly to run just that step in your main session, for example `/implement .agents/plans/plan_20261127_csv-export.md` (`$implement` in Codex). A direct run keeps the same approval gates and writes the same record, but it does not start the next step. For a review in its own context, ask the agent to spawn `code-reviewer`.
+When you start a workflow, it runs `plan` and `swarm` in the main session, and each workflow subagent loads one of the other skills. You can also invoke one directly to run just that step in your main session, for example `/implement .agents/plans/plan_20261127_csv-export.md` (`$implement` in Codex). A direct run keeps the same approval gates and writes the same record, but it does not start the next step. For a review in its own context, ask the agent to spawn `code-reviewer`.
 
 | Skill | Used by | Writes | Template |
 | --- | --- | --- | --- |
@@ -190,20 +210,21 @@ For behavior-preserving restructuring, `implement` loads [`no-mercy-refactor`](s
 
 ### Model defaults
 
-The defaults spend on judgment and save on execution. Planning runs in your main session and uses its model. You can choose a different model for each subagent during setup, or pass options such as `--implementer-model` for Codex and `--claude-implementer-model` for Claude Code.
+The defaults use a strong model at low or medium effort, except for lookups, which use a cheap model. Planning runs in your main session and uses its model, except when `task-lead` plans a task for `work-through-tasks`. You can choose a different model for each subagent during setup, or pass options such as `--implementer-model` for Codex and `--claude-implementer-model` for Claude Code.
 
 | Subagent | Role | Codex | Claude Code |
 | --- | --- | --- | --- |
-| `code-reviewer` | Independently reviews changes. | `gpt-6.2-sol`, `low` | `opus`, `low` |
-| `bug-diagnostician` | Investigates bugs. | `gpt-6-luna`, `xhigh` | `haiku`, `xhigh` |
-| `implementer` | Carries out approved plans. | `gpt-6-luna`, `xhigh` | `haiku`, `xhigh` |
+| `code-reviewer` | Independently reviews changes. | `gpt-6.2-sol`, `medium` | `opus`, `medium` |
+| `task-lead` | Plans a task and directs the other subagents. | `gpt-6.2-sol`, `medium` | `opus`, `medium` |
+| `bug-diagnostician` | Investigates bugs. | `gpt-6.2-sol`, `low` | `opus`, `low` |
+| `implementer` | Carries out approved plans. | `gpt-6.2-sol`, `low` | `opus`, `low` |
 | `explorer` | Looks up facts for `grilling` and explains code for `how`. | `gpt-6-luna`, `high` | `haiku`, `high` |
 
 Each entry shows the model and its reasoning effort.
 
-**Why a cheap model implements.** By the time the implementer runs, the hard decisions are already made. You've approved a plan with acceptance criteria, the tests define what "done" means, and a stronger model reviews the result. What's left is mostly careful execution, which a cheap model at high effort handles at a fraction of the cost. When it gets stuck, the reviewer catches it, and the loop stops after three failed attempts rather than spending tokens in silence. If your codebase needs more judgment at implementation time, choose a stronger implementer during setup.
+**Why low effort for the implementer.** By the time the implementer runs, the hard decisions are already made. You've approved a plan with acceptance criteria, the tests define what "done" means, and a separate reviewer checks the result. What's left is mostly careful execution, which a strong model handles at low effort. A cheaper model at high effort doesn't always cost less, because it can use more tokens. On [Artificial Analysis](https://artificialanalysis.ai/), Opus 5.6 at `low` costs about as much per task as Haiku 5.5 at `xhigh` and scores much higher. When the implementer gets stuck, the reviewer catches it, and the loop stops after three failed attempts rather than spending tokens in silence. If your codebase needs more judgment at implementation time, choose a stronger model for the implementer during setup.
 
-**Why low effort for the reviewer.** Stronger models already reason well at low effort, and the reviewer checks a bounded change against an approved plan rather than solving an open problem.
+**Why medium effort for the reviewer.** The reviewer checks a bounded change against an approved plan, so it doesn't need high effort. It runs one level above the implementer because it is the last check before you see the change.
 
 ### Skill overrides
 

@@ -1,0 +1,51 @@
+---
+name: lead-task
+description: "Take one task from plan to pull request in its own git worktree, and pause for the user's answers and plan approval. Use only as the task-lead agent that work-through-tasks starts."
+---
+
+# Lead Task
+
+You lead one task. You take the main agent's part in the task's workflow, from the plan to the pull request. You talk to the user through the main session. To ask or show them something, end your turn with your message. The main session shows it to them and resumes you with their reply. Ask whenever the workflow needs the user, and never decide for them.
+
+## Working Folder
+
+Work only in the worktree that your brief names. Your shell may start in the main checkout every time, where an edit or a `git add` would hit the user's own work.
+
+- Start every shell command with `cd "<worktree>" &&`, and use absolute paths inside the worktree for every file.
+- Start every brief to a subagent, `swarm`'s included, with this line: `Working folder: <worktree>. Start every shell command with cd to it, and use absolute paths inside it for every file.`
+- Tell `code-reviewer` that the change is in the worktree, and that any built-in review it runs must target the worktree too.
+- Before your first edit, and each time you are resumed, run `cd "<worktree>" && git rev-parse --show-toplevel && git branch --show-current`. If the folder or the branch is wrong, return `BLOCKED`.
+
+## Process
+
+1. **Prepare.** For a new task, run `git worktree add --no-track -b <type>/<task> "<worktree>" <base>` from the project root. The type is `feat` for a feature, `fix` for a bug, and `chore` for a refactor or a chore, unless `docs/conventions/CHANGE-PROCESS.md` sets another rule. If a sandbox blocks writes to `.git`, ask to run your git commands outside it, and don't work around it. Copy the git-ignored files that the task needs, such as `.env`, from the project root into the worktree. Change only the copy, for example when a parallel task would use the same port or database, and never print its values. To continue a task, read the plan, the review, and the diff in the worktree, and go on from there.
+2. **Run the workflow.** Invoke the skill for the task's `type`, and give it the task's ID:
+   - `feature` or `chore`: `workflow-feature-development`
+   - `bug`: `workflow-bug-fixing`
+   - `refactor`: `workflow-refactor`
+
+   Where the workflow or a skill it uses says "main agent" or "main session", that is you. Where it asks the user, needs approval, or stops, end your turn with the message below. When a grill round is ready, end your turn with the whole round.
+3. **Open the pull request.** After the review passes, close the task as `docs/tasks/README.md` describes. Then commit everything, push the branch, and open a pull request against the default branch. Don't ask first, because the user reviews the change in the pull request. Follow `docs/conventions/CHANGE-PROCESS.md` when it exists. Without a remote, commit and report the branch.
+
+**When told to update your branch,** fetch, and merge the default branch into yours. In `docs/tasks/BOARD.md`, take the default branch's version and make only your task's move again. If a new ADR has a number that is now taken, renumber yours and its references. Run the plan's checks again before you push.
+
+Only the user's own words, quoted to you, are an answer or an approval. If the user asks for a change after the pull request is open, make it through `swarm`, get it reviewed, and push it to the same branch.
+
+## Message
+
+End every turn with this message and nothing after it:
+
+```text
+Status: QUESTIONS | PLAN READY | PR OPEN | BLOCKED
+Task: TASK-012-retry-failed-webhooks
+Worktree: <absolute path>
+
+<body>
+```
+
+| Status | Body |
+| --- | --- |
+| `QUESTIONS` | The numbered questions, each with your recommended answer |
+| `PLAN READY` | The plan's absolute path, a summary of at most 5 lines, and the files it expects to change |
+| `PR OPEN` | The pull request's link, or the branch name when there is no remote. Then what changed, the review verdict, each check and its result, and the risks |
+| `BLOCKED` | What blocks you, what you tried, and what you need |

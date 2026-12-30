@@ -16,6 +16,7 @@ fix owns any file its findings need.
 ```markdown
 Use the `implement` skill in Swarm Unit Mode.
 
+Working folder: <absolute path of the checkout that holds the plan's changes>
 Goal: <the plan's objective in one or two sentences>
 Plan: <path to the approved plan>
 Unit: <U-n>, wave <n> of <total>
@@ -26,6 +27,8 @@ Earlier waves: <files and contracts from earlier waves this unit relies on, or N
 Verification: <the unit's command and expected result>
 
 Rules:
+- Start every shell command with cd to the working folder, and use absolute paths
+  inside it for every file.
 - Create or edit only the owned files. Read anything else.
 - Other workers are editing other files in this working tree right now. Do not
   revert, format, or touch their changes.

@@ -26,12 +26,14 @@ test('agent installation assigns selected models and preserves reasoning effort 
     implementer: 'gpt-6-luna',
     'code-reviewer': 'gpt-6-luna',
     explorer: 'gpt-6-luna',
+    'task-lead': 'gpt-6-luna',
   };
   const selectedModels = {
     'bug-diagnostician': 'gpt-6-sol',
     implementer: 'gpt-6-astra',
     'code-reviewer': 'gpt-6-sol',
     explorer: 'gpt-6-sol',
+    'task-lead': 'gpt-6-astra',
   };
 
   await installAgents(project, 'codex', firstModels);
@@ -42,10 +44,11 @@ test('agent installation assigns selected models and preserves reasoning effort 
   for (const [agentName, model] of Object.entries(selectedModels)) {
     const installed = await fs.readFile(path.join(project, '.codex', 'agents', `${agentName}.toml`), 'utf8');
     const expectedEffort = {
-      'bug-diagnostician': 'xhigh',
-      implementer: 'xhigh',
-      'code-reviewer': 'low',
+      'bug-diagnostician': 'low',
+      implementer: 'low',
+      'code-reviewer': 'medium',
       explorer: 'high',
+      'task-lead': 'medium',
     }[agentName];
     assert.match(installed, new RegExp(`^model = "${model}"$`, 'm'));
     assert.match(installed, new RegExp(`^model_reasoning_effort = "${expectedEffort}"$`, 'm'));
@@ -60,6 +63,7 @@ test('Claude Code agent installation assigns selected models and preserves effor
     implementer: 'sonnet',
     'code-reviewer': 'claude-opus-5-5',
     explorer: 'haiku',
+    'task-lead': 'fable',
   };
   const customAgent = path.join(project, '.claude', 'agents', 'custom.md');
   await fs.mkdir(path.dirname(customAgent), { recursive: true });
@@ -70,10 +74,11 @@ test('Claude Code agent installation assigns selected models and preserves effor
   for (const [agentName, model] of Object.entries(selectedModels)) {
     const installed = await fs.readFile(path.join(project, '.claude', 'agents', `${agentName}.md`), 'utf8');
     const expectedEffort = {
-      'bug-diagnostician': 'xhigh',
-      implementer: 'xhigh',
-      'code-reviewer': 'low',
+      'bug-diagnostician': 'low',
+      implementer: 'low',
+      'code-reviewer': 'medium',
       explorer: 'high',
+      'task-lead': 'medium',
     }[agentName];
     assert.match(installed, new RegExp(`^---\r?\nname: ${agentName}\r?\n`));
     assert.match(installed, new RegExp(`^model: ${model}$`, 'm'));
@@ -89,7 +94,7 @@ test('agent installation removes retired planner definitions and keeps custom ag
     ['codex', '.codex', 'planner.toml', 'name = "planner"\n'],
     ['claude-code', '.claude', 'planner.md', '---\nname: planner\n---\n'],
   ];
-  const models = { 'bug-diagnostician': 'm', implementer: 'm', 'code-reviewer': 'm', explorer: 'm' };
+  const models = { 'bug-diagnostician': 'm', implementer: 'm', 'code-reviewer': 'm', explorer: 'm', 'task-lead': 'm' };
 
   for (const [tool, directory, filename, contents] of cases) {
     const agentsDirectory = path.join(project, directory, 'agents');
