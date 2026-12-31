@@ -1,5 +1,19 @@
 # lean-coding-agent
 
+## 7.3.0
+
+### Minor Changes
+
+- [#51](https://github.com/aloilor/lean-coding-agent/pull/51) [`fba3330`](https://github.com/aloilor/lean-coding-agent/commit/fba3330425fc493f72a8d4d70e89b9572bd4e8c1) Thanks [@aloilor](https://github.com/aloilor)! - The `implementer` and `bug-diagnostician` subagents now default to a stronger model at `low` effort. In Codex they use `gpt-6.2-sol` instead of `gpt-6-luna`, and in Claude Code they use `opus` instead of `haiku`. Their effort was `xhigh`. The `code-reviewer` subagent now runs at `medium` effort instead of `low` in both tools. On Artificial Analysis, Opus 5.6 at `low` costs about as much per task as Haiku 5.5 at `xhigh` and scores much higher. To update an existing project, update your skills and rerun setup. The new effort also applies if you choose another model for these subagents.
+
+- [#51](https://github.com/aloilor/lean-coding-agent/pull/51) [`fba3330`](https://github.com/aloilor/lean-coding-agent/commit/fba3330425fc493f72a8d4d70e89b9572bd4e8c1) Thanks [@aloilor](https://github.com/aloilor)! - The new `work-through-tasks` skill runs the ready tasks in `docs/tasks/` in parallel from one session. Say "go through the work queue", and it starts one `task-lead` subagent for each unblocked task under **To do**, up to ten at a time. Each one plans, builds, and reviews its task in its own git worktree under `.worktrees/`. You answer questions and approve plans in any order, and each task lead then opens a pull request for you to review and merge.
+
+  Setup installs `work-through-tasks`, `lead-task`, and the `task-lead` subagent, and adds `.worktrees/` to `.gitignore`. Choose the subagent's model during setup, or with `--task-lead-model` for Codex and `--claude-task-lead-model` for Claude Code. The defaults are `gpt-6.2-sol` and `opus`, both at `medium` effort. To update an existing project, update your skills and rerun setup. Setup overwrites a custom agent named `task-lead`, so rename yours first.
+
+  The agent can now invoke the three workflow skills itself, because `task-lead` has to start them. Their descriptions say to use them only when asked by name. Starting a workflow yourself works as before.
+
+  `AGENTS.md` now also sends the agent to `CHANGE-PROCESS.md` for branches.
+
 ## 7.2.0
 
 ### Minor Changes
