@@ -1,6 +1,6 @@
 # Lean Coding Agent
 
-<img src="docs/assets/demo.gif" width="860" alt="Demo: an animated graph of a feature workflow run. The main session drafts a plan with three Work Units and you approve it. Swarm fans out three implementers that work test-first in parallel and finish at different times, then checks that each edited only its own files. The reviewer checks the combined diff against the plan and passes it.">
+<img src="docs/assets/demo.gif" width="860" alt="Demo: work-through-tasks runs ten tasks from a board at once. One command starts a lead agent for each task. Each lead writes a plan and you approve it. Subagents then build the pieces of each plan in parallel. Every change is reviewed, and one that fails is fixed and reviewed again. Each lead opens a pull request, you merge them, and all ten tasks move to Done.">
 
 [![CI](https://github.com/aloilor/lean-coding-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/aloilor/lean-coding-agent/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/aloilor/lean-coding-agent)](https://github.com/aloilor/lean-coding-agent/releases)
