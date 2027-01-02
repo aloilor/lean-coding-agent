@@ -363,7 +363,7 @@ test('setup creates docs/tasks with a committable README and board and keeps pro
   await runFile(process.execPath, [setupScript, project], { env });
 
   const readme = await fs.readFile(readmePath, 'utf8');
-  assert.match(readme, /TASK-NNN-<kebab-case-name>\.md/);
+  assert.match(readme, /TASK-NNN-<TYPE>-<kebab-case-name>\.md/);
   for (const field of ['type', 'blocked_by']) {
     assert.match(readme, new RegExp(`^${field}: `, 'm'), `template has ${field}`);
   }
@@ -372,8 +372,8 @@ test('setup creates docs/tasks with a committable README and board and keeps pro
   assert.deepEqual(board.match(/^## .+$/gm), ['## In progress', '## To do', '## Backlog', '## Done']);
   assert.doesNotMatch(await fs.readFile(path.join(project, '.gitignore'), 'utf8'), /docs\/tasks/);
 
-  const openTask = path.join(tasksDirectory, 'TASK-002-open.md');
-  const doneTask = path.join(tasksDirectory, 'done', 'TASK-001-done.md');
+  const openTask = path.join(tasksDirectory, 'TASK-002-FEAT-open.md');
+  const doneTask = path.join(tasksDirectory, 'done', 'TASK-001-FIX-done.md');
   await fs.mkdir(path.dirname(doneTask));
   await fs.writeFile(readmePath, 'Project task rules\n');
   await fs.writeFile(boardPath, 'Project board\n');

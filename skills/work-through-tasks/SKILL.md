@@ -23,9 +23,9 @@ Spawn one `task-lead` per task, in board order, with your coding agent's own sub
 ```text
 Use the `lead-task` skill.
 
-Task: TASK-012-retry-failed-webhooks
+Task: TASK-012-FIX-retry-failed-webhooks
 Project root: <absolute path of the main checkout>
-Worktree: <project root>/.worktrees/TASK-012-retry-failed-webhooks
+Worktree: <project root>/.worktrees/TASK-012-FIX-retry-failed-webhooks
 Base: <origin/main or main>
 Start: New | Continue the work in this worktree
 ```

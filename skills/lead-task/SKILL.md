@@ -37,7 +37,7 @@ End every turn with this message and nothing after it:
 
 ```text
 Status: QUESTIONS | PLAN READY | PR OPEN | BLOCKED
-Task: TASK-012-retry-failed-webhooks
+Task: TASK-012-FIX-retry-failed-webhooks
 Worktree: <absolute path>
 
 <body>

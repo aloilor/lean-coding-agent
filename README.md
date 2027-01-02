@@ -74,7 +74,7 @@ Setup only writes inside your project, and every change shows up in `git status`
 
 ## Track tasks
 
-Setup creates `docs/tasks/`, a task tracker made of Markdown files. Each task is one file with an ID, such as `TASK-012-retry-failed-webhooks.md`, and records why the work matters, when it is done, and what blocks it. `docs/tasks/BOARD.md` lists tasks under **In progress**, **To do**, **Backlog**, and **Done**. The files of finished tasks move to `docs/tasks/done/`, and the board keeps the 10 most recent.
+Setup creates `docs/tasks/`, a task tracker made of Markdown files. Each task is one file with an ID and a type in its name, such as `TASK-012-FIX-retry-failed-webhooks.md`, and records why the work matters, when it is done, and what blocks it. `docs/tasks/BOARD.md` lists tasks under **In progress**, **To do**, **Backlog**, and **Done**. The files of finished tasks move to `docs/tasks/done/`, and the board keeps the 10 most recent.
 
 Ask your agent to add a task, or start a workflow from one:
 
@@ -100,7 +100,7 @@ To run several tasks at once, ask your agent to go through the board:
 /work-through-tasks
 ```
 
-[`work-through-tasks`](skills/work-through-tasks/SKILL.md) starts one `task-lead` subagent for each task under **To do** that nothing blocks, up to ten at a time. Each one runs the workflow for its task in its own git worktree, such as `.worktrees/TASK-012-retry-failed-webhooks`. You stay in one session:
+[`work-through-tasks`](skills/work-through-tasks/SKILL.md) starts one `task-lead` subagent for each task under **To do** that nothing blocks, up to ten at a time. Each one runs the workflow for its task in its own git worktree, such as `.worktrees/TASK-012-FIX-retry-failed-webhooks`. You stay in one session:
 
 1. Answer the questions about each task, in any order. The other tasks keep going while one waits for you.
 2. Approve each plan.

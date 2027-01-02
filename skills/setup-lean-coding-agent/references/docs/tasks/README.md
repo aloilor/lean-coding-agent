@@ -4,8 +4,9 @@ This folder tracks the project's open work. Each task has one file that says wha
 
 ## Name a task
 
-Name the file `TASK-NNN-<kebab-case-name>.md`, for example `TASK-012-retry-failed-webhooks.md`.
+Name the file `TASK-NNN-<TYPE>-<kebab-case-name>.md`, for example `TASK-012-FIX-retry-failed-webhooks.md`.
 
+- Set `<TYPE>` from the `type` in the task file: `FEAT` for `feature`, `FIX` for `bug`, `REFACTOR` for `refactor`, and `CHORE` for `chore`. If the `type` changes, rename the file and update every link to it.
 - Take the highest number in this folder and `done/`, and add one. Start at `TASK-001`.
 - Never reuse or change the number of a task on the main branch.
 - If two branches add the same number, renumber the task on the branch that merges second. Update every reference to it on that branch.
@@ -16,7 +17,7 @@ Name the file `TASK-NNN-<kebab-case-name>.md`, for example `TASK-012-retry-faile
 Every open task has exactly one line on the board, in the section that matches its state:
 
 ```markdown
-- [TASK-012](TASK-012-retry-failed-webhooks.md) Retry failed webhooks
+- [TASK-012](TASK-012-FIX-retry-failed-webhooks.md) Retry failed webhooks
 ```
 
 - **In progress** holds tasks that someone is implementing.
@@ -33,7 +34,7 @@ Only the board records state and priority. Don't repeat them in the task file.
 1. To add a task, create its file from the template and add its line to the board.
 2. Before you start a task, check `blocked_by`. A task in `done/` no longer blocks others.
 3. When implementation starts, move the task's line to **In progress**.
-4. When every "Done when" item is verified, check the items off and move the file to `done/`. Create `done/` if it is missing. Move the task's line to the top of **Done**, and change its link to `done/TASK-NNN-<kebab-case-name>.md`. If **Done** then has more than 10 lines, remove the oldest. Include these edits in the same change as the work.
+4. When every "Done when" item is verified, check the items off and move the file to `done/`. Create `done/` if it is missing. Move the task's line to the top of **Done**, and change its link to `done/TASK-NNN-<TYPE>-<kebab-case-name>.md`. If **Done** then has more than 10 lines, remove the oldest. Include these edits in the same change as the work.
 5. If the user drops a task, write "Dropped" and the reason under Notes, remove the line from the board, and move the file to `done/`. Then ask the user what to do with the tasks it blocked.
 
 ## Template
