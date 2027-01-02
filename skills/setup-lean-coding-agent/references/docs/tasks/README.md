@@ -37,13 +37,27 @@ Only the board records state and priority. Don't repeat them in the task file.
 4. When every "Done when" item is verified, check the items off and move the file to `done/`. Create `done/` if it is missing. Move the task's line to the top of **Done**, and change its link to `done/TASK-NNN-<TYPE>-<kebab-case-name>.md`. If **Done** then has more than 10 lines, remove the oldest. Include these edits in the same change as the work.
 5. If the user drops a task, write "Dropped" and the reason under Notes, remove the line from the board, and move the file to `done/`. Then ask the user what to do with the tasks it blocked.
 
+## Mark a small task as direct
+
+A task normally runs through a workflow, with a plan that the user approves and a review by a separate agent. To skip both, set `direct: true` in the task file. One agent then makes the change and runs the checks, and the user's own review is the only one. A task without the field is not direct.
+
+Mark a task as direct only when the user agrees and all of these are true:
+
+- There is one obvious approach and no open question.
+- The user can review the diff in a few minutes.
+- An existing check, one small new test, or a look at the result proves that it works.
+- It does not touch a public contract, stored data, authentication, or security.
+
+If the work turns out to break one of these rules, set `direct: false`, tell the user why, and use the workflow.
+
 ## Template
 
-Set `type` to `feature`, `bug`, `refactor`, or `chore`. Set `blocked_by` to the IDs of the tasks that must finish first, for example `[TASK-009]`.
+Set `type` to `feature`, `bug`, `refactor`, or `chore`. Keep `direct: false` unless the task meets the rules in [Mark a small task as direct](#mark-a-small-task-as-direct). Set `blocked_by` to the IDs of the tasks that must finish first, for example `[TASK-009]`.
 
 ```markdown
 ---
 type: feature
+direct: false
 blocked_by: []
 ---
 

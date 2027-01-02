@@ -14,7 +14,7 @@ You run in the main session. You start one `task-lead` agent per ready task and 
 3. Run `git fetch` when there is a remote. The base is the remote's default branch. When the local default branch has commits that the remote lacks, or there is no remote, the base is the local default branch. In the first case, tell the user that the pull requests will include those commits.
 4. Read the board and the task files on the base. A task is ready when it is under **To do** and every task in its `blocked_by` is in `docs/tasks/done/`. Never start a task from **Backlog**. When the user names tasks, take only those.
 5. Compare the ready tasks with `git worktree list` and the existing branches. A task with a worktree is already started, so a new agent continues it. A task with a branch and no worktree is being handled elsewhere, so skip it.
-6. Tell the user which tasks you start, which you continue, and every **To do** task that you skip, with its blocker or the reason. Don't wait for an answer.
+6. Tell the user which tasks you start, which you continue, and every **To do** task that you skip, with its blocker or the reason. Mark each task whose file has `direct: true`, and say that it gets no plan approval and no agent review. Don't wait for an answer.
 
 ## Start The Agents
 

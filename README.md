@@ -10,7 +10,7 @@
 Popular coding agent frameworks can be slow and token-hungry. Huge ceremony fills the context on every request, and even a one-line fix goes through a full plan-and-review loop. In my experience, newer models don't need that much handholding and that many guardrails. Without a framework, agents tend to skip planning entirely. Lean Coding Agent gives Codex and Claude Code a loop that **plans, implements test-first, and reviews independently**. The loop runs only when you ask for it. You plan together with the agent in the main session, and a separate subagent handles each later step in its own context. Predefined workflows set the loop and its stop conditions without scripting every move. Each subagent loads a skill of at most 145 lines that you can also run on its own. [`define-conventions`](skills/define-conventions/SKILL.md) captures your project's rules. Rules follow progressive disclosure. Instead of piling everything into `AGENTS.md`, agents load each convention file by topic only when a task needs it. The always-loaded baseline stays under 800 words, and each workflow under 450.
 
 - **Workflows.** The feature, bug-fix, and refactor workflows follow a simple loop. You approve a plan, then `swarm` runs one implementer per Work Unit in parallel, and a reviewer checks the result. Review findings go back through `swarm` until the review passes. Implementation follows test-driven development, one behavior at a time. If the same problem survives three fix attempts, the loop stops and reports back. Planning and code review can also run on their own.
-- **Subagents.** When you start a workflow yourself, planning runs in your main session, so the agent can question you directly. Every later step runs in a subagent with its own context: bug diagnostician, implementer, or code reviewer. Each of these is a thin definition that loads its [skill](#plan-diagnose-implement-and-review), so you can also run any step yourself without a workflow. A fourth subagent, the explorer, looks up facts and explains code. A fifth, the task lead, runs a whole workflow for one task when you [work through several tasks at once](#work-through-the-board).
+- **Subagents.** When you start a workflow yourself, planning runs in your main session, so the agent can question you directly. Every later step runs in a subagent with its own context: bug diagnostician, implementer, or code reviewer. Each of these is a thin definition that loads its [skill](#plan-diagnose-implement-and-review), so you can also run any step yourself without a workflow. A fourth subagent, the explorer, looks up facts and explains code. A fifth, the task lead, takes one task to a pull request when you [work through several tasks at once](#work-through-the-board).
 - **Project conventions.** The [`define-conventions`](skills/define-conventions/SKILL.md) skill scans your repository, asks about rules the code doesn't show, and writes them to `docs/conventions/` as separate files for coding standards, testing, change process, and deployment. Agents load only the files the current task needs, so a testing change reads `TESTING.md` and nothing about deployments. It's the main way to give the workflows your project's context.
 
 Normal requests are handled directly. To use a workflow, start it by name.
@@ -84,13 +84,15 @@ Ask your agent to add a task, or start a workflow from one:
 
 The workflow closes the task when the work passes review. The [tasks README](skills/setup-lean-coding-agent/references/docs/tasks/README.md) has the naming rules and the template.
 
+A small task doesn't need a workflow. Set `direct: true` in its file, and one agent makes the change and runs the checks, with no plan to approve and no agent review. Your own review is the only one, so mark only changes that you can read in a few minutes. The [tasks README](skills/setup-lean-coding-agent/references/docs/tasks/README.md#mark-a-small-task-as-direct) lists the rules. For small work that you want now, skip the board and ask your agent.
+
 When an idea is too big for one workflow run, split it first:
 
 ```text
 /split-into-tasks Build an eBay price tracker
 ```
 
-[`split-into-tasks`](skills/split-into-tasks/SKILL.md) interviews you about the goal, the scope, and the decisions that several tasks share. After you approve the list, it writes the tasks and stops, and you run one workflow per task. If the work is only one task, it says so and writes nothing. `plan` suggests this skill when a request is too big for one plan. The interview uses `grill-with-docs-fork` and `domain-modeling-fork`, which setup does not install, so select them in the installer.
+[`split-into-tasks`](skills/split-into-tasks/SKILL.md) interviews you about the goal, the scope, and the decisions that several tasks share. After you approve the list, it writes the tasks and stops, and you run one workflow per task. It also proposes which small tasks can be direct. If the work is only one task, it says so and writes nothing. `plan` suggests this skill when a request is too big for one plan. The interview uses `grill-with-docs-fork` and `domain-modeling-fork`, which setup does not install, so select them in the installer.
 
 ### Work through the board
 
@@ -103,8 +105,8 @@ To run several tasks at once, ask your agent to go through the board:
 [`work-through-tasks`](skills/work-through-tasks/SKILL.md) starts one `task-lead` subagent for each task under **To do** that nothing blocks, up to ten at a time. Each one runs the workflow for its task in its own git worktree, such as `.worktrees/TASK-012-FIX-retry-failed-webhooks`. You stay in one session:
 
 1. Answer the questions about each task, in any order. The other tasks keep going while one waits for you.
-2. Approve each plan.
-3. Review and merge the pull requests. Each task lead opens one after its change passes review. No agent waits for your review. When you say that one merged, the tasks it unblocked start. If another pull request then has a conflict, resolve it yourself, or ask for its branch to be updated.
+2. Approve each plan. Direct tasks don't have one.
+3. Review and merge the pull requests. Each task lead opens one after its change passes review, or after the checks pass for a direct task. No agent waits for your review. When you say that one merged, the tasks it unblocked start. If another pull request then has a conflict, resolve it yourself, or ask for its branch to be updated.
 
 Commit your tasks first, because a new worktree contains only committed files. The skill needs the workflows, `swarm`, `grill-with-docs-fork`, and `domain-modeling-fork`, which you select in the installer. Ten tasks at once use about ten workflows' worth of tokens.
 

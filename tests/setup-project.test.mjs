@@ -379,7 +379,7 @@ test('setup creates docs/tasks with a committable README and board and keeps pro
 
   const readme = await fs.readFile(readmePath, 'utf8');
   assert.match(readme, /TASK-NNN-<TYPE>-<kebab-case-name>\.md/);
-  for (const field of ['type', 'blocked_by']) {
+  for (const field of ['type', 'direct', 'blocked_by']) {
     assert.match(readme, new RegExp(`^${field}: `, 'm'), `template has ${field}`);
   }
   assert.doesNotMatch(readme, /^(status|priority): /m, 'only the board records where a task stands');
