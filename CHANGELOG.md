@@ -1,5 +1,23 @@
 # lean-coding-agent
 
+## 7.4.0
+
+### Minor Changes
+
+- [`31af562`](https://github.com/aloilor/lean-coding-agent/commit/31af5621d8ca5d843425e4b202ccf4af33dfeda3) Thanks [@aloilor](https://github.com/aloilor)! - Small tasks can now skip the workflow. Set `direct: true` in a task file, and `work-through-tasks` has one agent make the change, run the checks, and open the pull request, with no plan approval and no agent review. If the task turns out to be bigger, the agent switches to the normal workflow and tells you why. `split-into-tasks` proposes which tasks can be direct, and a task lead can propose it after you answer its planning questions. You decide each time. Tasks without the field work as before. Setup never overwrites an existing `docs/tasks/README.md`, so copy the new section "Mark a small task as direct" and the template's `direct` field into it to use direct tasks in a project that already has one.
+
+- [`f40c976`](https://github.com/aloilor/lean-coding-agent/commit/f40c976c2eae647042b67c2355641f0233b49a87) Thanks [@aloilor](https://github.com/aloilor)! - Task file names now include the type of work, for example `TASK-012-FIX-retry-failed-webhooks.md`. The types are `FEAT`, `FIX`, `REFACTOR`, and `CHORE`. The ID is still `TASK-012`, and existing tasks can keep their names. Setup never overwrites an existing `docs/tasks/README.md`, so copy the new naming rules into it to use them in a project that already has one.
+
+### Patch Changes
+
+- [`5d5e0d4`](https://github.com/aloilor/lean-coding-agent/commit/5d5e0d487a24f331370c1077995be668dccd682f) Thanks [@aloilor](https://github.com/aloilor)! - The baseline `AGENTS.md` now tells the agent to propose a broader fix before it patches, when a local fix would work but leave the code it touches harder to maintain. If you keep the narrow fix, the agent implements it. Rerun setup to update an existing project.
+
+- [`d32f486`](https://github.com/aloilor/lean-coding-agent/commit/d32f486f762b8d1c3e759feae897b7a0eff23027) Thanks [@aloilor](https://github.com/aloilor)! - `domain-modeling-fork` now tells the agent to qualify a generic noun, such as action or status, with the concept that owns it when the noun would mean two things in one context. For example, it uses **Message Action**, not **Action**. This comes from the upstream skill.
+
+- [`30f8778`](https://github.com/aloilor/lean-coding-agent/commit/30f8778d705c41c6ae599db41934b272cde4bf80) Thanks [@aloilor](https://github.com/aloilor)! - Setup now works in projects that install skills as symlinks. Before, running the script through a symlinked `.claude/skills/` folder exited without doing anything, and setup replaced symlinked skills with copies. Setup now keeps each skill it installs in `.agents/skills/` and links to it from `.claude/skills/`. Rerun setup to replace the copies from earlier versions with symlinks. Local edits inside those copied skill folders are lost, as on every rerun.
+
+- [`90023ad`](https://github.com/aloilor/lean-coding-agent/commit/90023ad89694ef5c627789d5955c9dcaa1ccc10d) Thanks [@aloilor](https://github.com/aloilor)! - Each task's line on `docs/tasks/BOARD.md` now shows its type before its title, for example `FIX`. Setup never overwrites an existing `docs/tasks/README.md`, so copy the new board rules into it to use them in a project that already has one.
+
 ## 7.3.0
 
 ### Minor Changes
