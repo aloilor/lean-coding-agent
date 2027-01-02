@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { promises as fs } from 'node:fs';
+import { promises as fs, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -512,7 +512,7 @@ async function installUpstreamSkills(targetProject, tools) {
   for (const { source, skills } of upstreamSkillGroups) {
     await runCommand(
       'npx',
-      ['skills', 'add', source, '--skill', ...skills, '--agent', ...tools, '--copy', '-y'],
+      ['skills', 'add', source, '--skill', ...skills, '--agent', ...tools, '--symlink', '-y'],
       targetProject,
       `Could not install upstream skills from ${source} with npx`,
     );
@@ -568,7 +568,8 @@ async function main() {
   await initializeProject(targetProject, options.tools, options.models, options.docsDirectory);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Node resolves symlinks in import.meta.url but not in argv[1], and skills are often installed as symlinks.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((error) => {
     console.error(error.message);
     process.exitCode = 1;

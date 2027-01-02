@@ -152,11 +152,11 @@ test('setup initializes project files and preserves project-owned content on rer
   const firstCommands = await loggedCommands(commandLog);
   assert.deepEqual(firstCommands.map(({ command }) => command), ['npx', 'npx', 'npx', 'npx', 'npx']);
   assert.deepEqual(firstCommands.map(({ args }) => args), [
-    ['skills', 'add', 'https://github.com/mattpocock/skills', '--skill', 'grilling', 'grill-me', 'handoff', 'tdd', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'bro', 'how', 'why', 'teach', 'principle-laziness-protocol', 'principle-redesign-from-first-principles', 'principle-attack-the-premise', 'principle-subtract-before-you-add', 'principle-minimize-reader-load', 'principle-make-operations-idempotent', 'principle-separate-before-serializing-shared-state', 'principle-prove-it-works', 'principle-fix-root-causes', 'principle-sequence-verifiable-units', 'principle-test-behavior-not-implementation', 'principle-guard-the-context-window', 'principle-encode-lessons-in-structure', '--agent', 'codex', 'claude-code', '--copy', '-y'],
-    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork', 'split-into-tasks', 'work-through-tasks', 'lead-task', '--agent', 'codex', 'claude-code', '--copy', '-y'],
+    ['skills', 'add', 'https://github.com/mattpocock/skills', '--skill', 'grilling', 'grill-me', 'handoff', 'tdd', '--agent', 'codex', 'claude-code', '--symlink', '-y'],
+    ['skills', 'add', 'https://github.com/anthropics/claude-plugins-community', '--skill', 'eli5', '--agent', 'codex', 'claude-code', '--symlink', '-y'],
+    ['skills', 'add', 'https://github.com/anthropics/skills', '--skill', 'skill-creator', '--agent', 'codex', 'claude-code', '--symlink', '-y'],
+    ['skills', 'add', 'https://github.com/backnotprop/pstack', '--skill', 'bro', 'how', 'why', 'teach', 'principle-laziness-protocol', 'principle-redesign-from-first-principles', 'principle-attack-the-premise', 'principle-subtract-before-you-add', 'principle-minimize-reader-load', 'principle-make-operations-idempotent', 'principle-separate-before-serializing-shared-state', 'principle-prove-it-works', 'principle-fix-root-causes', 'principle-sequence-verifiable-units', 'principle-test-behavior-not-implementation', 'principle-guard-the-context-window', 'principle-encode-lessons-in-structure', '--agent', 'codex', 'claude-code', '--symlink', '-y'],
+    ['skills', 'add', 'https://github.com/aloilor/lean-coding-agent', '--skill', 'plan', 'diagnose', 'implement', 'no-mercy-review', 'no-mercy-refactor', 'principles', 'unslop-fork', 'technical-writing-fork', 'split-into-tasks', 'work-through-tasks', 'lead-task', '--agent', 'codex', 'claude-code', '--symlink', '-y'],
   ]);
   assert.ok(firstCommands.every(({ cwd }) => cwd === project));
 
@@ -242,8 +242,23 @@ test('setup for Claude Code only installs Claude Code agents and skills without 
   const skillCommands = (await loggedCommands(commandLog)).filter(({ command }) => command === 'npx');
   assert.equal(skillCommands.length, 5);
   for (const { args } of skillCommands) {
-    assert.deepEqual(args.slice(args.indexOf('--agent')), ['--agent', 'claude-code', '--copy', '-y']);
+    assert.deepEqual(args.slice(args.indexOf('--agent')), ['--agent', 'claude-code', '--symlink', '-y']);
   }
+});
+
+test('setup runs when the skill directory is a symlink', async (t) => {
+  const { project, env } = await setupFixture(t);
+  const linkedSkill = path.join(project, '.claude', 'skills', 'setup-lean-coding-agent');
+  await fs.mkdir(path.dirname(linkedSkill), { recursive: true });
+  await fs.symlink(path.join(repositoryRoot, 'skills', 'setup-lean-coding-agent'), linkedSkill, 'junction');
+
+  await runFile(
+    process.execPath,
+    [path.join(linkedSkill, 'scripts', 'setup-lean-coding-agent.mjs'), project, '--tools', 'claude-code'],
+    { env },
+  );
+
+  await assertBaselinesMatchBundledReferences(project);
 });
 
 const roleSkills = [
