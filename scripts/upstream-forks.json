@@ -18,7 +18,7 @@
       "upstream": "https://github.com/mattpocock/skills",
       "upstreamPath": "skills/engineering/domain-modeling",
       "localPath": "skills/domain-modeling-fork",
-      "base": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+      "base": "03e803c058c5ce2c73de44cf0ebadb3945e136a4",
       "files": [
         "SKILL.md",
         "ADR-FORMAT.md",
