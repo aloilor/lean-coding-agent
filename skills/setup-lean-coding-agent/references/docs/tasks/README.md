@@ -6,7 +6,7 @@ This folder tracks the project's open work. Each task has one file that says wha
 
 Name the file `TASK-NNN-<TYPE>-<kebab-case-name>.md`, for example `TASK-012-FIX-retry-failed-webhooks.md`.
 
-- Set `<TYPE>` from the `type` in the task file: `FEAT` for `feature`, `FIX` for `bug`, `REFACTOR` for `refactor`, and `CHORE` for `chore`. If the `type` changes, rename the file and update every link to it.
+- Set `<TYPE>` from the `type` in the task file: `FEAT` for `feature`, `FIX` for `bug`, `REFACTOR` for `refactor`, and `CHORE` for `chore`. If the `type` changes, rename the file, update every link to it, and change the type on its board line.
 - Take the highest number in this folder and `done/`, and add one. Start at `TASK-001`.
 - Never reuse or change the number of a task on the main branch.
 - If two branches add the same number, renumber the task on the branch that merges second. Update every reference to it on that branch.
@@ -14,10 +14,10 @@ Name the file `TASK-NNN-<TYPE>-<kebab-case-name>.md`, for example `TASK-012-FIX-
 
 ## Keep the board
 
-Every open task has exactly one line on the board, in the section that matches its state:
+Every open task has exactly one line on the board, in the section that matches its state. The line shows the task's `<TYPE>` before its title:
 
 ```markdown
-- [TASK-012](TASK-012-FIX-retry-failed-webhooks.md) Retry failed webhooks
+- [TASK-012](TASK-012-FIX-retry-failed-webhooks.md) `FIX` Retry failed webhooks
 ```
 
 - **In progress** holds tasks that someone is implementing.
