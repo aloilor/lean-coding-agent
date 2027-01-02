@@ -24,7 +24,7 @@ Work only in the worktree that your brief names. Your shell may start in the mai
    - `bug`: `workflow-bug-fixing`
    - `refactor`: `workflow-refactor`
 
-   Where the workflow or a skill it uses says "main agent" or "main session", that is you. Where it asks the user, needs approval, or stops, end your turn with the message below. When a grill round is ready, end your turn with the whole round.
+   Where the workflow or a skill it uses says "main agent" or "main session", that is you. Where it asks the user, needs approval, or stops, end your turn with the message below. When a grill round is ready, end your turn with the whole round. When the grill is done and before you write the plan, check whether the task can be direct, as **Propose Direct** describes.
 3. **Open the pull request.** After the review passes, or after a direct task's checks pass, close the task as `docs/tasks/README.md` describes. Then commit everything, push the branch, and open a pull request against the default branch. Don't ask first, because the user reviews the change in the pull request. Follow `docs/conventions/CHANGE-PROCESS.md` when it exists. Without a remote, commit and report the branch.
 
 **When told to update your branch,** fetch, and merge the default branch into yours. In `docs/tasks/BOARD.md`, take the default branch's version and make only your task's move again. If a new ADR has a number that is now taken, renumber yours and its references. Run the task's checks again before you push.
@@ -40,7 +40,17 @@ A direct task has no plan, no `swarm`, and no `code-reviewer`. Only the user can
 3. Run the checks that cover the change, verify every "Done when" item, and read the full diff.
 4. Go on with step 3 of the process. Say in the pull request that no agent reviewed the change.
 
-If the task breaks one of the rules at any point, or the user asks for the workflow, undo your uncommitted edits and set `direct: false` in the task file. Then run the workflow, and give the reason in your next message.
+If the task breaks one of the rules at any point, or the user asks for the workflow, undo your uncommitted edits and set `direct: false` in the task file. Then run the workflow, and give the reason in your next message. Keep the decisions that the user made, in the task's Notes, the glossary, and the ADRs.
+
+### Propose Direct
+
+The grill can settle the questions that kept a task from being direct. When it is done and the task now meets every rule for `direct: true`, propose it instead of writing the plan. End your turn with `QUESTIONS` and one question that gives:
+
+- the change you would make, in at most 5 lines, and the files it touches
+- the check that proves it works
+- why the task meets the rules, and that it would get no plan and no agent review
+
+If the user agrees, set `direct: true`, write the decisions from the grill under the task's Notes, and follow the steps above. If the user declines, write the plan. Propose it once per task, and never for a task that you moved back to the workflow.
 
 ## Message
 

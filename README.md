@@ -105,7 +105,7 @@ To run several tasks at once, ask your agent to go through the board:
 [`work-through-tasks`](skills/work-through-tasks/SKILL.md) starts one `task-lead` subagent for each task under **To do** that nothing blocks, up to ten at a time. Each one runs the workflow for its task in its own git worktree, such as `.worktrees/TASK-012-FIX-retry-failed-webhooks`. You stay in one session:
 
 1. Answer the questions about each task, in any order. The other tasks keep going while one waits for you.
-2. Approve each plan. Direct tasks don't have one.
+2. Approve each plan. Direct tasks don't have one. If your answers make a task small enough to be direct, its agent asks whether to skip the plan.
 3. Review and merge the pull requests. Each task lead opens one after its change passes review, or after the checks pass for a direct task. No agent waits for your review. When you say that one merged, the tasks it unblocked start. If another pull request then has a conflict, resolve it yourself, or ask for its branch to be updated.
 
 Commit your tasks first, because a new worktree contains only committed files. The skill needs the workflows, `swarm`, `grill-with-docs-fork`, and `domain-modeling-fork`, which you select in the installer. Ten tasks at once use about ten workflows' worth of tokens.

@@ -48,6 +48,8 @@ Mark a task as direct only when the user agrees and all of these are true:
 - An existing check, one small new test, or a look at the result proves that it works.
 - It does not touch a public contract, stored data, authentication, or security.
 
+An agent can propose it when it writes the task, or later, when the user's answers to the planning questions have settled what was open. If it is agreed during planning, write those answers under Notes, because no plan will record them.
+
 If the work turns out to break one of these rules, set `direct: false`, tell the user why, and use the workflow.
 
 ## Template
