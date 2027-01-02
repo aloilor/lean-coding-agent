@@ -272,6 +272,8 @@ function main(argv = process.argv.slice(2)) {
       const outcome = syncer(fork, upstreams, root);
       return { fork, head: upstreams.clone(fork.upstream).head, outcome, status: statusOf(outcome) };
     });
+    // Render before the bases move, so the report shows the old base.
+    const report = renderReport(results, check);
     if (!check) {
       for (const { outcome } of results) for (const write of outcome.writes) fs.writeFileSync(write.path, write.text);
       let advanced = false;
@@ -283,7 +285,7 @@ function main(argv = process.argv.slice(2)) {
       }
       if (advanced) fs.writeFileSync(manifestPath, withEol(`${JSON.stringify(manifest, null, 2)}\n`, eolOf(manifestRaw)));
     }
-    process.stdout.write(renderReport(results, check));
+    process.stdout.write(report);
     if (check) return results.some((result) => result.status !== "current") ? 1 : 0;
     return results.some((result) => result.status === "conflict" || result.status === "decision") ? 1 : 0;
   } finally {

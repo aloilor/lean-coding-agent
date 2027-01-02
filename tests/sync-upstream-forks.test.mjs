@@ -99,6 +99,8 @@ test('a clean upstream change merges into the fork, keeps our edits and line end
   );
   assert.equal((await project.manifest()).forks[0].base, upstream.hashes[1]);
   assert.match(result.stdout, /demo-fork: merged/);
+  const [oldBase, newBase] = upstream.hashes.map((hash) => hash.slice(0, 7));
+  assert.ok(result.stdout.includes(`\`${oldBase}\`..\`${newBase}\``), result.stdout);
 });
 
 test('a conflicting upstream change leaves the fork untouched, reports the lines, and keeps the base', async (t) => {
