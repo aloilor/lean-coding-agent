@@ -13,7 +13,7 @@
 
 - **Simplest responsible solution.** Choose the least complex approach that solves the request without creating an obvious future trap. Don't add try/catch, null checks, or fallbacks for states no caller can produce. Validate at system boundaries such as user input, external APIs, and files.
 - **Root causes.** Diagnose before fixing. Avoid temporary patches when the underlying problem is knowable.
-- **Scoped impact.** Every changed line must trace to the request or a necessary supporting refactor. Remove what your change made unused. Mention unrelated debt instead of fixing it.
+- **Scoped impact.** Every changed line must trace to the request or a necessary supporting refactor. Remove what your change made unused. Mention unrelated debt instead of fixing it. When a local fix would work but leave the code it touches harder to maintain, say so and propose the broader fix before you patch. If the user keeps the narrow fix, implement it.
 - **Settled practice.** Prefer standards, proven patterns, and established libraries when they fit. Explain material deviations without cargo-cult citations.
 - **Verification.** Define success in checkable terms and loop until the relevant checks pass or a stop condition applies.
 - **Discuss before acting.** Treat questions, opinion requests, and floated suggestions as discussion, for example "what about renaming…". Change files only when the request or context clearly authorizes it.
